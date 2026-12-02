@@ -39,6 +39,17 @@
       justify-content: center;
       padding: 10px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('./vip-bg.png') center center / cover no-repeat;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .cabinet {
@@ -54,6 +65,7 @@
         inset 0 1px 0 rgba(246, 224, 140, 0.22),
         inset 0 0 28px rgba(0, 0, 0, 0.72);
       position: relative;
+      z-index: 1;
       transition: transform 0.08s ease;
     }
 
