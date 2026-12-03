@@ -929,28 +929,28 @@
         }
         teaseBuf = normalizeAndCreateBuffer(c, teaseSamples);
 
-        // 3. 50ms Metallic Coin Rollup Tick (2450Hz + 3890Hz + 5120Hz partials)
+// 3. 50ms Warm Heavy Chip / Counter Rollup Tick (lowered ~2 octaves)
         const tickN = Math.floor(sr * 0.05);
         const tickSamples = new Float32Array(tickN);
         for (let i = 0; i < tickN; i++) {
           const t = i / sr;
           tickSamples[i] = (
-            Math.sin(2 * Math.PI * 2450 * t) * 0.6 +
-            Math.sin(2 * Math.PI * 3890 * t) * 0.4 +
-            Math.sin(2 * Math.PI * 5120 * t) * 0.25
-          ) * Math.exp(-t * 65);
+            Math.sin(2 * Math.PI * 580 * t) * 0.65 +
+            Math.sin(2 * Math.PI * 920 * t) * 0.35 +
+            Math.sin(2 * Math.PI * 1380 * t) * 0.18
+          ) * Math.exp(-t * 75);
         }
         rollupTickBuf = normalizeAndCreateBuffer(c, tickSamples);
 
-        // 4. 650ms Resonant Rollup Bell Ding (1568Hz + 3136Hz + 4704Hz)
+        // 4. 650ms Warm Resonant Rollup Bell Ding (lowered 1 octave)
         const dingN = Math.floor(sr * 0.65);
         const dingSamples = new Float32Array(dingN);
         for (let i = 0; i < dingN; i++) {
           const t = i / sr;
           dingSamples[i] =
-            Math.sin(2 * Math.PI * 1568 * t) * Math.exp(-t * 4.5) +
-            0.5 * Math.sin(2 * Math.PI * 3136 * t) * Math.exp(-t * 8.0) +
-            0.25 * Math.sin(2 * Math.PI * 4704 * t) * Math.exp(-t * 12.0);
+            Math.sin(2 * Math.PI * 784 * t) * Math.exp(-t * 4.5) +
+            0.45 * Math.sin(2 * Math.PI * 1568 * t) * Math.exp(-t * 8.0) +
+            0.18 * Math.sin(2 * Math.PI * 2352 * t) * Math.exp(-t * 12.0);
         }
         rollupDingBuf = normalizeAndCreateBuffer(c, dingSamples);
 
