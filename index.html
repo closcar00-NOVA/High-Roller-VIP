@@ -306,7 +306,7 @@
     .table-util-btn:hover:not(:disabled) { background: rgba(212,175,55,0.18); }
     .table-util-btn:disabled { opacity: 0.38; cursor: not-allowed; }
 
-    /* Shared Card Felt & Playing Cards (BJ, Video Poker, Three Card Poker) */
+    /* Shared Card Felt & Playing Cards */
     .bj-felt { background: radial-gradient(circle at 50% 35%, #0c402c 0%, #062519 65%, #04160f 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 18px 14px; box-shadow: inset 0 0 36px rgba(0,0,0,0.78); margin-bottom: 12px; }
     .bj-hand-zone { margin-bottom: 16px; }
     .bj-hand-zone:last-child { margin-bottom: 0; }
@@ -332,7 +332,7 @@
     .bj-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 16px rgba(212,175,55,0.45); }
     .bj-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* High-Limit Video Poker */
+    /* Video Poker */
     .vp-paytable { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 12px; }
     .vp-pt-row { display: flex; justify-content: space-between; align-items: center; background: rgba(5,10,8,0.85); border: 1px solid rgba(212,175,55,0.22); border-radius: 7px; padding: 5px 10px; font-size: 0.68rem; font-weight: 700; color: var(--muted); transition: all 0.2s; }
     .vp-pt-row span:last-child { color: var(--gold-bright); font-weight: 900; }
@@ -344,7 +344,7 @@
     .vp-hold-tag { font-size: 0.65rem; font-weight: 900; letter-spacing: 1.6px; padding: 2px 10px; border-radius: 99px; background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid transparent; transition: all 0.15s; }
     .vp-card-slot.held .vp-hold-tag { background: linear-gradient(135deg, #f6e08c, #d4af37); color: #070a08; border-color: #fffbe6; box-shadow: 0 0 10px rgba(246,224,140,0.6); }
 
-    /* Three Card Poker Bet Spot Selector */
+    /* Three Card Poker */
     .tcp-spot-toggle { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .tcp-spot-btn { flex: 1; max-width: 240px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid rgba(212,175,55,0.35); background: rgba(7,12,10,0.85); color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: all 0.18s; }
     .tcp-spot-btn strong { display: block; font-size: 1rem; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -352,7 +352,7 @@
     .tcp-payout-strip { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 0.66rem; color: var(--muted); margin-bottom: 10px; }
     .tcp-payout-strip span strong { color: var(--gold-bright); }
 
-    /* High-Limit European Roulette */
+    /* European Roulette */
     .rl-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: center; margin-bottom: 10px; }
     .rl-wheel-wrap { position: relative; width: 260px; height: 260px; margin: 0 auto; }
     canvas#rlCanvas { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 26px rgba(0,0,0,0.85), 0 0 16px rgba(212,175,55,0.25); }
@@ -880,9 +880,90 @@
       VIP_SAFE: `<svg class="sym-svg" viewBox="0 0 80 80"><rect x="13" y="15" width="54" height="50" rx="8" fill="url(#g-obsidian)" stroke="url(#g-emerald)" stroke-width="3"/><circle cx="40" cy="40" r="14" fill="rgba(16,185,129,0.22)" stroke="url(#g-gold)" stroke-width="2.2"/><text x="40" y="44.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="12" fill="#fff8d6">+15%</text></svg>`
     };
 
+    // ==================== HYBRID VEGAS AUDIO ENGINE ====================
+    // Pre-rendered buffers for seamless spin loop, tremolo tease, coin rollup, & wheel ticks
+    // + Original 3-layer solenoid reel stops & FM-bell/brass win fanfares
     const AudioEngine = (() => {
       let ctx = null, masterGain = null, enabled = true, noiseBuffer = null;
-      let spinWhirSource = null, spinWhirGain = null, ratchetTimer = null, activeWinNodes = [];
+      let spinLoopBuf = null, teaseBuf = null, rollupTickBuf = null, rollupDingBuf = null, wheelTickBuf = null;
+      let spinSource = null, spinGain = null, activeWinNodes = [];
+
+      function normalizeAndCreateBuffer(audioCtx, samples) {
+        let peak = 0;
+        for (let i = 0; i < samples.length; i++) { const a = Math.abs(samples[i]); if (a > peak) peak = a; }
+        const scale = peak > 0 ? 0.92 / peak : 1.0;
+        const buf = audioCtx.createBuffer(1, samples.length, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) data[i] = Math.max(-1, Math.min(1, samples[i] * scale));
+        return buf;
+      }
+
+      function buildHybridBuffers(c) {
+        const sr = c.sampleRate;
+
+        // 1. Seamless 1.0s Spin Loop (64/128Hz motor hum + 16Hz ratchet clicks)
+        const spinN = sr;
+        const spinSamples = new Float32Array(spinN);
+        for (let i = 0; i < spinN; i++) {
+          const t = i / sr;
+          const whir = 0.25 * Math.sin(2 * Math.PI * 64 * t) + 0.15 * Math.sin(2 * Math.PI * 128 * t);
+          const phase = (t * 16.0) % 1.0;
+          const click = Math.exp(-phase * 45.0) * (0.5 * Math.sin(2 * Math.PI * 960 * t) + 0.35 * (Math.random() * 2 - 1));
+          spinSamples[i] = whir + click;
+        }
+        spinLoopBuf = normalizeAndCreateBuffer(c, spinSamples);
+
+        // 2. 1.0s Tremolo Bonus Tease (rising detuned shimmer + 6Hz -> 18Hz tremolo)
+        const teaseN = sr;
+        const teaseSamples = new Float32Array(teaseN);
+        let p1 = 0, p2 = 0;
+        for (let i = 0; i < teaseN; i++) {
+          const t = i / sr, prog = t;
+          const f1 = 220 * Math.pow(2.0, prog * 1.5);
+          const f2 = f1 * 1.505;
+          p1 += (2 * Math.PI * f1) / sr;
+          p2 += (2 * Math.PI * f2) / sr;
+          const swell = Math.pow(prog, 1.6) * (1.0 - Math.max(0.0, (prog - 0.92) / 0.08));
+          const tremolo = 0.75 + 0.25 * Math.sin(2 * Math.PI * (6 + 12 * prog) * t);
+          teaseSamples[i] = (Math.sin(p1) + 0.6 * Math.sin(p2)) * swell * tremolo;
+        }
+        teaseBuf = normalizeAndCreateBuffer(c, teaseSamples);
+
+        // 3. 50ms Metallic Coin Rollup Tick (2450Hz + 3890Hz + 5120Hz partials)
+        const tickN = Math.floor(sr * 0.05);
+        const tickSamples = new Float32Array(tickN);
+        for (let i = 0; i < tickN; i++) {
+          const t = i / sr;
+          tickSamples[i] = (
+            Math.sin(2 * Math.PI * 2450 * t) * 0.6 +
+            Math.sin(2 * Math.PI * 3890 * t) * 0.4 +
+            Math.sin(2 * Math.PI * 5120 * t) * 0.25
+          ) * Math.exp(-t * 65);
+        }
+        rollupTickBuf = normalizeAndCreateBuffer(c, tickSamples);
+
+        // 4. 650ms Resonant Rollup Bell Ding (1568Hz + 3136Hz + 4704Hz)
+        const dingN = Math.floor(sr * 0.65);
+        const dingSamples = new Float32Array(dingN);
+        for (let i = 0; i < dingN; i++) {
+          const t = i / sr;
+          dingSamples[i] =
+            Math.sin(2 * Math.PI * 1568 * t) * Math.exp(-t * 4.5) +
+            0.5 * Math.sin(2 * Math.PI * 3136 * t) * Math.exp(-t * 8.0) +
+            0.25 * Math.sin(2 * Math.PI * 4704 * t) * Math.exp(-t * 12.0);
+        }
+        rollupDingBuf = normalizeAndCreateBuffer(c, dingSamples);
+
+        // 5. 25ms Ultra-Crisp Wheel / Roulette Peg Click
+        const wheelN = Math.floor(sr * 0.025);
+        const wheelSamples = new Float32Array(wheelN);
+        for (let i = 0; i < wheelN; i++) {
+          const t = i / sr;
+          wheelSamples[i] = (Math.sin(2 * Math.PI * 1900 * t) + 0.5 * (Math.random() * 2 - 1)) * Math.exp(-t * 160);
+        }
+        wheelTickBuf = normalizeAndCreateBuffer(c, wheelSamples);
+      }
+
       function ensureContext() {
         if (!ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -890,16 +971,30 @@
           masterGain = ctx.createGain();
           masterGain.gain.value = enabled ? 0.85 : 0;
           masterGain.connect(ctx.destination);
-          noiseBuffer = buildNoiseBuffer(ctx);
+
+          const len = ctx.sampleRate * 1.5;
+          noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+          buildHybridBuffers(ctx);
         }
         if (ctx.state === 'suspended') ctx.resume();
         return ctx;
       }
-      function buildNoiseBuffer(audioCtx) {
-        const len = audioCtx.sampleRate * 1.5, buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-        return buf;
+
+      function playBuffer(buf, { vol = 0.2, rate = 1.0, trackAsWin = false } = {}) {
+        if (!enabled || !buf) return;
+        const c = ensureContext(), t0 = c.currentTime;
+        const src = c.createBufferSource(), gain = c.createGain();
+        src.buffer = buf; src.playbackRate.setValueAtTime(rate, t0);
+        gain.gain.setValueAtTime(vol, t0);
+        src.connect(gain); gain.connect(masterGain);
+        src.onended = () => { try { src.disconnect(); gain.disconnect(); } catch (_) {} if (trackAsWin) activeWinNodes = activeWinNodes.filter(n => n !== src); };
+        src.start(t0);
+        if (trackAsWin) activeWinNodes.push(src);
       }
+
       function playEnvTone({ freq, endFreq = null, type = 'sine', dur = 0.15, vol = 0.12, attack = 0.004, delay = 0, trackAsWin = false }) {
         if (!enabled) return;
         const c = ensureContext(), t0 = c.currentTime + delay, osc = c.createOscillator(), gain = c.createGain();
@@ -911,6 +1006,7 @@
         osc.start(t0); osc.stop(t0 + dur + 0.02);
         if (trackAsWin) activeWinNodes.push(osc);
       }
+
       function playFMBell({ freq, dur = 0.45, vol = 0.14, ratio = 2.76, modIndex = 280, delay = 0, trackAsWin = true }) {
         if (!enabled) return;
         const c = ensureContext(), t0 = c.currentTime + delay, carrier = c.createOscillator(), mod = c.createOscillator(), modGain = c.createGain(), outGain = c.createGain();
@@ -923,6 +1019,7 @@
         carrier.start(t0); mod.start(t0); carrier.stop(t0 + dur + 0.03); mod.stop(t0 + dur + 0.03);
         if (trackAsWin) activeWinNodes.push(carrier, mod);
       }
+
       function playNoiseTransient({ filterType = 'highpass', freq = 3500, Q = 1.8, dur = 0.012, vol = 0.07, delay = 0 }) {
         if (!enabled) return;
         const c = ensureContext(), t0 = c.currentTime + delay, src = c.createBufferSource(); src.buffer = noiseBuffer;
@@ -932,46 +1029,54 @@
         src.onended = () => { try { src.disconnect(); filter.disconnect(); gain.disconnect(); } catch (_) {} };
         src.start(t0, Math.random() * 0.6, dur + 0.01);
       }
+
       function stopActiveWinAudio() { activeWinNodes.forEach(node => { try { node.stop(); node.disconnect(); } catch (_) {} }); activeWinNodes = []; }
+
       function startSpinLoop() {
         if (!enabled) return;
         stopSpinLoop();
-        const c = ensureContext(), now = c.currentTime, src = c.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
-        const filter = c.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.setValueAtTime(240, now); filter.Q.setValueAtTime(2.4, now);
-        const gain = c.createGain(); gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.065, now + 0.07);
-        src.connect(filter); filter.connect(gain); gain.connect(masterGain); src.start(now);
-        spinWhirSource = src; spinWhirGain = gain;
-        ratchetTimer = setInterval(() => {
-          if (!enabled) return;
-          playNoiseTransient({ filterType: 'highpass', freq: 3500, Q: 1.4, dur: 0.009, vol: 0.042 });
-          playEnvTone({ freq: 1220, endFreq: 760, type: 'triangle', dur: 0.015, vol: 0.028, attack: 0.001 });
-        }, 74);
+        const c = ensureContext(), now = c.currentTime;
+        const src = c.createBufferSource(), gain = c.createGain();
+        src.buffer = spinLoopBuf; src.loop = true;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.05);
+        src.connect(gain); gain.connect(masterGain); src.start(now);
+        spinSource = src; spinGain = gain;
       }
+
       function stopSpinLoop() {
-        if (ratchetTimer) { clearInterval(ratchetTimer); ratchetTimer = null; }
-        if (spinWhirSource && spinWhirGain && ctx) {
+        if (spinSource && spinGain && ctx) {
           const now = ctx.currentTime;
-          try { spinWhirGain.gain.cancelScheduledValues(now); spinWhirGain.gain.setTargetAtTime(0.0001, now, 0.02); const s = spinWhirSource, g = spinWhirGain; setTimeout(() => { try { s.stop(); s.disconnect(); g.disconnect(); } catch (_) {} }, 90); } catch (_) {}
+          try {
+            spinGain.gain.cancelScheduledValues(now);
+            spinGain.gain.setTargetAtTime(0.0001, now, 0.018);
+            const s = spinSource, g = spinGain;
+            setTimeout(() => { try { s.stop(); s.disconnect(); g.disconnect(); } catch (_) {} }, 80);
+          } catch (_) {}
         }
-        spinWhirSource = null; spinWhirGain = null;
+        spinSource = null; spinGain = null;
       }
+
       function playReelStop(reelIndex = 0) {
         if (!enabled) return;
         playEnvTone({ freq: 96 - reelIndex * 3, endFreq: 42, type: 'sine', dur: 0.115, vol: 0.26, attack: 0.002 });
         playEnvTone({ freq: 820 - reelIndex * 25, endFreq: 260, type: 'triangle', dur: 0.032, vol: 0.09, attack: 0.0015 });
         playNoiseTransient({ filterType: 'bandpass', freq: 2800 + reelIndex * 110, Q: 2.8, dur: 0.028, vol: 0.12, delay: 0.012 });
       }
+
       function playSpecialSymbolHit(hitCount = 1) {
         if (!enabled) return;
         const scale = [523.25, 659.25, 783.99, 1046.5, 1318.5];
         playFMBell({ freq: scale[Math.min(scale.length - 1, Math.max(0, hitCount - 1))], dur: 0.45, vol: 0.15, ratio: 2.0, modIndex: 220, trackAsWin: false });
       }
-      function playBonusTease(durationMs = 1100) {
+
+      function playBonusTease(durationMs = 1000) {
         if (!enabled) return;
-        const durSec = Math.max(0.4, durationMs / 1000);
-        playEnvTone({ freq: 220, endFreq: 740, type: 'sawtooth', dur: durSec, vol: 0.06, attack: 0.05 });
-        playEnvTone({ freq: 330, endFreq: 1110, type: 'sine', dur: durSec, vol: 0.055, attack: 0.05 });
+        ensureContext();
+        const rate = Math.max(0.65, Math.min(2.2, 1000 / Math.max(400, durationMs)));
+        playBuffer(teaseBuf, { vol: 0.16, rate });
       }
+
       function playWinFanfare(tier = 'small', cascadeStep = 1) {
         if (!enabled) return;
         const pitchMult = Math.pow(2, ((Math.min(5, cascadeStep) - 1) * 2) / 12);
@@ -985,9 +1090,25 @@
           [261.63, 329.63, 392.0, 523.25].forEach(f => playEnvTone({ freq: f * pitchMult, type: 'sawtooth', dur: 0.72, vol: 0.042, attack: 0.04, delay: 0.42, trackAsWin: true }));
         }
       }
-      function playRollupTick(stepIndex = 0) { if (enabled) playFMBell({ freq: 1480 + (stepIndex % 5) * 95, dur: 0.055, vol: 0.065, ratio: 2.0, modIndex: 140, trackAsWin: true }); }
-      function playRollupDing() { if (!enabled) return; playFMBell({ freq: 1567.98, dur: 0.55, vol: 0.14, ratio: 2.76, modIndex: 260, trackAsWin: true }); playFMBell({ freq: 2093.0, dur: 0.45, vol: 0.08, ratio: 2.0, modIndex: 180, delay: 0.04, trackAsWin: true }); }
-      function playWheelTick() { if (!enabled) return; playNoiseTransient({ filterType: 'highpass', freq: 3200, Q: 1.5, dur: 0.01, vol: 0.05 }); playEnvTone({ freq: 960, endFreq: 520, type: 'triangle', dur: 0.024, vol: 0.055, attack: 0.0015 }); }
+
+      function playRollupTick(stepIndex = 0) {
+        if (!enabled) return;
+        ensureContext();
+        playBuffer(rollupTickBuf, { vol: 0.12, rate: 0.96 + (stepIndex % 5) * 0.035, trackAsWin: true });
+      }
+
+      function playRollupDing() {
+        if (!enabled) return;
+        ensureContext();
+        playBuffer(rollupDingBuf, { vol: 0.18, trackAsWin: true });
+      }
+
+      function playWheelTick() {
+        if (!enabled) return;
+        ensureContext();
+        playBuffer(wheelTickBuf, { vol: 0.15 });
+      }
+
       function playButtonClick(variant = 'ui') {
         if (!enabled) return;
         if (variant === 'spin') { playEnvTone({ freq: 190, endFreq: 90, type: 'triangle', dur: 0.055, vol: 0.16, attack: 0.002 }); playNoiseTransient({ filterType: 'bandpass', freq: 2400, Q: 2.0, dur: 0.016, vol: 0.07 }); }
@@ -996,12 +1117,14 @@
         else if (variant === 'betDown') playEnvTone({ freq: 560, endFreq: 420, type: 'triangle', dur: 0.03, vol: 0.075, attack: 0.002 });
         else playEnvTone({ freq: 650, endFreq: 520, type: 'triangle', dur: 0.026, vol: 0.06, attack: 0.002 });
       }
+
       function toggle() {
         enabled = !enabled;
         if (masterGain && ctx) masterGain.gain.setTargetAtTime(enabled ? 0.85 : 0, ctx.currentTime, 0.015);
         if (!enabled) { stopSpinLoop(); stopActiveWinAudio(); }
         return enabled;
       }
+
       return { toggle, startSpinLoop, stopSpinLoop, stopActiveWinAudio, playReelStop, playSpecialSymbolHit, playBonusTease, playWinFanfare, playRollupTick, playRollupDing, playWheelTick, playButtonClick };
     })();
 
@@ -1077,7 +1200,6 @@
       saveState();
     }
 
-    // Shared 52-card Deck Builder (used by Blackjack, Video Poker, Three Card Poker)
     const RANK_VAL = { '2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
     function buildDeck(decks = 1) {
       const suits = ['♠','♥','♦','♣'], ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'], d = [];
@@ -1177,7 +1299,7 @@
       rafId = requestAnimationFrame(step);
     }
 
-    // ==================== BUY BONUS & VIP SALON CHOOSER ====================
+    // Buy Bonus & VIP Salon Chooser
     function openBuyBonus() {
       if (state.spinning) return;
       AudioEngine.playButtonClick('ui');
@@ -1198,10 +1320,8 @@
 
     function openSalonChooser() {
       cancelActiveRollup();
-      $('chooseBjIcon').innerHTML = SVG_ICONS.TABLE;
-      $('chooseRlIcon').innerHTML = SVG_ICONS.WHEEL;
-      $('chooseVpIcon').innerHTML = SVG_ICONS.ACE;
-      $('chooseTcpIcon').innerHTML = SVG_ICONS.CROWN;
+      $('chooseBjIcon').innerHTML = SVG_ICONS.TABLE; $('chooseRlIcon').innerHTML = SVG_ICONS.WHEEL;
+      $('chooseVpIcon').innerHTML = SVG_ICONS.ACE; $('chooseTcpIcon').innerHTML = SVG_ICONS.CROWN;
       $('salonChooserModal').classList.add('open');
     }
     $('closeSalonChooser').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); $('salonChooserModal').classList.remove('open'); });
@@ -1210,7 +1330,7 @@
     $('btnEnterVP').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openVPModal(); });
     $('btnEnterTCP').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openTCPModal(); });
 
-    // ==================== 1. HIGH-LIMIT BLACKJACK ====================
+    // 1. High-Limit Blackjack
     const bj = { deck: [], player: [], dealer: [], bet: 0, inPlay: false, revealDealer: false };
     function bjDraw() { if (bj.deck.length < 30) bj.deck = buildDeck(6); return bj.deck.pop(); }
     function bjScore(hand) {
@@ -1262,7 +1382,7 @@
     $('bjStand').addEventListener('click', () => { if (!bj.inPlay) return; AudioEngine.playButtonClick('ui'); finishBJHand(); });
     $('bjDouble').addEventListener('click', async () => { if (!bj.inPlay || bj.player.length !== 2 || state.bankroll < bj.bet) return; AudioEngine.playButtonClick('betUp'); state.bankroll -= bj.bet; bj.bet *= 2; updateUI(); bj.player.push(bjDraw()); renderBJ(); await sleep(420); finishBJHand(); });
 
-    // ==================== 2. HIGH-LIMIT EUROPEAN ROULETTE ====================
+    // 2. High-Limit European Roulette
     const RL_WHEEL_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
     const RL_REDS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
     const rl = { chip: 5000, bets: {}, spinning: false, wheelAngle: 0, ballAngle: 0, ballRadius: 112 };
@@ -1371,19 +1491,16 @@
       requestAnimationFrame(anim);
     });
 
-    // ==================== 3. HIGH-LIMIT VIDEO POKER (JACKS OR BETTER) ====================
+    // 3. High-Limit Video Poker (Jacks or Better)
     const vp = { deck: [], hand: [], held: [false,false,false,false,false], bet: 0, phase: 'bet' };
-
     function evalVideoPoker(cards) {
       const vals = cards.map(c => c.val).sort((a, b) => a - b);
       const isFlush = cards.every(c => c.suit === cards[0].suit);
       const isWheel = vals.join(',') === '2,3,4,5,14';
       const isStraight = isWheel || (vals.every((v, i) => i === 0 || v === vals[i - 1] + 1));
-      const counts = {};
-      vals.forEach(v => counts[v] = (counts[v] || 0) + 1);
+      const counts = {}; vals.forEach(v => counts[v] = (counts[v] || 0) + 1);
       const freq = Object.values(counts).sort((a, b) => b - a);
       const highPair = Object.entries(counts).some(([v, cnt]) => cnt === 2 && Number(v) >= 11);
-
       if (isFlush && vals.join(',') === '10,11,12,13,14') return { code: 'RF', name: 'ROYAL FLUSH', mult: 800 };
       if (isFlush && isStraight) return { code: 'SF', name: 'STRAIGHT FLUSH', mult: 50 };
       if (freq[0] === 4) return { code: '4K', name: 'FOUR OF A KIND', mult: 25 };
@@ -1395,11 +1512,8 @@
       if (highPair) return { code: 'JB', name: 'JACKS OR BETTER', mult: 1 };
       return { code: null, name: 'NO WINNING HAND', mult: 0 };
     }
-
     function renderVP(winCode = null) {
-      $('vpBankVal').textContent = fmt(state.bankroll);
-      $('vpBetVal').textContent = fmt(vp.bet);
-      $('vpTopPrize').textContent = fmt(vp.bet * 800);
+      $('vpBankVal').textContent = fmt(state.bankroll); $('vpBetVal').textContent = fmt(vp.bet); $('vpTopPrize').textContent = fmt(vp.bet * 800);
       document.querySelectorAll('#vpPaytable .vp-pt-row').forEach(r => r.classList.toggle('hit', winCode && r.dataset.hand === winCode));
       const wrap = $('vpCards'); wrap.innerHTML = '';
       if (vp.hand.length === 0) {
@@ -1409,210 +1523,124 @@
           const slot = document.createElement('div');
           slot.className = 'vp-card-slot' + (vp.held[i] ? ' held' : '');
           slot.innerHTML = `${cardHTML(c)}<div class="vp-hold-tag">${vp.held[i] ? 'HELD' : 'HOLD'}</div>`;
-          if (vp.phase === 'hold') {
-            slot.addEventListener('click', () => {
-              AudioEngine.playButtonClick('ui');
-              vp.held[i] = !vp.held[i];
-              renderVP();
-            });
-          }
+          if (vp.phase === 'hold') slot.addEventListener('click', () => { AudioEngine.playButtonClick('ui'); vp.held[i] = !vp.held[i]; renderVP(); });
           wrap.appendChild(slot);
         });
       }
       const betting = vp.phase === 'bet';
-      $('vpDeal').disabled = !betting || vp.bet <= 0;
-      $('vpDraw').disabled = vp.phase !== 'hold';
-      $('vpClear').disabled = !betting || vp.bet <= 0;
-      $('vpAllIn').disabled = !betting || state.bankroll <= 0;
+      $('vpDeal').disabled = !betting || vp.bet <= 0; $('vpDraw').disabled = vp.phase !== 'hold';
+      $('vpClear').disabled = !betting || vp.bet <= 0; $('vpAllIn').disabled = !betting || state.bankroll <= 0;
       document.querySelectorAll('#vpChipRack .vip-chip-btn').forEach(btn => { btn.disabled = !betting || state.bankroll < Number(btn.dataset.chip); });
     }
-
-    function openVPModal() {
-      vp.hand = []; vp.held = [false,false,false,false,false]; vp.bet = 0; vp.phase = 'bet';
-      $('vpStatus').textContent = 'SELECT HIGH-LIMIT CHIPS & CLICK DEAL';
-      renderVP(); $('vpModal').classList.add('open');
-    }
-    $('closeVP').addEventListener('click', () => {
-      if (vp.phase === 'hold') return;
-      if (vp.bet > 0) { state.bankroll += vp.bet; vp.bet = 0; updateUI(); }
-      AudioEngine.playButtonClick('ui'); $('vpModal').classList.remove('open');
-    });
+    function openVPModal() { vp.hand = []; vp.held = [false,false,false,false,false]; vp.bet = 0; vp.phase = 'bet'; $('vpStatus').textContent = 'SELECT HIGH-LIMIT CHIPS & CLICK DEAL'; renderVP(); $('vpModal').classList.add('open'); }
+    $('closeVP').addEventListener('click', () => { if (vp.phase === 'hold') return; if (vp.bet > 0) { state.bankroll += vp.bet; vp.bet = 0; updateUI(); } AudioEngine.playButtonClick('ui'); $('vpModal').classList.remove('open'); });
     document.querySelectorAll('#vpChipRack .vip-chip-btn').forEach(btn => btn.addEventListener('click', () => {
-      if (vp.phase !== 'bet') return;
-      const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
+      if (vp.phase !== 'bet') return; const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
       AudioEngine.playButtonClick('betUp'); state.bankroll -= val; vp.bet += val;
       $('vpStatus').textContent = `WAGER: ${fmt(vp.bet)} — CLICK DEAL 5 CARDS`; updateUI(); renderVP();
     }));
     $('vpAllIn').addEventListener('click', () => { if (vp.phase !== 'bet' || state.bankroll <= 0) return; AudioEngine.playButtonClick('betUp'); vp.bet += Math.floor(state.bankroll); state.bankroll = 0; $('vpStatus').textContent = `ALL-IN: ${fmt(vp.bet)} — CLICK DEAL 5 CARDS`; updateUI(); renderVP(); });
     $('vpClear').addEventListener('click', () => { if (vp.phase !== 'bet' || vp.bet <= 0) return; AudioEngine.playButtonClick('betDown'); state.bankroll += vp.bet; vp.bet = 0; $('vpStatus').textContent = 'WAGER CLEARED — SELECT CHIPS'; updateUI(); renderVP(); });
-
     $('vpDeal').addEventListener('click', () => {
       if (vp.phase !== 'bet' || vp.bet <= 0) return;
-      AudioEngine.playButtonClick('spin');
-      vp.deck = buildDeck(1);
+      AudioEngine.playButtonClick('spin'); vp.deck = buildDeck(1);
       vp.hand = [vp.deck.pop(), vp.deck.pop(), vp.deck.pop(), vp.deck.pop(), vp.deck.pop()];
-      vp.held = [false,false,false,false,false];
-      vp.phase = 'hold';
+      vp.held = [false,false,false,false,false]; vp.phase = 'hold';
       const preview = evalVideoPoker(vp.hand);
       $('vpStatus').textContent = preview.mult > 0 ? `DEALT ${preview.name}! TAP CARDS TO HOLD, THEN DRAW` : 'TAP CARDS TO HOLD, THEN CLICK DRAW';
       renderVP(preview.code);
     });
-
     $('vpDraw').addEventListener('click', () => {
       if (vp.phase !== 'hold') return;
       AudioEngine.playReelStop(2);
       for (let i = 0; i < 5; i++) if (!vp.held[i]) vp.hand[i] = vp.deck.pop();
-      const res = evalVideoPoker(vp.hand);
-      const payout = vp.bet * res.mult;
-      vp.phase = 'bet';
+      const res = evalVideoPoker(vp.hand), payout = vp.bet * res.mult; vp.phase = 'bet';
       if (payout > 0) {
         state.bankroll += payout; state.lastWin = payout;
         $('vpStatus').textContent = `${res.name} (${res.mult}X) → WON ${fmt(payout)}!`;
         AudioEngine.playWinFanfare(res.mult >= 9 ? 'big' : res.mult >= 3 ? 'medium' : 'small', 2);
         if (payout >= 50000) showBigWinOverlay(payout, `${res.name}!!`);
-      } else {
-        $('vpStatus').textContent = 'NO WINNING HAND — PLACE YOUR NEXT WAGER';
-      }
+      } else $('vpStatus').textContent = 'NO WINNING HAND — PLACE YOUR NEXT WAGER';
       vp.bet = 0; updateUI(); renderVP(res.code);
     });
 
-    // ==================== 4. HIGH-LIMIT THREE CARD POKER ====================
+    // 4. High-Limit Three Card Poker
     const tcp = { deck: [], player: [], dealer: [], ante: 0, pp: 0, spot: 'ante', inPlay: false, revealDealer: false };
-
     function evalThreeCard(cards) {
       const vals = cards.map(c => c.val).sort((a, b) => b - a);
       const isFlush = cards[0].suit === cards[1].suit && cards[1].suit === cards[2].suit;
       const isWheel = vals[0] === 14 && vals[1] === 3 && vals[2] === 2;
       const isStraight = isWheel || (vals[0] === vals[1] + 1 && vals[1] === vals[2] + 1);
       const strHigh = isWheel ? 3 : vals[0];
-
       if (isFlush && isStraight) return { tier: 5, name: 'STRAIGHT FLUSH', tie: [strHigh], ppMult: 40, anteBonus: 5 };
       if (vals[0] === vals[1] && vals[1] === vals[2]) return { tier: 4, name: 'THREE OF A KIND', tie: [vals[0]], ppMult: 30, anteBonus: 4 };
       if (isStraight) return { tier: 3, name: 'STRAIGHT', tie: [strHigh], ppMult: 6, anteBonus: 1 };
       if (isFlush) return { tier: 2, name: 'FLUSH', tie: vals, ppMult: 3, anteBonus: 0 };
-      if (vals[0] === vals[1] || vals[1] === vals[2]) {
-        const pairV = vals[1], kick = vals[0] === vals[1] ? vals[2] : vals[0];
-        return { tier: 1, name: 'PAIR', tie: [pairV, kick], ppMult: 1, anteBonus: 0 };
-      }
+      if (vals[0] === vals[1] || vals[1] === vals[2]) { const pairV = vals[1], kick = vals[0] === vals[1] ? vals[2] : vals[0]; return { tier: 1, name: 'PAIR', tie: [pairV, kick], ppMult: 1, anteBonus: 0 }; }
       return { tier: 0, name: `${cards.find(c => c.val === vals[0]).rank}-HIGH`, tie: vals, ppMult: 0, anteBonus: 0 };
     }
-
     function compareThreeCard(a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
       for (let i = 0; i < Math.min(a.tie.length, b.tie.length); i++) if (a.tie[i] !== b.tie[i]) return a.tie[i] - b.tie[i];
       return 0;
     }
-
     function renderTCP() {
-      $('tcpBankVal').textContent = fmt(state.bankroll);
-      $('tcpAnteVal').textContent = fmt(tcp.ante);
-      $('tcpPpVal').textContent = fmt(tcp.pp);
-      $('tcpSpotAnteAmt').textContent = fmt(tcp.ante);
-      $('tcpSpotPpAmt').textContent = fmt(tcp.pp);
-      $('tcpSpotAnte').classList.toggle('active', tcp.spot === 'ante');
-      $('tcpSpotPP').classList.toggle('active', tcp.spot === 'pp');
-
+      $('tcpBankVal').textContent = fmt(state.bankroll); $('tcpAnteVal').textContent = fmt(tcp.ante); $('tcpPpVal').textContent = fmt(tcp.pp);
+      $('tcpSpotAnteAmt').textContent = fmt(tcp.ante); $('tcpSpotPpAmt').textContent = fmt(tcp.pp);
+      $('tcpSpotAnte').classList.toggle('active', tcp.spot === 'ante'); $('tcpSpotPP').classList.toggle('active', tcp.spot === 'pp');
       $('tcpDealerCards').innerHTML = tcp.dealer.length ? tcp.dealer.map(c => cardHTML(c, !tcp.revealDealer)).join('') : '';
       $('tcpPlayerCards').innerHTML = tcp.player.length ? tcp.player.map(c => cardHTML(c)).join('') : '';
       $('tcpPlayerRank').textContent = tcp.player.length ? evalThreeCard(tcp.player).name : '—';
       $('tcpDealerRank').textContent = tcp.dealer.length ? (tcp.revealDealer ? evalThreeCard(tcp.dealer).name : 'HIDDEN') : '—';
-
-      $('tcpDeal').disabled = tcp.inPlay || tcp.ante <= 0;
-      $('tcpPlay').disabled = !tcp.inPlay || state.bankroll < tcp.ante;
+      $('tcpDeal').disabled = tcp.inPlay || tcp.ante <= 0; $('tcpPlay').disabled = !tcp.inPlay || state.bankroll < tcp.ante;
       $('tcpPlay').textContent = tcp.ante > 0 ? `PLAY (+${fmtShort(tcp.ante)})` : 'PLAY (MATCH ANTE)';
-      $('tcpFold').disabled = !tcp.inPlay;
-      $('tcpClear').disabled = tcp.inPlay || (tcp.ante + tcp.pp) <= 0;
+      $('tcpFold').disabled = !tcp.inPlay; $('tcpClear').disabled = tcp.inPlay || (tcp.ante + tcp.pp) <= 0;
       document.querySelectorAll('#tcpChipRack .vip-chip-btn').forEach(btn => { btn.disabled = tcp.inPlay || state.bankroll < Number(btn.dataset.chip); });
     }
-
-    function openTCPModal() {
-      tcp.player = []; tcp.dealer = []; tcp.ante = 0; tcp.pp = 0; tcp.spot = 'ante'; tcp.inPlay = false; tcp.revealDealer = false;
-      $('tcpStatus').textContent = 'PLACE AN ANTE (AND OPTIONAL PAIR PLUS), THEN DEAL';
-      renderTCP(); $('tcpModal').classList.add('open');
-    }
-    $('closeTCP').addEventListener('click', () => {
-      if (tcp.inPlay) return;
-      if (tcp.ante + tcp.pp > 0) { state.bankroll += tcp.ante + tcp.pp; tcp.ante = 0; tcp.pp = 0; updateUI(); }
-      AudioEngine.playButtonClick('ui'); $('tcpModal').classList.remove('open');
-    });
+    function openTCPModal() { tcp.player = []; tcp.dealer = []; tcp.ante = 0; tcp.pp = 0; tcp.spot = 'ante'; tcp.inPlay = false; tcp.revealDealer = false; $('tcpStatus').textContent = 'PLACE AN ANTE (AND OPTIONAL PAIR PLUS), THEN DEAL'; renderTCP(); $('tcpModal').classList.add('open'); }
+    $('closeTCP').addEventListener('click', () => { if (tcp.inPlay) return; if (tcp.ante + tcp.pp > 0) { state.bankroll += tcp.ante + tcp.pp; tcp.ante = 0; tcp.pp = 0; updateUI(); } AudioEngine.playButtonClick('ui'); $('tcpModal').classList.remove('open'); });
     $('tcpSpotAnte').addEventListener('click', () => { if (!tcp.inPlay) { AudioEngine.playButtonClick('ui'); tcp.spot = 'ante'; renderTCP(); } });
     $('tcpSpotPP').addEventListener('click', () => { if (!tcp.inPlay) { AudioEngine.playButtonClick('ui'); tcp.spot = 'pp'; renderTCP(); } });
     document.querySelectorAll('#tcpChipRack .vip-chip-btn').forEach(btn => btn.addEventListener('click', () => {
-      if (tcp.inPlay) return;
-      const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
+      if (tcp.inPlay) return; const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
       AudioEngine.playButtonClick('betUp'); state.bankroll -= val;
       if (tcp.spot === 'ante') tcp.ante += val; else tcp.pp += val;
-      $('tcpStatus').textContent = `ANTE: ${fmt(tcp.ante)} · PAIR PLUS: ${fmt(tcp.pp)} — CLICK DEAL`;
-      updateUI(); renderTCP();
+      $('tcpStatus').textContent = `ANTE: ${fmt(tcp.ante)} · PAIR PLUS: ${fmt(tcp.pp)} — CLICK DEAL`; updateUI(); renderTCP();
     }));
-    $('tcpClear').addEventListener('click', () => {
-      if (tcp.inPlay || (tcp.ante + tcp.pp) <= 0) return;
-      AudioEngine.playButtonClick('betDown'); state.bankroll += tcp.ante + tcp.pp; tcp.ante = 0; tcp.pp = 0;
-      $('tcpStatus').textContent = 'BETS CLEARED — PLACE YOUR ANTE'; updateUI(); renderTCP();
-    });
-
+    $('tcpClear').addEventListener('click', () => { if (tcp.inPlay || (tcp.ante + tcp.pp) <= 0) return; AudioEngine.playButtonClick('betDown'); state.bankroll += tcp.ante + tcp.pp; tcp.ante = 0; tcp.pp = 0; $('tcpStatus').textContent = 'BETS CLEARED — PLACE YOUR ANTE'; updateUI(); renderTCP(); });
     $('tcpDeal').addEventListener('click', () => {
       if (tcp.inPlay || tcp.ante <= 0) return;
-      AudioEngine.playButtonClick('spin');
-      tcp.deck = buildDeck(1);
-      tcp.player = [tcp.deck.pop(), tcp.deck.pop(), tcp.deck.pop()];
-      tcp.dealer = [tcp.deck.pop(), tcp.deck.pop(), tcp.deck.pop()];
+      AudioEngine.playButtonClick('spin'); tcp.deck = buildDeck(1);
+      tcp.player = [tcp.deck.pop(), tcp.deck.pop(), tcp.deck.pop()]; tcp.dealer = [tcp.deck.pop(), tcp.deck.pop(), tcp.deck.pop()];
       tcp.inPlay = true; tcp.revealDealer = false;
-      $('tcpStatus').textContent = `YOU HAVE ${evalThreeCard(tcp.player).name} — PLAY OR FOLD?`;
-      renderTCP();
+      $('tcpStatus').textContent = `YOU HAVE ${evalThreeCard(tcp.player).name} — PLAY OR FOLD?`; renderTCP();
     });
-
-    $('tcpFold').addEventListener('click', () => {
-      if (!tcp.inPlay) return;
-      AudioEngine.playButtonClick('betDown');
-      tcp.inPlay = false; tcp.revealDealer = true;
-      $('tcpStatus').textContent = 'HAND FOLDED — PLACE YOUR NEXT WAGER';
-      tcp.ante = 0; tcp.pp = 0; renderTCP();
-    });
-
+    $('tcpFold').addEventListener('click', () => { if (!tcp.inPlay) return; AudioEngine.playButtonClick('betDown'); tcp.inPlay = false; tcp.revealDealer = true; $('tcpStatus').textContent = 'HAND FOLDED — PLACE YOUR NEXT WAGER'; tcp.ante = 0; tcp.pp = 0; renderTCP(); });
     $('tcpPlay').addEventListener('click', () => {
       if (!tcp.inPlay || state.bankroll < tcp.ante) return;
-      AudioEngine.playReelStop(3);
-      const playBet = tcp.ante;
-      state.bankroll -= playBet;
-      tcp.inPlay = false; tcp.revealDealer = true;
-
+      AudioEngine.playReelStop(3); const playBet = tcp.ante; state.bankroll -= playBet; tcp.inPlay = false; tcp.revealDealer = true;
       const pEval = evalThreeCard(tcp.player), dEval = evalThreeCard(tcp.dealer);
-      const dealerQualifies = dEval.tier > 0 || dEval.tie[0] >= 12; // Queen-High+
+      const dealerQualifies = dEval.tier > 0 || dEval.tie[0] >= 12;
       let totalReturn = 0, notes = [];
-
-      // Pair Plus evaluates independently on Play
-      if (tcp.pp > 0 && pEval.ppMult > 0) {
-        const ppWin = tcp.pp * (pEval.ppMult + 1);
-        totalReturn += ppWin; notes.push(`PAIR PLUS ${pEval.ppMult}:1`);
-      }
-      // Ante Bonus pays regardless of Dealer hand
-      if (pEval.anteBonus > 0) {
-        totalReturn += tcp.ante * pEval.anteBonus; notes.push(`ANTE BONUS ${pEval.anteBonus}:1`);
-      }
-
-      if (!dealerQualifies) {
-        totalReturn += tcp.ante * 2 + playBet; // Ante pays 1:1, Play pushes
-        notes.unshift('DEALER NO QUALIFY (ANTE 1:1)');
-      } else {
+      if (tcp.pp > 0 && pEval.ppMult > 0) { totalReturn += tcp.pp * (pEval.ppMult + 1); notes.push(`PAIR PLUS ${pEval.ppMult}:1`); }
+      if (pEval.anteBonus > 0) { totalReturn += tcp.ante * pEval.anteBonus; notes.push(`ANTE BONUS ${pEval.anteBonus}:1`); }
+      if (!dealerQualifies) { totalReturn += tcp.ante * 2 + playBet; notes.unshift('DEALER NO QUALIFY (ANTE 1:1)'); }
+      else {
         const cmp = compareThreeCard(pEval, dEval);
         if (cmp > 0) { totalReturn += (tcp.ante + playBet) * 2; notes.unshift(`YOU WIN (${pEval.name})`); }
         else if (cmp === 0) { totalReturn += tcp.ante + playBet; notes.unshift('PUSH'); }
         else notes.unshift(`DEALER WINS (${dEval.name})`);
       }
-
       if (totalReturn > 0) {
         state.bankroll += totalReturn; state.lastWin = totalReturn;
         $('tcpStatus').textContent = `${notes.join(' · ')} → ${fmt(totalReturn)}!`;
         AudioEngine.playWinFanfare(totalReturn >= 50000 ? 'big' : 'medium', 2);
         if (totalReturn >= 50000) showBigWinOverlay(totalReturn, `3-CARD ${pEval.name}!!`);
-      } else {
-        $('tcpStatus').textContent = `${notes.join(' · ')} — PLACE YOUR NEXT WAGER`;
-      }
+      } else $('tcpStatus').textContent = `${notes.join(' · ')} — PLACE YOUR NEXT WAGER`;
       tcp.ante = 0; tcp.pp = 0; updateUI(); renderTCP();
     });
 
-    // ==================== PAYTABLE & BET STEPPERS ====================
+    // Paytable & Bet Steppers
     function openPaytable() {
       AudioEngine.playButtonClick('ui');
       const bet = totalBet(); $('ptBetNote').textContent = `Payouts shown per winning way at current Total Bet: ${fmt(bet)}`;
