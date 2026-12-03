@@ -148,6 +148,19 @@
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
     }
 
+    .pill-btn.buy-bonus {
+      border-color: var(--gold-bright);
+      color: #070a08;
+      background: linear-gradient(135deg, #f6e08c, #d4af37);
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    }
+    .pill-btn.buy-bonus:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 0 16px rgba(246, 224, 140, 0.55);
+      color: #070a08;
+    }
+
     .jackpots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
 
     .jp-box {
@@ -246,6 +259,43 @@
     }
 
     .payline-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+    /* Floating Payout Callouts Layer */
+    .float-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      overflow: hidden;
+    }
+
+    .float-payout {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.18rem;
+      letter-spacing: 0.6px;
+      color: #6ee7b7;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 14px rgba(16, 185, 129, 0.85);
+      background: rgba(5, 12, 9, 0.78);
+      border: 1px solid rgba(246, 224, 140, 0.65);
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      animation: floatUpFade 0.95s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+    }
+    .float-payout.gold {
+      color: var(--gold-bright);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 16px rgba(212, 175, 55, 0.9);
+    }
+
+    @keyframes floatUpFade {
+      0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.75); }
+      18%  { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
+      72%  { opacity: 1; transform: translate(-50%, -125%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -165%) scale(0.94); }
+    }
 
     /* 6-column layout: 5 standard reels + 1 VIP Booster reel */
     .reel-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
@@ -353,6 +403,16 @@
       position: relative;
       overflow: hidden;
       transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s, opacity 0.2s;
+    }
+
+    /* Gravity drop-in animation for newly cascaded tiles */
+    .cell.drop-in .cell-inner {
+      animation: cascadeDrop 0.2s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
+    @keyframes cascadeDrop {
+      0%   { transform: translateY(-26px) scale(0.94); opacity: 0.3; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
     }
 
     .cell.vip-dim .cell-inner {
@@ -478,26 +538,28 @@
 
     .win-amount { font-family: 'Montserrat', sans-serif; color: var(--emerald); text-shadow: 0 0 14px rgba(16, 185, 129, 0.65); font-weight: 900; font-variant-numeric: tabular-nums; }
 
-    .controls { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1.1fr; gap: 10px; align-items: center; }
-    .stat-box { background: rgba(7, 10, 8, 0.85); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-    .stat-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 2px; }
-    .stat-val { font-size: 1.15rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    /* 5-slot controls bar with dedicated Last Win readout */
+    .controls { display: grid; grid-template-columns: 1fr 0.92fr 1.18fr 0.88fr 1fr; gap: 8px; align-items: center; }
+    .stat-box { background: rgba(7, 10, 8, 0.85); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .stat-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.3px; color: var(--muted); margin-bottom: 2px; white-space: nowrap; }
+    .stat-val { font-size: 1.08rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    .stat-val.last-win-val { color: var(--emerald); text-shadow: 0 0 10px rgba(16, 185, 129, 0.35); }
 
-    .bet-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bet-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .step-btn {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 28px; height: 28px; border-radius: 8px;
       border: 1px solid rgba(212, 175, 55, 0.45); background: var(--panel-light);
-      color: var(--gold-bright); font-family: inherit; font-size: 1.1rem; font-weight: 800;
+      color: var(--gold-bright); font-family: inherit; font-size: 1.05rem; font-weight: 800;
       cursor: pointer; touch-action: none;
     }
     .step-btn:hover { background: rgba(212, 175, 55, 0.16); }
     .step-btn:active { background: rgba(212, 175, 55, 0.3); transform: scale(0.95); }
 
-    .tier-group { display: flex; gap: 6px; justify-content: center; }
+    .tier-group { display: flex; gap: 5px; justify-content: center; }
     .tier-btn {
-      flex: 1; padding: 10px 6px; border-radius: 8px; border: 1px solid var(--border);
+      flex: 1; padding: 10px 4px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--panel-light); color: var(--muted); font-family: inherit;
-      font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
     }
     .tier-btn.active {
       border-color: var(--gold-bright);
@@ -509,7 +571,7 @@
     .spin-btn {
       height: 52px; border-radius: 12px; border: 1px solid var(--gold-bright);
       background: linear-gradient(135deg, #065f46 0%, #064e3b 52%, #856404 100%);
-      color: #fff9e6; font-family: 'Cinzel', serif; font-size: 1.12rem; font-weight: 900; letter-spacing: 3.5px;
+      color: #fff9e6; font-family: 'Cinzel', serif; font-size: 1.08rem; font-weight: 900; letter-spacing: 3px;
       cursor: pointer; box-shadow: 0 0 22px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 244, 194, 0.35); transition: all 0.18s;
     }
     .spin-btn.stop-mode {
@@ -521,6 +583,7 @@
     .spin-btn.stop-mode:hover:not(:disabled) { box-shadow: 0 0 28px rgba(225, 29, 72, 0.72); }
     .spin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 5, 4, 0.9); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal-card {
@@ -537,6 +600,97 @@
     .close-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
     .modal-title { font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 900; letter-spacing: 2.2px; color: var(--gold-bright); margin-bottom: 4px; }
     .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Buy Bonus Cards */
+    .buy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .buy-card {
+      background: linear-gradient(160deg, #14201a 0%, #080c0a 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .buy-icon { width: 54px; height: 54px; }
+    .buy-name { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.2px; }
+    .buy-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; min-height: 40px; }
+    .buy-cost { font-size: 1.1rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; margin: 2px 0; }
+    .buy-action-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, #065f46, #064e3b 55%, #856404);
+      color: #fff9e6;
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 1.6px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .buy-action-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 18px rgba(212, 175, 55, 0.45); }
+    .buy-action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Big Win / VIP Jackpot Celebration Overlay */
+    .bigwin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.22) 0%, rgba(3, 5, 4, 0.86) 72%);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+    }
+    .bigwin-overlay.open { display: flex; }
+    #coinCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .bigwin-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 40px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(16, 26, 21, 0.94) 0%, rgba(7, 10, 8, 0.96) 100%);
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.42), inset 0 0 30px rgba(16, 185, 129, 0.2);
+      animation: bigWinPop 0.35s cubic-bezier(0.2, 1.35, 0.4, 1) both;
+    }
+    @keyframes bigWinPop {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .bigwin-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #fffbe6 0%, #f6e08c 45%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.65));
+      margin-bottom: 8px;
+    }
+    .bigwin-amt {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      font-weight: 900;
+      color: #6ee7b7;
+      text-shadow: 0 0 24px rgba(16, 185, 129, 0.8);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+    .bigwin-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
 
     .pt-section-title { font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.6px; color: var(--gold-bright); margin: 14px 0 8px; text-transform: uppercase; }
     .pt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -593,11 +747,12 @@
       .cell { padding: 2px; }
       .jackpots { grid-template-columns: repeat(2, 1fr); }
       .controls { grid-template-columns: 1fr 1fr; }
+      .spin-btn { grid-column: 1 / -1; }
       .sym-svg-wrap { width: 34px; height: 34px; }
       .sym-tag { font-size: 0.43rem; letter-spacing: 0.4px; }
       .vip-header-pill { font-size: 0.4rem; padding: 1px 4px; }
       .pt-grid { grid-template-columns: repeat(2, 1fr); }
-      .pt-features { grid-template-columns: 1fr; }
+      .pt-features, .buy-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -651,6 +806,7 @@
         <span class="brand-accent">VIP</span>
       </div>
       <div class="top-actions">
+        <button class="pill-btn buy-bonus" id="btnBuyBonus">BUY BONUS</button>
         <button class="pill-btn gold-outline" id="btnPaytable">PAYTABLE & RULES</button>
         <button class="pill-btn active" id="btnSound">SOUND: ON</button>
         <button class="pill-btn" id="btnAuto">AUTO: OFF</button>
@@ -680,6 +836,7 @@
 
     <div class="reel-frame" id="reelFrame" title="Click or tap reels to Spin / Stop">
       <svg class="payline-svg" id="paylineSvg"></svg>
+      <div class="float-layer" id="floatLayer"></div>
       <div class="reel-grid" id="reelGrid"></div>
     </div>
 
@@ -689,6 +846,11 @@
       <div class="stat-box">
         <div class="stat-label">BANKROLL</div>
         <div class="stat-val" id="bankrollVal">$5,000</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label">LAST WIN</div>
+        <div class="stat-val last-win-val" id="lastWinVal">$0</div>
       </div>
 
       <div class="stat-box">
@@ -710,6 +872,35 @@
     </div>
   </div>
 
+  <!-- VIP SALON BUY BONUS MODAL -->
+  <div class="modal-backdrop" id="buyBonusModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">VIP SALON // BUY BONUS</div>
+          <div class="modal-sub" style="margin-bottom:0;" id="buyBetNote">Instant entry scaled to your current Total Bet: $10</div>
+        </div>
+        <button class="close-btn" id="closeBuyBonus">✕</button>
+      </div>
+      <div class="buy-grid">
+        <div class="buy-card">
+          <div class="buy-icon" id="buyWheelIcon"></div>
+          <div class="buy-name">SAFE DIAL WHEEL</div>
+          <div class="buy-desc">Instant entry into the 3-Tier Concentric Bonus Wheel (50X Total Bet).</div>
+          <div class="buy-cost" id="buyWheelCost">$500</div>
+          <button class="buy-action-btn" id="btnConfirmWheel">BUY FOR $500</button>
+        </div>
+        <div class="buy-card">
+          <div class="buy-icon" id="buyHoldIcon"></div>
+          <div class="buy-name">CHIP LINK</div>
+          <div class="buy-desc">Instant 5×5 Hold & Spin with 5 locked Gold Chips & 3 Respins (60X Total Bet).</div>
+          <div class="buy-cost" id="buyHoldCost">$600</div>
+          <button class="buy-action-btn" id="btnConfirmHold">BUY FOR $600</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PAYTABLE & RULES MODAL -->
   <div class="modal-backdrop" id="paytableModal">
     <div class="modal-card wide">
@@ -727,7 +918,7 @@
         <div class="pt-feat"><strong>6TH VIP BOOSTER REEL (CENTER WINDOW)</strong>Lands on <strong>2X / 3X / 5X / 10X</strong> to multiply all cascade wins on Reels 1–5, <strong>CHIP COLLECT</strong> to instantly pay all Gold Chips on screen, or <strong>SAFE +15%</strong> to charge the Bank Safe!</div>
         <div class="pt-feat"><strong>BLACK VIP CARD (EXPANDING WILD)</strong>Substitutes for all paying symbols. Landing on Reel 3 expands to fill the entire 5-tile column for that cascade.</div>
         <div class="pt-feat"><strong>LOCKED BRIEFCASE (MYSTERY)</strong>All Briefcases on screen unlock simultaneously into the same paying symbol before wins are evaluated.</div>
-        <div class="pt-feat"><strong>SAFE DIAL & GOLD CASINO CHIP</strong>Land 4+ Safe Dials for the 3-Tier Bonus Wheel, or 5+ Gold Chips for 5×5 Chip Link Hold & Spin!</div>
+        <div class="pt-feat"><strong>SAFE DIAL & GOLD CASINO CHIP</strong>Land 4+ Safe Dials for the 3-Tier Bonus Wheel, or 5+ Gold Chips for 5×5 Chip Link Hold & Spin — or enter instantly via <strong>BUY BONUS</strong>!</div>
       </div>
       <div class="pt-section-title">3,125-Ways, Cascades & Scaled Jackpots</div>
       <div class="pt-rules">
@@ -767,6 +958,16 @@
       <div class="modal-title" style="color:var(--gold-bright);">BANK SAFE PICK-ME</div>
       <div class="modal-sub" id="pickStatus">Crack safe boxes to match 3 identical Jackpot tiers!</div>
       <div class="pick-grid" id="pickGrid"></div>
+    </div>
+  </div>
+
+  <!-- BIG WIN / VIP JACKPOT CELEBRATION OVERLAY -->
+  <div class="bigwin-overlay" id="bigWinOverlay">
+    <canvas id="coinCanvas"></canvas>
+    <div class="bigwin-card">
+      <div class="bigwin-title" id="bigWinTitle">HIGH-ROLLER WIN!</div>
+      <div class="bigwin-amt" id="bigWinAmt">$0</div>
+      <div class="bigwin-hint">CLICK ANYWHERE TO CONTINUE</div>
     </div>
   </div>
 
@@ -1027,7 +1228,7 @@
 
       function playBonusTease(durationMs = 1100) {
         if (!enabled) return;
-        const durSec = Math.max(0.5, durationMs / 1000);
+        const durSec = Math.max(0.4, durationMs / 1000);
         playEnvTone({ freq: 220, endFreq: 740, type: 'sawtooth', dur: durSec, vol: 0.06, attack: 0.05 });
         playEnvTone({ freq: 330, endFreq: 1110, type: 'sine', dur: durSec, vol: 0.055, attack: 0.05 });
       }
@@ -1110,6 +1311,7 @@
 
     const state = {
       bankroll: Number(localStorage.getItem(STORAGE_BANK)) || 5000,
+      lastWin: 0,
       baseBet: 10,
       tier: 1,
       vault: Number(localStorage.getItem(STORAGE_VAULT)) || 20,
@@ -1141,6 +1343,7 @@
     function updateUI() {
       const jp = getJackpots();
       $('bankrollVal').textContent = fmt(state.bankroll);
+      $('lastWinVal').textContent = fmt(state.lastWin);
       $('betVal').textContent = fmt(totalBet());
       $('jpGrand').textContent = fmt(jp.grand);
       $('jpMajor').textContent = fmt(jp.major);
@@ -1151,11 +1354,116 @@
       saveState();
     }
 
+    // ==================== FLOATING PAYOUT CALLOUTS ====================
+    function spawnFloatingCallout(coords, amount, isGold = false) {
+      if (!coords || coords.length === 0 || amount <= 0) return;
+      const frameRect = $('reelFrame').getBoundingClientRect();
+      let sumX = 0, sumY = 0, count = 0;
+      coords.forEach(([c, r]) => {
+        const el = $(`cell-${c}-${r}`);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          sumX += rect.left - frameRect.left + rect.width / 2;
+          sumY += rect.top - frameRect.top + rect.height / 2;
+          count++;
+        }
+      });
+      if (count === 0) return;
+      const tag = document.createElement('div');
+      tag.className = 'float-payout' + (isGold ? ' gold' : '');
+      tag.textContent = '+' + fmt(amount);
+      tag.style.left = Math.max(60, Math.min(frameRect.width - 60, sumX / count)) + 'px';
+      tag.style.top = Math.max(36, Math.min(frameRect.height - 36, sumY / count)) + 'px';
+      $('floatLayer').appendChild(tag);
+      setTimeout(() => tag.remove(), 980);
+    }
+
+    // ==================== BIG WIN / VIP JACKPOT CANVAS OVERLAY ====================
+    let bigWinActiveCancel = null;
+    function showBigWinOverlay(amount, titleText = 'HIGH-ROLLER WIN!') {
+      return new Promise(resolve => {
+        const overlay = $('bigWinOverlay');
+        const canvas = $('coinCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        $('bigWinTitle').textContent = titleText;
+        $('bigWinAmt').textContent = '$0';
+        overlay.classList.add('open');
+
+        // Create gold coins & emerald sparkles
+        const particles = Array.from({ length: 68 }, () => ({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+          y: canvas.height / 2 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 8 + 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          isSparkle: Math.random() < 0.35,
+          color: Math.random() < 0.72 ? '#f6e08c' : '#34d399'
+        }));
+
+        const startTime = performance.now();
+        const dur = 1600;
+        let rafId = null, closed = false;
+
+        const close = () => {
+          if (closed) return;
+          closed = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          overlay.classList.remove('open');
+          overlay.removeEventListener('click', close);
+          bigWinActiveCancel = null;
+          resolve();
+        };
+        bigWinActiveCancel = close;
+        overlay.addEventListener('click', close);
+
+        function frame(now) {
+          if (closed) return;
+          const t = Math.min(1, (now - startTime) / dur);
+          const eased = 1 - Math.pow(1 - t, 2.4);
+          $('bigWinAmt').textContent = fmt(Math.floor(amount * eased));
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.36;
+            p.rot += p.vRot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.isSparkle) {
+              ctx.fillRect(-p.size / 2, -1.5, p.size, 3);
+              ctx.fillRect(-1.5, -p.size / 2, 3, p.size);
+            } else {
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = '#fffbe6';
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+          if (now - startTime < 2600) rafId = requestAnimationFrame(frame);
+          else close();
+        }
+        rafId = requestAnimationFrame(frame);
+      });
+    }
+
     let rollupCancelFn = null;
     function cancelActiveRollup() { if (rollupCancelFn) { rollupCancelFn(); rollupCancelFn = null; } }
 
     function animateWinRollup(winAmount, prefixText, suffixText = '') {
       cancelActiveRollup();
+      state.lastWin = winAmount;
+      $('lastWinVal').textContent = fmt(state.lastWin);
       const startBankroll = state.bankroll, targetBankroll = startBankroll + winAmount;
       const duration = Math.min(1700, Math.max(480, Math.log10(winAmount + 10) * 420));
       const startTime = performance.now();
@@ -1185,6 +1493,47 @@
       }
       rafId = requestAnimationFrame(step);
     }
+
+    // ==================== BUY BONUS MODAL ====================
+    function openBuyBonus() {
+      if (state.spinning) return;
+      AudioEngine.playButtonClick('ui');
+      const bet = totalBet();
+      const wheelCost = bet * 50;
+      const holdCost = bet * 60;
+      $('buyBetNote').textContent = `Instant entry scaled to your current Total Bet: ${fmt(bet)}`;
+      $('buyWheelIcon').innerHTML = SVG_ICONS.WHEEL;
+      $('buyHoldIcon').innerHTML = SVG_ICONS.ORB;
+      $('buyWheelCost').textContent = fmt(wheelCost);
+      $('buyHoldCost').textContent = fmt(holdCost);
+      $('btnConfirmWheel').textContent = `BUY FOR ${fmt(wheelCost)}`;
+      $('btnConfirmHold').textContent = `BUY FOR ${fmt(holdCost)}`;
+      $('btnConfirmWheel').disabled = state.bankroll < wheelCost;
+      $('btnConfirmHold').disabled = state.bankroll < holdCost;
+      $('buyBonusModal').classList.add('open');
+    }
+
+    $('btnBuyBonus').addEventListener('click', openBuyBonus);
+    $('closeBuyBonus').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); $('buyBonusModal').classList.remove('open'); });
+    $('buyBonusModal').addEventListener('click', e => { if (e.target === $('buyBonusModal')) $('buyBonusModal').classList.remove('open'); });
+
+    $('btnConfirmWheel').addEventListener('click', () => {
+      const cost = totalBet() * 50;
+      if (state.spinning || state.bankroll < cost) return;
+      state.bankroll -= cost; updateUI();
+      $('buyBonusModal').classList.remove('open');
+      AudioEngine.playButtonClick('spin');
+      openWheelModal();
+    });
+
+    $('btnConfirmHold').addEventListener('click', () => {
+      const cost = totalBet() * 60;
+      if (state.spinning || state.bankroll < cost) return;
+      state.bankroll -= cost; updateUI();
+      $('buyBonusModal').classList.remove('open');
+      AudioEngine.playButtonClick('spin');
+      openHoldModal(false);
+    });
 
     function openPaytable() {
       AudioEngine.playButtonClick('ui');
@@ -1307,18 +1656,37 @@
     function clearTeaseHighlights() { document.querySelectorAll('.cell.tease-highlight').forEach(el => el.classList.remove('tease-highlight')); }
     function easeOutBack(t) { const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
 
-    function runSequentialReels(nextGrid, nextVipCol, specialTracker) {
+    // Quick check for 6th Reel Near-Miss Tease (strong base win or 3+ Gold Chips on Reels 1–5)
+    function shouldTeaseVipReel(nextGrid, bet) {
+      let orbs = 0;
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (nextGrid[c][r].id === 'ORB') orbs++;
+      if (orbs >= 3) return true;
+      let estWin = 0;
+      for (const sym of SYMBOLS.filter(s => s.pay > 0)) {
+        let streak = 0, ways = 1;
+        for (let c = 0; c < COLS; c++) {
+          let cnt = 0;
+          for (let r = 0; r < ROWS; r++) if (nextGrid[c][r].id === sym.id || nextGrid[c][r].id === 'WILD') cnt++;
+          if (cnt > 0) { streak++; ways *= cnt; } else break;
+        }
+        if (streak >= 3) estWin += (bet * BASE_SCALAR) * sym.pay * ways * (streak === 5 ? 4 : streak === 4 ? 2 : 1);
+      }
+      return estWin >= bet * 2.5;
+    }
+
+    function runSequentialReels(nextGrid, nextVipCol, specialTracker, bet) {
       return new Promise(resolveAll => {
         const CRUISE_SPEED = 2050, BRAKE_DIST_CELLS = 4.2, BRAKE_DUR = 310, SLAM_BRAKE_DUR = 220;
         const teaseInfo = []; let wheelSoFar = 0, orbSoFar = 0;
         for (let c = 0; c < TOTAL_COLS; c++) {
           if (c < COLS) {
             const wheelTease = wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 && c >= 2, orbTease = orbSoFar >= ORB_TRIGGER_COUNT - 1 && c >= 2;
-            teaseInfo[c] = { active: wheelTease || orbTease, wheelTease, orbTease };
+            teaseInfo[c] = { active: wheelTease || orbTease, wheelTease, orbTease, isVipTease: false };
             wheelSoFar += nextGrid[c].filter(s => s.id === 'WHEEL').length;
             orbSoFar += nextGrid[c].filter(s => s.id === 'ORB').length;
           } else {
-            teaseInfo[c] = { active: false, wheelTease: false, orbTease: false };
+            const vipTease = shouldTeaseVipReel(nextGrid, bet);
+            teaseInfo[c] = { active: vipTease, wheelTease: false, orbTease: false, isVipTease: vipTease };
           }
         }
         const reels = [];
@@ -1377,8 +1745,14 @@
             const targetReel = reels[nextToBrake], tInfo = teaseInfo[nextToBrake];
             if (tInfo.active && !targetReel.teaseActive) {
               targetReel.teaseActive = true; targetReel.colEl.classList.add('anticipate');
-              highlightTeaseTiles(nextToBrake, tInfo.wheelTease, tInfo.orbTease);
-              AudioEngine.playBonusTease(950); brakeReadyAt = now + 900;
+              if (tInfo.isVipTease) {
+                AudioEngine.playBonusTease(480);
+                brakeReadyAt = now + 450;
+              } else {
+                highlightTeaseTiles(nextToBrake, tInfo.wheelTease, tInfo.orbTease);
+                AudioEngine.playBonusTease(950);
+                brakeReadyAt = now + 900;
+              }
             }
             if (now >= brakeReadyAt) { startBrake(targetReel, now, false); nextToBrake++; brakeReadyAt = now; }
           }
@@ -1394,6 +1768,7 @@
 
     async function spin() {
       if (state.spinning) { if (state.canSlamStop) { AudioEngine.playButtonClick('stop'); state.slamRequested = true; } return; }
+      if (bigWinActiveCancel) bigWinActiveCancel();
       cancelActiveRollup(); AudioEngine.stopActiveWinAudio();
       const bet = totalBet();
       if (state.bankroll < bet) { $('winBanner').textContent = 'INSUFFICIENT BANKROLL — USE +$25K REFILL'; state.auto = false; $('btnAuto').classList.remove('active'); $('btnAuto').textContent = 'AUTO: OFF'; return; }
@@ -1410,7 +1785,7 @@
       const nextGrid = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => pickSymbol()));
       const nextVipCol = Array.from({ length: ROWS }, () => pickVipSymbol());
       AudioEngine.startSpinLoop();
-      await runSequentialReels(nextGrid, nextVipCol, { hits: 0 });
+      await runSequentialReels(nextGrid, nextVipCol, { hits: 0 }, bet);
       AudioEngine.stopSpinLoop();
 
       state.canSlamStop = false; $('spinBtn').disabled = true; $('spinBtn').classList.remove('stop-mode'); $('spinBtn').textContent = 'SPIN';
@@ -1449,12 +1824,14 @@
         winCoords.forEach(([c, r]) => $(`cell-${c}-${r}`).classList.add('win'));
         if (vipMult > 1 && vipCenterEl) vipCenterEl.classList.add('win');
         drawPaylines(winPaths);
+        spawnFloatingCallout(winCoords, winAmt, vipMult > 1);
         const ratio = winAmt / bet;
         AudioEngine.playWinFanfare(ratio >= 10 ? 'big' : ratio >= 3 ? 'medium' : 'small', cascadeMult);
         if (ratio >= 10) { $('cabinet').classList.add('shake'); setTimeout(() => $('cabinet').classList.remove('shake'), 280); }
         await sleep(780); clearPaylines();
         const winCoordSet = new Set(winCoords.map(([c, r]) => `${c},${r}`));
-        winCoords.forEach(([c, r]) => { const fresh = pickSymbol(); state.grid[c][r] = fresh; renderCell($(`cell-${c}-${r}`), fresh); });
+        // Gravity drop-in for newly generated cascade tiles
+        winCoords.forEach(([c, r]) => { const fresh = pickSymbol(); state.grid[c][r] = fresh; renderCell($(`cell-${c}-${r}`), fresh, 'drop-in'); });
         for (const colKey of Object.keys(expandedOriginals)) {
           const c = Number(colKey);
           for (let r = 0; r < ROWS; r++) if (!winCoordSet.has(`${c},${r}`)) { state.grid[c][r] = expandedOriginals[c][r]; renderCell($(`cell-${c}-${r}`), state.grid[c][r]); }
@@ -1476,6 +1853,7 @@
         if (chipCollectAmt > 0) {
           orbCoords.forEach(([c, r]) => $(`cell-${c}-${r}`).classList.add('win'));
           if (vipCenterEl) vipCenterEl.classList.add('win');
+          spawnFloatingCallout(orbCoords, chipCollectAmt, true);
           totalSpinWin += chipCollectAmt;
           AudioEngine.playWinFanfare(chipCollectAmt / bet >= 10 ? 'big' : 'medium', 2);
           $('winBanner').textContent = `VIP CHIP COLLECT → ${fmt(chipCollectAmt)}!`;
@@ -1496,6 +1874,9 @@
         const vipTag = vipMult > 1 ? ` · ${vipMult}X VIP` : chipCollectAmt > 0 ? ' · CHIP COLLECT' : '';
         const comboTag = totalCombos > 0 ? (totalCombos === 1 ? ' (1 COMBO' + vipTag + ')' : ` (${totalCombos} COMBOS${vipTag})`) : (vipTag ? ` (${vipTag.slice(3)})` : '');
         animateWinRollup(totalSpinWin, ratio >= 25 ? 'VIP JACKPOT WIN!!' : ratio >= 10 ? 'HIGH-ROLLER WIN!' : ratio >= 5 ? 'BIG WIN!' : 'WIN', comboTag);
+        if (ratio >= 10) {
+          await showBigWinOverlay(totalSpinWin, ratio >= 25 ? 'VIP JACKPOT!!' : 'HIGH-ROLLER WIN!');
+        }
       } else if (safePerkBoost > 0) {
         $('winBanner').textContent = 'VIP BOOST // BANK SAFE CHARGED +15%!';
       } else {
@@ -1597,7 +1978,10 @@
             const prize = result === 'GRAND' ? (state.progGrand = 0, jp.grand) : result === 'MAJOR' ? (state.progMajor = 0, jp.major) : result === 'MINOR' ? jp.minor : result === 'MINI' ? jp.mini : totalBet() * parseInt(result, 10);
             $('wheelStatus').textContent = `WON ${result} → ${fmt(prize)}!`;
             animateWinRollup(prize, 'SAFE DIAL WON:');
-            setTimeout(() => $('wheelModal').classList.remove('open'), 1700);
+            setTimeout(() => {
+              $('wheelModal').classList.remove('open');
+              if (prize >= totalBet() * 10) showBigWinOverlay(prize, `SAFE DIAL ${result}!`);
+            }, 1500);
           }
         }
       }
@@ -1661,7 +2045,10 @@
         AudioEngine.playWinFanfare('big', 3);
         $('holdStatus').textContent = filledCount === HS_SLOTS ? `FULL BOARD GRAND JACKPOT! TOTAL: ${fmt(sum)}` : `CHIP LINK COMPLETE! TOTAL WON: ${fmt(sum)}`;
         animateWinRollup(sum, 'CHIP LINK WON:'); $('holdSpinBtn').disabled = true;
-        setTimeout(() => $('holdModal').classList.remove('open'), 1800);
+        setTimeout(() => {
+          $('holdModal').classList.remove('open');
+          if (sum >= totalBet() * 10) showBigWinOverlay(sum, filledCount === HS_SLOTS ? 'GRAND CHIP LINK!!' : 'CHIP LINK WIN!');
+        }, 1600);
       } else {
         $('holdStatus').textContent = landedCount > 0 ? 'NEW GOLD CHIP LOCKED! RESPINS RESET TO 3!' : `${hsRespins} Respins Remaining`;
         $('holdSpinBtn').textContent = `RESPIN (${hsRespins} LEFT)`; $('holdSpinBtn').disabled = false;
@@ -1694,7 +2081,11 @@
             done = true; const jp = getJackpots(), key = tier.toLowerCase(), prize = jp[key];
             if (key === 'grand') state.progGrand = 0; if (key === 'major') state.progMajor = 0;
             AudioEngine.playWinFanfare('big', 3); $('pickStatus').textContent = `MATCHED 3 ${tier}! WON ${fmt(prize)}!`;
-            animateWinRollup(prize, 'BANK SAFE WON:'); setTimeout(() => $('pickModal').classList.remove('open'), 1700);
+            animateWinRollup(prize, 'BANK SAFE WON:');
+            setTimeout(() => {
+              $('pickModal').classList.remove('open');
+              if (prize >= totalBet() * 10) showBigWinOverlay(prize, `${tier} JACKPOT!!`);
+            }, 1500);
           }
         });
         grid.appendChild(tile);
@@ -1712,7 +2103,7 @@
     $('btnSound').addEventListener('click', e => { const on = AudioEngine.toggle(); e.target.textContent = `SOUND: ${on ? 'ON' : 'OFF'}`; e.target.classList.toggle('active', on); if (on) AudioEngine.playButtonClick('ui'); });
     $('btnAuto').addEventListener('click', e => { AudioEngine.playButtonClick('ui'); state.auto = !state.auto; e.target.textContent = `AUTO: ${state.auto ? 'ON' : 'OFF'}`; e.target.classList.toggle('active', state.auto); if (state.auto && !state.spinning) spin(); });
     $('btnRefill').addEventListener('click', () => { AudioEngine.playButtonClick('betUp'); state.bankroll += 25000; updateUI(); });
-    $('btnReset').addEventListener('click', () => { cancelActiveRollup(); AudioEngine.stopActiveWinAudio(); AudioEngine.playButtonClick('betDown'); state.bankroll = 10000; $('winBanner').textContent = 'BANKROLL RESET TO $10,000'; updateUI(); });
+    $('btnReset').addEventListener('click', () => { cancelActiveRollup(); AudioEngine.stopActiveWinAudio(); AudioEngine.playButtonClick('betDown'); state.bankroll = 10000; state.lastWin = 0; $('winBanner').textContent = 'BANKROLL RESET TO $10,000'; updateUI(); });
 
     buildGridDOM(); updateUI();
   </script>
