@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HIGH-ROLLER VIP // 5x5 + VIP Booster Reel</title>
+  <title>HIGH-ROLLER VIP // 5x5 + VIP Booster & High-Limit Salon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    /* ==================== HIGH-ROLLER VIP THEME PALETTE ==================== */
     :root {
       --bg: #050706;
       --panel: #0b0f0d;
@@ -59,11 +58,7 @@
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 16px;
       padding: 14px 16px;
-      box-shadow:
-        0 18px 50px rgba(0, 0, 0, 0.85),
-        0 0 36px rgba(16, 185, 129, 0.12),
-        inset 0 1px 0 rgba(246, 224, 140, 0.22),
-        inset 0 0 28px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.85), 0 0 36px rgba(16,185,129,0.12), inset 0 1px 0 rgba(246,224,140,0.22), inset 0 0 28px rgba(0,0,0,0.72);
       position: relative;
       z-index: 1;
       transition: transform 0.08s ease;
@@ -77,219 +72,58 @@
       40%, 60% { transform: translate3d(4px, 0, 0); }
     }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 1.32rem;
-      letter-spacing: 3px;
-      line-height: 1;
-    }
-
-    .brand-primary {
-      background: linear-gradient(180deg, #fff4c2 0%, #d4af37 55%, #997415 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
-    }
-
-    .brand-accent {
-      color: var(--emerald);
-      text-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(6, 78, 59, 0.35);
-      padding: 3px 8px 2px;
-      border-radius: 5px;
-      font-size: 0.95rem;
-      letter-spacing: 3.5px;
-    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.32rem; letter-spacing: 3px; line-height: 1; }
+    .brand-primary { background: linear-gradient(180deg, #fff4c2 0%, #d4af37 55%, #997415 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(212,175,55,0.35)); }
+    .brand-accent { color: var(--emerald); text-shadow: 0 0 12px rgba(16,185,129,0.45); border: 1px solid rgba(16,185,129,0.45); background: rgba(6,78,59,0.35); padding: 3px 8px 2px; border-radius: 5px; font-size: 0.95rem; letter-spacing: 3.5px; }
 
     .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
-    .pill-btn {
-      background: var(--panel-light);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 6px 10px;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .pill-btn:hover, .pill-btn.active {
-      border-color: var(--emerald);
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.1);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.22);
-    }
-
-    .pill-btn.gold-outline {
-      border-color: rgba(212, 175, 55, 0.55);
-      color: var(--gold-bright);
-      background: rgba(212, 175, 55, 0.08);
-    }
-    .pill-btn.gold-outline:hover {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
-    }
-
-    .pill-btn.buy-bonus {
-      border-color: var(--gold-bright);
-      color: #070a08;
-      background: linear-gradient(135deg, #f6e08c, #d4af37);
-      font-weight: 900;
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
-    }
-    .pill-btn.buy-bonus:hover {
-      filter: brightness(1.12);
-      box-shadow: 0 0 16px rgba(246, 224, 140, 0.55);
-      color: #070a08;
-    }
+    .pill-btn { background: var(--panel-light); border: 1px solid var(--border); color: var(--muted); font-family: inherit; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.8px; padding: 6px 10px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+    .pill-btn:hover, .pill-btn.active { border-color: var(--emerald); color: var(--emerald); background: rgba(16,185,129,0.1); box-shadow: 0 0 10px rgba(16,185,129,0.22); }
+    .pill-btn.gold-outline { border-color: rgba(212,175,55,0.55); color: var(--gold-bright); background: rgba(212,175,55,0.08); }
+    .pill-btn.gold-outline:hover { border-color: var(--gold-bright); box-shadow: 0 0 14px rgba(212,175,55,0.35); }
+    .pill-btn.buy-bonus { border-color: var(--gold-bright); color: #070a08; background: linear-gradient(135deg, #f6e08c, #d4af37); font-weight: 900; box-shadow: 0 0 12px rgba(212,175,55,0.3); }
+    .pill-btn.buy-bonus:hover { filter: brightness(1.12); box-shadow: 0 0 16px rgba(246,224,140,0.55); color: #070a08; }
 
     .jackpots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-
-    .jp-box {
-      background: linear-gradient(180deg, rgba(19, 27, 23, 0.9), rgba(7, 10, 8, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .jp-box.grand { border-color: rgba(246, 224, 140, 0.65); box-shadow: inset 0 0 16px rgba(212, 175, 55, 0.15); }
-    .jp-box.major { border-color: rgba(225, 29, 72, 0.55); box-shadow: inset 0 0 14px rgba(225, 29, 72, 0.1); }
-    .jp-box.minor { border-color: rgba(16, 185, 129, 0.55); box-shadow: inset 0 0 14px rgba(16, 185, 129, 0.1); }
-    .jp-box.mini  { border-color: rgba(203, 213, 225, 0.45); box-shadow: inset 0 0 12px rgba(203, 213, 225, 0.08); }
-
+    .jp-box { background: linear-gradient(180deg, rgba(19,27,23,0.9), rgba(7,10,8,0.95)); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; text-align: center; position: relative; overflow: hidden; }
+    .jp-box.grand { border-color: rgba(246,224,140,0.65); box-shadow: inset 0 0 16px rgba(212,175,55,0.15); }
+    .jp-box.major { border-color: rgba(225,29,72,0.55); box-shadow: inset 0 0 14px rgba(225,29,72,0.1); }
+    .jp-box.minor { border-color: rgba(16,185,129,0.55); box-shadow: inset 0 0 14px rgba(16,185,129,0.1); }
+    .jp-box.mini  { border-color: rgba(203,213,225,0.45); box-shadow: inset 0 0 12px rgba(203,213,225,0.08); }
     .jp-label { font-family: 'Cinzel', serif; font-size: 0.66rem; font-weight: 800; letter-spacing: 1.6px; margin-bottom: 2px; }
     .grand .jp-label { color: var(--gold-bright); }
     .major .jp-label { color: #fb7185; }
     .minor .jp-label { color: var(--emerald); }
     .mini  .jp-label { color: var(--platinum); }
-
     .jp-val { font-size: 1rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
 
-    .status-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      background: rgba(6, 10, 8, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      flex-wrap: wrap;
-    }
-
+    .status-strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; background: rgba(6,10,8,0.78); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; flex-wrap: wrap; }
     .vault-wrap { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 10px; }
     .vault-title { font-family: 'Cinzel', serif; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: var(--gold-bright); white-space: nowrap; }
-    .meter-track { flex: 1; height: 8px; background: #141d19; border-radius: 99px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2); }
-    .meter-fill {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, var(--emerald-deep), var(--emerald), var(--gold), var(--gold-bright));
-      border-radius: 99px;
-      transition: width 0.4s ease;
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
-    }
+    .meter-track { flex: 1; height: 8px; background: #141d19; border-radius: 99px; overflow: hidden; border: 1px solid rgba(212,175,55,0.2); }
+    .meter-fill { height: 100%; width: 20%; background: linear-gradient(90deg, var(--emerald-deep), var(--emerald), var(--gold), var(--gold-bright)); border-radius: 99px; transition: width 0.4s ease; box-shadow: 0 0 10px rgba(212,175,55,0.55); }
 
     .badge-group { display: flex; gap: 6px; align-items: center; }
-
-    .cascade-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 1.1px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: var(--emerald);
-      white-space: nowrap;
-    }
-
-    .vip-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 1.1px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(246, 224, 140, 0.55);
-      color: var(--gold-bright);
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .vip-badge.active {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.35), rgba(16, 185, 129, 0.28));
-      box-shadow: 0 0 12px rgba(246, 224, 140, 0.45);
-    }
+    .cascade-badge { font-size: 0.7rem; font-weight: 800; letter-spacing: 1.1px; padding: 4px 9px; border-radius: 6px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.45); color: var(--emerald); white-space: nowrap; }
+    .vip-badge { font-size: 0.7rem; font-weight: 800; letter-spacing: 1.1px; padding: 4px 9px; border-radius: 6px; background: rgba(212,175,55,0.14); border: 1px solid rgba(246,224,140,0.55); color: var(--gold-bright); white-space: nowrap; transition: all 0.2s; }
+    .vip-badge.active { background: linear-gradient(135deg, rgba(212,175,55,0.35), rgba(16,185,129,0.28)); box-shadow: 0 0 12px rgba(246,224,140,0.45); }
 
     .reel-frame {
-      background: #030504;
-      border: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 6px;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow:
-        0 0 24px rgba(212, 175, 55, 0.22),
-        0 0 40px rgba(16, 185, 129, 0.08),
-        inset 0 16px 22px -10px rgba(0, 0, 0, 0.96),
-        inset 0 -16px 22px -10px rgba(0, 0, 0, 0.96);
+      background: #030504; border: 3px solid var(--gold); border-radius: 12px; padding: 6px; position: relative; overflow: hidden; cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 0 24px rgba(212,175,55,0.22), 0 0 40px rgba(16,185,129,0.08), inset 0 16px 22px -10px rgba(0,0,0,0.96), inset 0 -16px 22px -10px rgba(0,0,0,0.96);
     }
 
     .payline-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
-
-    /* Floating Payout Callouts Layer */
-    .float-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 12;
-      overflow: hidden;
-    }
+    .float-layer { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
 
     .float-payout {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.18rem;
-      letter-spacing: 0.6px;
-      color: #6ee7b7;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 14px rgba(16, 185, 129, 0.85);
-      background: rgba(5, 12, 9, 0.78);
-      border: 1px solid rgba(246, 224, 140, 0.65);
-      padding: 3px 10px;
-      border-radius: 99px;
-      white-space: nowrap;
+      position: absolute; transform: translate(-50%, -50%); font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.18rem; letter-spacing: 0.6px;
+      color: #6ee7b7; text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 14px rgba(16,185,129,0.85);
+      background: rgba(5,12,9,0.78); border: 1px solid rgba(246,224,140,0.65); padding: 3px 10px; border-radius: 99px; white-space: nowrap;
       animation: floatUpFade 0.95s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
     }
-    .float-payout.gold {
-      color: var(--gold-bright);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 16px rgba(212, 175, 55, 0.9);
-    }
-
+    .float-payout.gold { color: var(--gold-bright); text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 16px rgba(212,175,55,0.9); }
     @keyframes floatUpFade {
       0%   { opacity: 0; transform: translate(-50%, -20%) scale(0.75); }
       18%  { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
@@ -297,135 +131,41 @@
       100% { opacity: 0; transform: translate(-50%, -165%) scale(0.94); }
     }
 
-    /* 6-column layout: 5 standard reels + 1 VIP Booster reel */
     .reel-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .reel-col { height: calc(var(--cell-h) * 5); overflow: hidden; border-radius: 8px; background: #030504; border: 1px solid rgba(212,175,55,0.08); position: relative; transition: border-color 0.25s, box-shadow 0.25s; }
+    .reel-col.vip-reel { border: 1.5px solid rgba(246,224,140,0.55); background: linear-gradient(180deg, #070d0a 0%, #0d1d16 50%, #070d0a 100%); box-shadow: inset 0 0 18px rgba(212,175,55,0.14); }
 
-    .reel-col {
-      height: calc(var(--cell-h) * 5);
-      overflow: hidden;
-      border-radius: 8px;
-      background: #030504;
-      border: 1px solid rgba(212, 175, 55, 0.08);
-      position: relative;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-
-    /* Dedicated 6th VIP Booster Reel styling */
-    .reel-col.vip-reel {
-      border: 1.5px solid rgba(246, 224, 140, 0.55);
-      background: linear-gradient(180deg, #070d0a 0%, #0d1d16 50%, #070d0a 100%);
-      box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.14);
-    }
-
-    .vip-window {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(var(--cell-h) * 2);
-      height: var(--cell-h);
-      border-top: 2px solid var(--gold-bright);
-      border-bottom: 2px solid var(--gold-bright);
-      box-shadow:
-        inset 0 0 16px rgba(246, 224, 140, 0.28),
-        0 0 14px rgba(212, 175, 55, 0.45);
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .vip-window::before,
-    .vip-window::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 0;
-      height: 0;
-      border-top: 6px solid transparent;
-      border-bottom: 6px solid transparent;
-    }
+    .vip-window { position: absolute; left: 0; right: 0; top: calc(var(--cell-h) * 2); height: var(--cell-h); border-top: 2px solid var(--gold-bright); border-bottom: 2px solid var(--gold-bright); box-shadow: inset 0 0 16px rgba(246,224,140,0.28), 0 0 14px rgba(212,175,55,0.45); pointer-events: none; z-index: 5; }
+    .vip-window::before, .vip-window::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
     .vip-window::before { left: 0; border-left: 7px solid var(--gold-bright); }
     .vip-window::after  { right: 0; border-right: 7px solid var(--gold-bright); }
 
-    .vip-header-pill {
-      position: absolute;
-      top: 3px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: 'Cinzel', serif;
-      font-size: 0.48rem;
-      font-weight: 900;
-      letter-spacing: 1.4px;
-      color: #070a08;
-      background: linear-gradient(90deg, #d4af37, #f6e08c, #d4af37);
-      padding: 1px 6px;
-      border-radius: 4px;
-      z-index: 6;
-      pointer-events: none;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-    }
+    .vip-header-pill { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); font-family: 'Cinzel', serif; font-size: 0.48rem; font-weight: 900; letter-spacing: 1.4px; color: #070a08; background: linear-gradient(90deg, #d4af37, #f6e08c, #d4af37); padding: 1px 6px; border-radius: 4px; z-index: 6; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.8); }
 
-    .reel-col.anticipate {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.65), inset 0 0 18px rgba(16, 185, 129, 0.35);
-      animation: pulseCol 0.4s infinite alternate;
-    }
-
-    @keyframes pulseCol {
-      from { box-shadow: 0 0 10px rgba(212, 175, 55, 0.35); }
-      to   { box-shadow: 0 0 28px rgba(246, 224, 140, 0.85); }
-    }
+    .reel-col.anticipate { border-color: var(--gold-bright); box-shadow: 0 0 22px rgba(212,175,55,0.65), inset 0 0 18px rgba(16,185,129,0.35); animation: pulseCol 0.4s infinite alternate; }
+    @keyframes pulseCol { from { box-shadow: 0 0 10px rgba(212,175,55,0.35); } to { box-shadow: 0 0 28px rgba(246,224,140,0.85); } }
 
     .reel-strip { display: flex; flex-direction: column; will-change: transform; }
     .reel-strip.blur-motion .sym-svg-wrap { filter: blur(1.4px); }
 
     .cell { height: var(--cell-h); padding: 3px; flex-shrink: 0; }
-
     .cell-inner {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       background: linear-gradient(155deg, #16221c 0%, #0d1411 58%, #070a08 100%);
-      border-width: 2px;
-      border-style: solid;
-      border-top-color: rgba(246, 224, 140, 0.28);
-      border-left-color: rgba(212, 175, 55, 0.18);
-      border-right-color: rgba(0, 0, 0, 0.88);
-      border-bottom-color: rgba(0, 0, 0, 0.96);
-      box-shadow:
-        0 3px 5px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 244, 194, 0.12),
-        inset 0 -6px 10px rgba(0, 0, 0, 0.62);
-      border-radius: 7px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s, opacity 0.2s;
+      border-width: 2px; border-style: solid;
+      border-top-color: rgba(246,224,140,0.28); border-left-color: rgba(212,175,55,0.18);
+      border-right-color: rgba(0,0,0,0.88); border-bottom-color: rgba(0,0,0,0.96);
+      box-shadow: 0 3px 5px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,244,194,0.12), inset 0 -6px 10px rgba(0,0,0,0.62);
+      border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s, opacity 0.2s;
     }
 
-    /* Gravity drop-in animation for newly cascaded tiles */
-    .cell.drop-in .cell-inner {
-      animation: cascadeDrop 0.2s cubic-bezier(0.22, 1.25, 0.36, 1) both;
-    }
+    .cell.drop-in .cell-inner { animation: cascadeDrop 0.2s cubic-bezier(0.22, 1.25, 0.36, 1) both; }
+    @keyframes cascadeDrop { 0% { transform: translateY(-26px) scale(0.94); opacity: 0.3; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
 
-    @keyframes cascadeDrop {
-      0%   { transform: translateY(-26px) scale(0.94); opacity: 0.3; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
-    }
+    .cell.vip-dim .cell-inner { opacity: 0.34; filter: saturate(0.65); }
+    .cell.vip-center .cell-inner { background: linear-gradient(155deg, #1c2c23 0%, #0e1914 55%, #070b09 100%); border-color: rgba(212,175,55,0.48); }
 
-    .cell.vip-dim .cell-inner {
-      opacity: 0.34;
-      filter: saturate(0.65);
-    }
-
-    .cell.vip-center .cell-inner {
-      background: linear-gradient(155deg, #1c2c23 0%, #0e1914 55%, #070b09 100%);
-      border-color: rgba(212, 175, 55, 0.48);
-    }
-
-    /* Animated metallic sheen on gold, gem, and special tiles */
     .cell[data-sym="BULLION"] .cell-inner::after,
     .cell[data-sym="WATCH"] .cell-inner::after,
     .cell[data-sym="RING"] .cell-inner::after,
@@ -433,81 +173,56 @@
     .cell[data-sym="WILD"] .cell-inner::after,
     .cell[data-sym="WHEEL"] .cell-inner::after,
     .cell[data-sym="ORB"] .cell-inner::after,
+    .cell[data-sym="TABLE"] .cell-inner::after,
     .cell.vip-center:not([data-sym="VIP_1X"]) .cell-inner::after {
-      content: "";
-      position: absolute;
-      inset: -40% -80%;
-      background: linear-gradient(115deg, transparent 42%, rgba(255, 244, 194, 0.24) 50%, transparent 58%);
-      transform: translateX(-100%);
-      animation: metallicSweep 3.6s ease-in-out infinite;
-      pointer-events: none;
+      content: ""; position: absolute; inset: -40% -80%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255,244,194,0.24) 50%, transparent 58%);
+      transform: translateX(-100%); animation: metallicSweep 3.6s ease-in-out infinite; pointer-events: none;
     }
+    @keyframes metallicSweep { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-    @keyframes metallicSweep {
-      0%, 60% { transform: translateX(-100%); }
-      100%    { transform: translateX(100%); }
-    }
-
-    .cell.win .cell-inner {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.72), inset 0 0 14px rgba(212, 175, 55, 0.28);
-      transform: scale(1.03);
-      z-index: 2;
-    }
-
-    .cell.wild-expanded .cell-inner {
-      border-color: var(--gold-bright);
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.24), rgba(6, 78, 59, 0.28), rgba(5, 7, 6, 0.92));
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.6);
-    }
+    .cell.win .cell-inner { border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(212,175,55,0.72), inset 0 0 14px rgba(212,175,55,0.28); transform: scale(1.03); z-index: 2; }
+    .cell.wild-expanded .cell-inner { border-color: var(--gold-bright); background: linear-gradient(180deg, rgba(212,175,55,0.24), rgba(6,78,59,0.28), rgba(5,7,6,0.92)); box-shadow: 0 0 18px rgba(212,175,55,0.6); }
 
     .cell.special-hit .cell-inner { animation: specialPop 0.55s ease-out; z-index: 3; }
-    .cell.special-hit[data-sym="WILD"] .cell-inner  { border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(246, 224, 140, 0.8), inset 0 0 14px rgba(212, 175, 55, 0.32); }
-    .cell.special-hit[data-sym="WHEEL"] .cell-inner { border-color: var(--platinum);    box-shadow: 0 0 18px rgba(226, 232, 240, 0.78), inset 0 0 14px rgba(212, 175, 55, 0.35); }
-    .cell.special-hit[data-sym="ORB"] .cell-inner   { border-color: var(--gold-bright); box-shadow: 0 0 20px rgba(212, 175, 55, 0.88), inset 0 0 14px rgba(16, 185, 129, 0.35); }
-    .cell.special-hit[data-sym="MYST"] .cell-inner  { border-color: var(--emerald);     box-shadow: 0 0 18px rgba(16, 185, 129, 0.8), inset 0 0 14px rgba(16, 185, 129, 0.35); }
-    .cell.special-hit.vip-center .cell-inner        { border-color: var(--gold-bright); box-shadow: 0 0 22px rgba(246, 224, 140, 0.9), inset 0 0 16px rgba(16, 185, 129, 0.4); }
-
-    @keyframes specialPop {
-      0%   { transform: scale(0.92); filter: brightness(1.55); }
-      45%  { transform: scale(1.07); filter: brightness(1.3); }
-      100% { transform: scale(1);    filter: brightness(1); }
-    }
+    .cell.special-hit[data-sym="WILD"] .cell-inner  { border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(246,224,140,0.8), inset 0 0 14px rgba(212,175,55,0.32); }
+    .cell.special-hit[data-sym="WHEEL"] .cell-inner { border-color: var(--platinum);    box-shadow: 0 0 18px rgba(226,232,240,0.78), inset 0 0 14px rgba(212,175,55,0.35); }
+    .cell.special-hit[data-sym="ORB"] .cell-inner   { border-color: var(--gold-bright); box-shadow: 0 0 20px rgba(212,175,55,0.88), inset 0 0 14px rgba(16,185,129,0.35); }
+    .cell.special-hit[data-sym="MYST"] .cell-inner  { border-color: var(--emerald);     box-shadow: 0 0 18px rgba(16,185,129,0.8), inset 0 0 14px rgba(16,185,129,0.35); }
+    .cell.special-hit[data-sym="TABLE"] .cell-inner { border-color: #fb7185;            box-shadow: 0 0 20px rgba(225,29,72,0.85), inset 0 0 14px rgba(212,175,55,0.38); }
+    .cell.special-hit.vip-center .cell-inner        { border-color: var(--gold-bright); box-shadow: 0 0 22px rgba(246,224,140,0.9), inset 0 0 16px rgba(16,185,129,0.4); }
+    @keyframes specialPop { 0% { transform: scale(0.92); filter: brightness(1.55); } 45% { transform: scale(1.07); filter: brightness(1.3); } 100% { transform: scale(1); filter: brightness(1); } }
 
     .cell.tease-highlight .cell-inner { animation: teaseTilePulse 0.36s infinite alternate; z-index: 4; }
-    .cell.tease-highlight[data-sym="WHEEL"] .cell-inner { border-color: var(--platinum); box-shadow: 0 0 22px rgba(246, 224, 140, 0.9), inset 0 0 16px rgba(212, 175, 55, 0.42); }
-    .cell.tease-highlight[data-sym="ORB"] .cell-inner   { border-color: var(--gold-bright); box-shadow: 0 0 22px rgba(212, 175, 55, 0.95), inset 0 0 16px rgba(16, 185, 129, 0.42); }
+    .cell.tease-highlight[data-sym="WHEEL"] .cell-inner { border-color: var(--platinum); box-shadow: 0 0 22px rgba(246,224,140,0.9), inset 0 0 16px rgba(212,175,55,0.42); }
+    .cell.tease-highlight[data-sym="ORB"] .cell-inner   { border-color: var(--gold-bright); box-shadow: 0 0 22px rgba(212,175,55,0.95), inset 0 0 16px rgba(16,185,129,0.42); }
+    .cell.tease-highlight[data-sym="TABLE"] .cell-inner { border-color: #fb7185; box-shadow: 0 0 22px rgba(225,29,72,0.95), inset 0 0 16px rgba(212,175,55,0.45); }
+    @keyframes teaseTilePulse { from { transform: scale(1); filter: brightness(1.1); } to { transform: scale(1.06); filter: brightness(1.45); } }
 
-    @keyframes teaseTilePulse {
-      from { transform: scale(1);    filter: brightness(1.1); }
-      to   { transform: scale(1.06); filter: brightness(1.45); }
-    }
-
-    /* Full 50px symbols inside narrower 6-column tiles */
     .sym-svg-wrap { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; transition: transform 0.2s, filter 0.2s; }
     .sym-svg { width: 100%; height: 100%; overflow: visible; }
 
-    /* Subtle color-matched neon bloom */
-    .cell[data-sym="BULLION"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(246, 224, 140, 0.65)); }
-    .cell[data-sym="WATCH"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(16, 185, 129, 0.65)); }
-    .cell[data-sym="RING"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 7px rgba(125, 211, 252, 0.78)); }
-    .cell[data-sym="CASH"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(52, 211, 153, 0.7)); }
-    .cell[data-sym="CROWN"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(212, 175, 55, 0.72)); }
-    .cell[data-sym="ACE"] .sym-svg         { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 5px rgba(246, 224, 140, 0.55)); }
-    .cell[data-sym="KING"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(251, 113, 133, 0.68)); }
-    .cell[data-sym="QUEEN"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(52, 211, 153, 0.65)); }
-    .cell[data-sym="JACK"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 5px rgba(203, 213, 225, 0.6)); }
-    .cell[data-sym="WILD"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246, 224, 140, 0.8)); }
-    .cell[data-sym="MYST"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(16, 185, 129, 0.8)); }
-    .cell[data-sym="WHEEL"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(226, 232, 240, 0.75)); }
-    .cell[data-sym="ORB"] .sym-svg         { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246, 224, 140, 0.85)); }
+    .cell[data-sym="BULLION"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(246,224,140,0.65)); }
+    .cell[data-sym="WATCH"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(16,185,129,0.65)); }
+    .cell[data-sym="RING"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 7px rgba(125,211,252,0.78)); }
+    .cell[data-sym="CASH"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(52,211,153,0.7)); }
+    .cell[data-sym="CROWN"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(212,175,55,0.72)); }
+    .cell[data-sym="ACE"] .sym-svg         { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 5px rgba(246,224,140,0.55)); }
+    .cell[data-sym="KING"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(251,113,133,0.68)); }
+    .cell[data-sym="QUEEN"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 6px rgba(52,211,153,0.65)); }
+    .cell[data-sym="JACK"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.88)) drop-shadow(0 0 5px rgba(203,213,225,0.6)); }
+    .cell[data-sym="WILD"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246,224,140,0.8)); }
+    .cell[data-sym="MYST"] .sym-svg        { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(16,185,129,0.8)); }
+    .cell[data-sym="WHEEL"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(226,232,240,0.75)); }
+    .cell[data-sym="ORB"] .sym-svg         { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246,224,140,0.85)); }
+    .cell[data-sym="TABLE"] .sym-svg       { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(251,113,133,0.88)); }
     .cell[data-sym="VIP_1X"] .sym-svg      { filter: drop-shadow(0 2px 2px rgba(0,0,0,0.8)); }
-    .cell[data-sym="VIP_2X"] .sym-svg      { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 6px rgba(16, 185, 129, 0.72)); }
-    .cell[data-sym="VIP_3X"] .sym-svg      { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(125, 211, 252, 0.78)); }
-    .cell[data-sym="VIP_5X"] .sym-svg      { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246, 224, 140, 0.85)); }
-    .cell[data-sym="VIP_10X"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 9px rgba(251, 113, 133, 0.9)); }
-    .cell[data-sym="VIP_COLLECT"] .sym-svg { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246, 224, 140, 0.85)); }
-    .cell[data-sym="VIP_SAFE"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(16, 185, 129, 0.82)); }
+    .cell[data-sym="VIP_2X"] .sym-svg      { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 6px rgba(16,185,129,0.72)); }
+    .cell[data-sym="VIP_3X"] .sym-svg      { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(125,211,252,0.78)); }
+    .cell[data-sym="VIP_5X"] .sym-svg      { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246,224,140,0.85)); }
+    .cell[data-sym="VIP_10X"] .sym-svg     { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 9px rgba(251,113,133,0.9)); }
+    .cell[data-sym="VIP_COLLECT"] .sym-svg { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 8px rgba(246,224,140,0.85)); }
+    .cell[data-sym="VIP_SAFE"] .sym-svg    { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.9))  drop-shadow(0 0 7px rgba(16,185,129,0.82)); }
 
     .cell.win .sym-svg-wrap { transform: scale(1.06); }
 
@@ -516,194 +231,151 @@
     .cell[data-sym="WHEEL"] .sym-tag       { color: var(--platinum); }
     .cell[data-sym="ORB"] .sym-tag         { color: var(--gold-bright); font-size: 0.6rem; }
     .cell[data-sym="MYST"] .sym-tag        { color: var(--emerald); }
+    .cell[data-sym="TABLE"] .sym-tag       { color: #fb7185; }
     .cell[data-sym^="VIP_"] .sym-tag       { color: var(--gold-bright); }
     .cell[data-sym="VIP_1X"] .sym-tag      { color: var(--muted); }
     .cell[data-sym="VIP_SAFE"] .sym-tag    { color: var(--emerald); }
 
-    .win-banner {
-      min-height: 30px;
-      margin: 8px 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      color: var(--gold-bright);
-      text-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
-      text-align: center;
-    }
+    .win-banner { min-height: 30px; margin: 8px 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Cinzel', serif; font-size: 0.92rem; font-weight: 800; letter-spacing: 1.8px; color: var(--gold-bright); text-shadow: 0 0 12px rgba(212,175,55,0.45); text-align: center; }
+    .win-amount { font-family: 'Montserrat', sans-serif; color: var(--emerald); text-shadow: 0 0 14px rgba(16,185,129,0.65); font-weight: 900; font-variant-numeric: tabular-nums; }
 
-    .win-amount { font-family: 'Montserrat', sans-serif; color: var(--emerald); text-shadow: 0 0 14px rgba(16, 185, 129, 0.65); font-weight: 900; font-variant-numeric: tabular-nums; }
-
-    /* 5-slot controls bar with dedicated Last Win readout */
     .controls { display: grid; grid-template-columns: 1fr 0.92fr 1.18fr 0.88fr 1fr; gap: 8px; align-items: center; }
-    .stat-box { background: rgba(7, 10, 8, 0.85); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .stat-box { background: rgba(7,10,8,0.85); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
     .stat-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.3px; color: var(--muted); margin-bottom: 2px; white-space: nowrap; }
     .stat-val { font-size: 1.08rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
-    .stat-val.last-win-val { color: var(--emerald); text-shadow: 0 0 10px rgba(16, 185, 129, 0.35); }
+    .stat-val.last-win-val { color: var(--emerald); text-shadow: 0 0 10px rgba(16,185,129,0.35); }
 
     .bet-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .step-btn {
-      width: 28px; height: 28px; border-radius: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.45); background: var(--panel-light);
-      color: var(--gold-bright); font-family: inherit; font-size: 1.05rem; font-weight: 800;
-      cursor: pointer; touch-action: none;
-    }
-    .step-btn:hover { background: rgba(212, 175, 55, 0.16); }
-    .step-btn:active { background: rgba(212, 175, 55, 0.3); transform: scale(0.95); }
+    .step-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.45); background: var(--panel-light); color: var(--gold-bright); font-family: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; touch-action: none; }
+    .step-btn:hover { background: rgba(212,175,55,0.16); }
+    .step-btn:active { background: rgba(212,175,55,0.3); transform: scale(0.95); }
 
     .tier-group { display: flex; gap: 5px; justify-content: center; }
-    .tier-btn {
-      flex: 1; padding: 10px 4px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--panel-light); color: var(--muted); font-family: inherit;
-      font-size: 0.74rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
-    }
-    .tier-btn.active {
-      border-color: var(--gold-bright);
-      color: #070a08;
-      background: linear-gradient(135deg, #f6e08c, #d4af37);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.42);
-    }
+    .tier-btn { flex: 1; padding: 10px 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-light); color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+    .tier-btn.active { border-color: var(--gold-bright); color: #070a08; background: linear-gradient(135deg, #f6e08c, #d4af37); box-shadow: 0 0 14px rgba(212,175,55,0.42); }
 
-    .spin-btn {
-      height: 52px; border-radius: 12px; border: 1px solid var(--gold-bright);
-      background: linear-gradient(135deg, #065f46 0%, #064e3b 52%, #856404 100%);
-      color: #fff9e6; font-family: 'Cinzel', serif; font-size: 1.08rem; font-weight: 900; letter-spacing: 3px;
-      cursor: pointer; box-shadow: 0 0 22px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 244, 194, 0.35); transition: all 0.18s;
-    }
-    .spin-btn.stop-mode {
-      border-color: #fb7185;
-      background: linear-gradient(135deg, #9f1239 0%, #be123c 55%, #b45309 100%);
-      box-shadow: 0 0 22px rgba(225, 29, 72, 0.5);
-    }
-    .spin-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 28px rgba(212, 175, 55, 0.5); }
-    .spin-btn.stop-mode:hover:not(:disabled) { box-shadow: 0 0 28px rgba(225, 29, 72, 0.72); }
+    .spin-btn { height: 52px; border-radius: 12px; border: 1px solid var(--gold-bright); background: linear-gradient(135deg, #065f46 0%, #064e3b 52%, #856404 100%); color: #fff9e6; font-family: 'Cinzel', serif; font-size: 1.08rem; font-weight: 900; letter-spacing: 3px; cursor: pointer; box-shadow: 0 0 22px rgba(212,175,55,0.28), inset 0 1px 0 rgba(255,244,194,0.35); transition: all 0.18s; }
+    .spin-btn.stop-mode { border-color: #fb7185; background: linear-gradient(135deg, #9f1239 0%, #be123c 55%, #b45309 100%); box-shadow: 0 0 22px rgba(225,29,72,0.5); }
+    .spin-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 28px rgba(212,175,55,0.5); }
+    .spin-btn.stop-mode:hover:not(:disabled) { box-shadow: 0 0 28px rgba(225,29,72,0.72); }
     .spin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 5, 4, 0.9); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(3,5,4,0.9); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: linear-gradient(180deg, #101814 0%, #090d0b 100%);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 16px; padding: 22px; width: 100%; max-width: 540px; text-align: center;
-      box-shadow: 0 0 44px rgba(212, 175, 55, 0.18), 0 20px 60px rgba(0, 0, 0, 0.85);
-      max-height: 92vh; overflow-y: auto;
-    }
+    .modal-card { background: linear-gradient(180deg, #101814 0%, #090d0b 100%); border: 1px solid rgba(212,175,55,0.5); border-radius: 16px; padding: 20px; width: 100%; max-width: 560px; text-align: center; box-shadow: 0 0 44px rgba(212,175,55,0.18), 0 20px 60px rgba(0,0,0,0.85); max-height: 94vh; overflow-y: auto; }
     .modal-card.wheel-card { max-width: 580px; }
-    .modal-card.wide { max-width: 680px; text-align: left; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-card.wide { max-width: 720px; text-align: left; }
+    .modal-card.table-wide { max-width: 820px; text-align: center; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); text-align: left; }
     .close-btn { background: var(--panel-light); border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; font-family: inherit; font-weight: 800; cursor: pointer; }
     .close-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
-    .modal-title { font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 900; letter-spacing: 2.2px; color: var(--gold-bright); margin-bottom: 4px; }
-    .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 900; letter-spacing: 2.2px; color: var(--gold-bright); margin-bottom: 4px; }
+    .modal-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
 
-    /* Buy Bonus Cards */
-    .buy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
-    .buy-card {
-      background: linear-gradient(160deg, #14201a 0%, #080c0a 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 12px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-align: center;
-    }
-    .buy-icon { width: 54px; height: 54px; }
-    .buy-name { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.2px; }
-    .buy-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; min-height: 40px; }
-    .buy-cost { font-size: 1.1rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; margin: 2px 0; }
-    .buy-action-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-bright);
-      background: linear-gradient(135deg, #065f46, #064e3b 55%, #856404);
-      color: #fff9e6;
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 0.82rem;
-      letter-spacing: 1.6px;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .buy-action-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 18px rgba(212, 175, 55, 0.45); }
+    .buy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .buy-grid.two-col { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .buy-card { background: linear-gradient(160deg, #14201a 0%, #080c0a 100%); border: 1px solid rgba(212,175,55,0.45); border-radius: 12px; padding: 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+    .buy-icon { width: 52px; height: 52px; }
+    .buy-name { font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.1px; }
+    .buy-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.4; min-height: 44px; }
+    .buy-cost { font-size: 1.05rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; margin: 2px 0; }
+    .buy-action-btn { width: 100%; padding: 10px 10px; border-radius: 10px; border: 1px solid var(--gold-bright); background: linear-gradient(135deg, #065f46, #064e3b 55%, #856404); color: #fff9e6; font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.76rem; letter-spacing: 1.4px; cursor: pointer; transition: all 0.18s; }
+    .buy-action-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 18px rgba(212,175,55,0.45); }
     .buy-action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Big Win / VIP Jackpot Celebration Overlay */
-    .bigwin-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.22) 0%, rgba(3, 5, 4, 0.86) 72%);
-      backdrop-filter: blur(4px);
-      cursor: pointer;
-    }
+    /* High-Limit Table Shared UI */
+    .table-top-stats { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(5,9,7,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 10px; padding: 8px 14px; margin-bottom: 12px; flex-wrap: wrap; }
+    .table-stat { font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
+    .table-stat strong { color: #fff; font-size: 0.98rem; margin-left: 6px; font-variant-numeric: tabular-nums; }
+    .table-stat strong.gold { color: var(--gold-bright); }
+    .table-stat strong.green { color: var(--emerald); }
+
+    .chip-rack { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .vip-chip-btn { width: 52px; height: 52px; border-radius: 50%; border: 3px dashed rgba(255,248,214,0.82); font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.72rem; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.75), inset 0 0 10px rgba(0,0,0,0.5); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+    .vip-chip-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.05); }
+    .vip-chip-btn.selected { transform: translateY(-3px) scale(1.08); border-style: solid; border-color: var(--gold-bright); box-shadow: 0 0 18px rgba(246,224,140,0.75), 0 6px 12px rgba(0,0,0,0.8); }
+    .vip-chip-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .chip-5k   { background: radial-gradient(circle, #059669, #064e3b); }
+    .chip-10k  { background: radial-gradient(circle, #0284c7, #0c4a6e); }
+    .chip-25k  { background: radial-gradient(circle, #e11d48, #881337); }
+    .chip-50k  { background: radial-gradient(circle, #7c3aed, #4c1d95); }
+    .chip-100k { background: radial-gradient(circle, #d4af37, #78560a); color: #070a08; }
+
+    .table-util-btn { background: var(--panel-light); border: 1px solid rgba(212,175,55,0.4); color: var(--gold-bright); font-family: inherit; font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; padding: 8px 12px; border-radius: 8px; cursor: pointer; transition: all 0.18s; }
+    .table-util-btn:hover:not(:disabled) { background: rgba(212,175,55,0.18); }
+    .table-util-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    /* High-Limit Blackjack */
+    .bj-felt { background: radial-gradient(circle at 50% 35%, #0c402c 0%, #062519 65%, #04160f 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 18px 14px; box-shadow: inset 0 0 36px rgba(0,0,0,0.78); margin-bottom: 12px; }
+    .bj-hand-zone { margin-bottom: 16px; }
+    .bj-hand-zone:last-child { margin-bottom: 0; }
+    .bj-zone-head { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px; font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 800; letter-spacing: 1.8px; color: var(--gold-bright); }
+    .bj-score-pill { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 900; padding: 2px 10px; border-radius: 99px; background: rgba(5,10,8,0.85); border: 1px solid rgba(246,224,140,0.55); color: #fff; }
+    .bj-cards { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 106px; flex-wrap: wrap; }
+    .bj-card { width: 72px; height: 102px; border-radius: 9px; background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 70%, #e2e8f0 100%); border: 2px solid #d4af37; box-shadow: 0 8px 18px rgba(0,0,0,0.65); display: flex; flex-direction: column; justify-content: space-between; padding: 6px 7px; font-family: 'Montserrat', sans-serif; font-weight: 900; position: relative; animation: cardDeal 0.24s cubic-bezier(0.2, 1.25, 0.35, 1) both; }
+    @keyframes cardDeal { from { transform: translateY(-24px) scale(0.86); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+    .bj-card.red { color: #dc2626; }
+    .bj-card.black { color: #0f172a; }
+    .bj-card.back { background: repeating-linear-gradient(45deg, #0b1c15, #0b1c15 6px, #122b20 6px, #122b20 12px); border: 2px solid var(--gold-bright); align-items: center; justify-content: center; color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 2px; }
+    .bj-corner { font-size: 0.9rem; line-height: 1; text-align: left; }
+    .bj-corner.btm { transform: rotate(180deg); }
+    .bj-suit-center { font-size: 1.75rem; line-height: 1; text-align: center; }
+
+    .bj-status { font-family: 'Cinzel', serif; font-size: 0.96rem; font-weight: 900; letter-spacing: 1.6px; color: var(--gold-bright); min-height: 24px; margin: 6px 0 10px; }
+    .bj-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .bj-btn { padding: 12px 8px; border-radius: 10px; border: 1px solid var(--gold-bright); background: linear-gradient(135deg, #065f46, #064e3b 55%, #856404); color: #fff9e6; font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.85rem; letter-spacing: 1.6px; cursor: pointer; transition: all 0.18s; }
+    .bj-btn.secondary { background: linear-gradient(135deg, #1b2822, #0d1512); border-color: rgba(212,175,55,0.55); color: var(--gold-bright); }
+    .bj-btn.danger { background: linear-gradient(135deg, #9f1239, #be123c); border-color: #fb7185; }
+    .bj-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 16px rgba(212,175,55,0.45); }
+    .bj-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* High-Limit European Roulette */
+    .rl-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: center; margin-bottom: 10px; }
+    .rl-wheel-wrap { position: relative; width: 260px; height: 260px; margin: 0 auto; }
+    canvas#rlCanvas { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 26px rgba(0,0,0,0.85), 0 0 16px rgba(212,175,55,0.25); }
+    .rl-result-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: #070a08; border: 2px solid var(--gold-bright); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 1.25rem; color: var(--gold-bright); box-shadow: 0 0 14px rgba(0,0,0,0.9); pointer-events: none; }
+
+    .rl-board { background: radial-gradient(circle at 50% 40%, #0b3c29 0%, #062317 100%); border: 2px solid var(--gold); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .rl-top-row { display: grid; grid-template-columns: 44px 1fr; gap: 4px; }
+    .rl-nums-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+    .rl-outside-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .rl-even-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+
+    .rl-spot { position: relative; border: 1px solid rgba(246,224,140,0.35); border-radius: 5px; padding: 7px 2px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.7rem; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.14s; min-height: 30px; }
+    .rl-spot:hover { border-color: var(--gold-bright); filter: brightness(1.22); }
+    .rl-spot.red   { background: #9f1239; }
+    .rl-spot.black { background: #111827; }
+    .rl-spot.green { background: #059669; height: 100%; font-size: 0.9rem; }
+    .rl-spot.out   { background: rgba(7,15,11,0.78); font-size: 0.65rem; letter-spacing: 0.5px; color: var(--gold-bright); }
+    .rl-spot.out.red-btn   { background: #9f1239; color: #fff; }
+    .rl-spot.out.black-btn { background: #111827; color: #fff; }
+    .rl-spot.has-bet { border-color: var(--gold-bright); box-shadow: inset 0 0 10px rgba(246,224,140,0.45), 0 0 8px rgba(212,175,55,0.55); }
+    .rl-spot.winning-spot { animation: pulseCol 0.35s infinite alternate; border: 2px solid #fff; }
+    .rl-bet-tag { position: absolute; top: -6px; right: -4px; background: linear-gradient(135deg, #f6e08c, #d4af37); color: #070a08; font-size: 0.52rem; font-weight: 900; padding: 1px 4px; border-radius: 99px; border: 1px solid #fff; pointer-events: none; z-index: 3; box-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+
+    /* Big Win Overlay */
+    .bigwin-overlay { position: fixed; inset: 0; z-index: 150; display: none; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(16,185,129,0.22) 0%, rgba(3,5,4,0.86) 72%); backdrop-filter: blur(4px); cursor: pointer; }
     .bigwin-overlay.open { display: flex; }
     #coinCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .bigwin-card {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 28px 40px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(16, 26, 21, 0.94) 0%, rgba(7, 10, 8, 0.96) 100%);
-      border: 2px solid var(--gold-bright);
-      box-shadow: 0 0 60px rgba(212, 175, 55, 0.42), inset 0 0 30px rgba(16, 185, 129, 0.2);
-      animation: bigWinPop 0.35s cubic-bezier(0.2, 1.35, 0.4, 1) both;
-    }
-    @keyframes bigWinPop {
-      from { transform: scale(0.7); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
-    }
-    .bigwin-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 4.2vw, 2.5rem);
-      font-weight: 900;
-      letter-spacing: 4px;
-      background: linear-gradient(180deg, #fffbe6 0%, #f6e08c 45%, #b8860b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.65));
-      margin-bottom: 8px;
-    }
-    .bigwin-amt {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2rem, 5.5vw, 3.4rem);
-      font-weight: 900;
-      color: #6ee7b7;
-      text-shadow: 0 0 24px rgba(16, 185, 129, 0.8);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 10px;
-    }
-    .bigwin-hint {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
+    .bigwin-card { position: relative; z-index: 2; text-align: center; padding: 28px 40px; border-radius: 20px; background: linear-gradient(180deg, rgba(16,26,21,0.94) 0%, rgba(7,10,8,0.96) 100%); border: 2px solid var(--gold-bright); box-shadow: 0 0 60px rgba(212,175,55,0.42), inset 0 0 30px rgba(16,185,129,0.2); animation: bigWinPop 0.35s cubic-bezier(0.2, 1.35, 0.4, 1) both; }
+    @keyframes bigWinPop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .bigwin-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 4.2vw, 2.5rem); font-weight: 900; letter-spacing: 4px; background: linear-gradient(180deg, #fffbe6 0%, #f6e08c 45%, #b8860b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px rgba(212,175,55,0.65)); margin-bottom: 8px; }
+    .bigwin-amt { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 5.5vw, 3.4rem); font-weight: 900; color: #6ee7b7; text-shadow: 0 0 24px rgba(16,185,129,0.8); font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+    .bigwin-hint { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
 
     .pt-section-title { font-family: 'Cinzel', serif; font-size: 0.74rem; font-weight: 800; letter-spacing: 1.6px; color: var(--gold-bright); margin: 14px 0 8px; text-transform: uppercase; }
     .pt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .pt-card { background: rgba(7, 10, 8, 0.78); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; }
+    .pt-card { background: rgba(7,10,8,0.78); border: 1px solid rgba(212,175,55,0.2); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; }
     .pt-icon { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .pt-info { flex: 1; font-size: 0.72rem; line-height: 1.45; }
     .pt-name { font-weight: 800; color: #fff; margin-bottom: 2px; letter-spacing: 0.6px; }
     .pt-pays { color: var(--muted); font-variant-numeric: tabular-nums; }
     .pt-pays span { color: var(--gold-bright); font-weight: 700; }
     .pt-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pt-feat { background: rgba(7, 10, 8, 0.78); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 10px; padding: 10px 12px; font-size: 0.74rem; line-height: 1.45; color: var(--muted); }
+    .pt-feat { background: rgba(7,10,8,0.78); border: 1px solid rgba(16,185,129,0.28); border-radius: 10px; padding: 10px 12px; font-size: 0.74rem; line-height: 1.45; color: var(--muted); }
     .pt-feat strong { color: var(--gold-bright); display: block; margin-bottom: 3px; font-size: 0.78rem; letter-spacing: 0.5px; }
-    .pt-rules { background: rgba(7, 10, 8, 0.68); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.74rem; line-height: 1.6; color: var(--muted); }
+    .pt-rules { background: rgba(7,10,8,0.68); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.74rem; line-height: 1.6; color: var(--muted); }
     .pt-rules strong { color: #f8fafc; }
 
     .wheel-stage { position: relative; width: min(480px, 84vw); height: min(480px, 84vw); margin: 6px auto 18px; }
@@ -711,29 +383,13 @@
     canvas#wheelCanvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
 
     .pick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
-    .pick-tile {
-      aspect-ratio: 1; background: linear-gradient(145deg, #16221c, #0a0f0d);
-      border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 10px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 1.2px;
-      color: var(--gold-bright); cursor: pointer; transition: all 0.2s;
-    }
-    .pick-tile:hover:not(.revealed) { border-color: var(--gold-bright); box-shadow: 0 0 14px rgba(212, 175, 55, 0.32); transform: translateY(-2px); }
+    .pick-tile { aspect-ratio: 1; background: linear-gradient(145deg, #16221c, #0a0f0d); border: 1px solid rgba(212,175,55,0.38); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 1.2px; color: var(--gold-bright); cursor: pointer; transition: all 0.2s; }
+    .pick-tile:hover:not(.revealed) { border-color: var(--gold-bright); box-shadow: 0 0 14px rgba(212,175,55,0.32); transform: translateY(-2px); }
     .pick-tile.revealed { cursor: default; border-width: 2px; font-weight: 900; }
 
     .hs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0; }
-    .hs-cell {
-      aspect-ratio: 1; background: #060907; border: 2px solid rgba(212, 175, 55, 0.14);
-      border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.7rem; gap: 1px; position: relative; overflow: hidden;
-      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.78);
-    }
-    .hs-cell.filled {
-      border-color: var(--gold-bright);
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.28), rgba(6, 78, 59, 0.45) 55%, rgba(8, 12, 10, 0.96));
-      color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.48);
-    }
+    .hs-cell { aspect-ratio: 1; background: #060907; border: 2px solid rgba(212,175,55,0.14); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 0.7rem; gap: 1px; position: relative; overflow: hidden; box-shadow: inset 0 4px 10px rgba(0,0,0,0.78); }
+    .hs-cell.filled { border-color: var(--gold-bright); background: radial-gradient(circle, rgba(212,175,55,0.28), rgba(6,78,59,0.45) 55%, rgba(8,12,10,0.96)); color: var(--gold-bright); box-shadow: 0 0 14px rgba(212,175,55,0.48); }
     .hs-cell.newly-locked { animation: hsLockPop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
     @keyframes hsLockPop { 0% { transform: scale(0.75); filter: brightness(1.8); } 60% { transform: scale(1.08); filter: brightness(1.3); } 100% { transform: scale(1); filter: brightness(1); } }
     .hs-spin-strip { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; animation: hsMiniReel 0.16s linear infinite; filter: blur(1px); opacity: 0.75; }
@@ -741,7 +397,7 @@
     @keyframes hsMiniReel { from { transform: translateY(-200%); } to { transform: translateY(0%); } }
     .hs-orb-icon { width: 28px; height: 28px; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       :root { --cell-h: 62px; }
       .reel-grid { gap: 3px; }
       .cell { padding: 2px; }
@@ -752,7 +408,11 @@
       .sym-tag { font-size: 0.43rem; letter-spacing: 0.4px; }
       .vip-header-pill { font-size: 0.4rem; padding: 1px 4px; }
       .pt-grid { grid-template-columns: repeat(2, 1fr); }
-      .pt-features, .buy-grid { grid-template-columns: 1fr; }
+      .pt-features, .buy-grid, .buy-grid.two-col { grid-template-columns: 1fr; }
+      .rl-layout { grid-template-columns: 1fr; }
+      .rl-nums-grid { grid-template-columns: repeat(6, 1fr); }
+      .rl-even-row { grid-template-columns: repeat(3, 1fr); }
+      .bj-actions { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -761,41 +421,13 @@
   <!-- Shared Metallic Foil & Faceted Gem Gradients -->
   <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
     <defs>
-      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fff8d6"/>
-        <stop offset="38%" stop-color="#e5be49"/>
-        <stop offset="75%" stop-color="#a67c14"/>
-        <stop offset="100%" stop-color="#5c4004"/>
-      </linearGradient>
-      <linearGradient id="g-goldTop" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fffbe6"/>
-        <stop offset="100%" stop-color="#d4af37"/>
-      </linearGradient>
-      <linearGradient id="g-gem" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="45%" stop-color="#bae6fd"/>
-        <stop offset="100%" stop-color="#0284c7"/>
-      </linearGradient>
-      <linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#6ee7b7"/>
-        <stop offset="50%" stop-color="#10b981"/>
-        <stop offset="100%" stop-color="#064e3b"/>
-      </linearGradient>
-      <linearGradient id="g-ruby" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fda4af"/>
-        <stop offset="50%" stop-color="#e11d48"/>
-        <stop offset="100%" stop-color="#881337"/>
-      </linearGradient>
-      <linearGradient id="g-plat" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f8fafc"/>
-        <stop offset="50%" stop-color="#cbd5e1"/>
-        <stop offset="100%" stop-color="#475569"/>
-      </linearGradient>
-      <linearGradient id="g-obsidian" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2a312e"/>
-        <stop offset="50%" stop-color="#0a0e0c"/>
-        <stop offset="100%" stop-color="#1a241f"/>
-      </linearGradient>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff8d6"/><stop offset="38%" stop-color="#e5be49"/><stop offset="75%" stop-color="#a67c14"/><stop offset="100%" stop-color="#5c4004"/></linearGradient>
+      <linearGradient id="g-goldTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbe6"/><stop offset="100%" stop-color="#d4af37"/></linearGradient>
+      <linearGradient id="g-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+      <linearGradient id="g-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/></linearGradient>
+      <linearGradient id="g-ruby" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+      <linearGradient id="g-plat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+      <linearGradient id="g-obsidian" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a312e"/><stop offset="50%" stop-color="#0a0e0c"/><stop offset="100%" stop-color="#1a241f"/></linearGradient>
     </defs>
   </svg>
 
@@ -874,7 +506,7 @@
 
   <!-- VIP SALON BUY BONUS MODAL -->
   <div class="modal-backdrop" id="buyBonusModal">
-    <div class="modal-card">
+    <div class="modal-card wide" style="text-align:center;">
       <div class="modal-header">
         <div>
           <div class="modal-title">VIP SALON // BUY BONUS</div>
@@ -897,6 +529,137 @@
           <div class="buy-cost" id="buyHoldCost">$600</div>
           <button class="buy-action-btn" id="btnConfirmHold">BUY FOR $600</button>
         </div>
+        <div class="buy-card">
+          <div class="buy-icon" id="buyTableIcon"></div>
+          <div class="buy-name">VIP TABLE PASS</div>
+          <div class="buy-desc">Enter the High-Limit Salon for Blackjack or Roulette — wager up to $100K+ (10X Bet cover).</div>
+          <div class="buy-cost" id="buyTableCost">$100</div>
+          <button class="buy-action-btn" id="btnConfirmTable">BUY FOR $100</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP HIGH-LIMIT SALON CHOOSER MODAL -->
+  <div class="modal-backdrop" id="salonChooserModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">VIP HIGH-LIMIT SALON</div>
+          <div class="modal-sub" style="margin-bottom:0;">Choose your private table — wager $5K to $100K+ per hand or spin!</div>
+        </div>
+        <button class="close-btn" id="closeSalonChooser">✕</button>
+      </div>
+      <div class="buy-grid two-col">
+        <div class="buy-card">
+          <div class="buy-icon" id="chooseBjIcon"></div>
+          <div class="buy-name">HIGH-LIMIT BLACKJACK</div>
+          <div class="buy-desc">Private 6-deck velvet table. Natural Blackjack pays 3:2. Hit, Stand, or Double up to $100K+.</div>
+          <button class="buy-action-btn" id="btnEnterBJ">PLAY BLACKJACK</button>
+        </div>
+        <div class="buy-card">
+          <div class="buy-icon" id="chooseRlIcon"></div>
+          <div class="buy-name">EUROPEAN ROULETTE</div>
+          <div class="buy-desc">Single-zero luxury wheel. Stack high-limit chips on Straight-Up (36X), Dozens (3X), or Even Money (2X).</div>
+          <button class="buy-action-btn" id="btnEnterRL">PLAY ROULETTE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH-LIMIT BLACKJACK MODAL -->
+  <div class="modal-backdrop" id="bjModal">
+    <div class="modal-card table-wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">VIP HIGH-LIMIT BLACKJACK</div>
+          <div class="modal-sub" style="margin-bottom:0;">Blackjack Pays 3:2 · Dealer Stands on All 17s · Max Wager $100K+</div>
+        </div>
+        <button class="close-btn" id="closeBJ">✕</button>
+      </div>
+      <div class="table-top-stats">
+        <div class="table-stat">BANKROLL <strong id="bjBankVal">$5,000</strong></div>
+        <div class="table-stat">CURRENT WAGER <strong class="gold" id="bjBetVal">$0</strong></div>
+        <div class="table-stat">TABLE LIMIT <strong class="green">$100K+</strong></div>
+      </div>
+      <div class="bj-felt">
+        <div class="bj-hand-zone">
+          <div class="bj-zone-head">DEALER <span class="bj-score-pill" id="bjDealerScore">—</span></div>
+          <div class="bj-cards" id="bjDealerCards"></div>
+        </div>
+        <div class="bj-hand-zone">
+          <div class="bj-zone-head">PLAYER <span class="bj-score-pill" id="bjPlayerScore">—</span></div>
+          <div class="bj-cards" id="bjPlayerCards"></div>
+        </div>
+      </div>
+      <div class="bj-status" id="bjStatus">SELECT HIGH-LIMIT CHIPS TO PLACE YOUR WAGER</div>
+      <div class="chip-rack" id="bjChipRack">
+        <button class="vip-chip-btn chip-5k" data-chip="5000">$5K</button>
+        <button class="vip-chip-btn chip-10k" data-chip="10000">$10K</button>
+        <button class="vip-chip-btn chip-25k" data-chip="25000">$25K</button>
+        <button class="vip-chip-btn chip-50k" data-chip="50000">$50K</button>
+        <button class="vip-chip-btn chip-100k" data-chip="100000">$100K</button>
+        <button class="table-util-btn" id="bjAllIn">MAX</button>
+        <button class="table-util-btn" id="bjClear">CLEAR</button>
+      </div>
+      <div class="bj-actions">
+        <button class="bj-btn" id="bjDeal">DEAL</button>
+        <button class="bj-btn secondary" id="bjHit" disabled>HIT</button>
+        <button class="bj-btn secondary" id="bjStand" disabled>STAND</button>
+        <button class="bj-btn danger" id="bjDouble" disabled>DOUBLE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH-LIMIT EUROPEAN ROULETTE MODAL -->
+  <div class="modal-backdrop" id="rlModal">
+    <div class="modal-card table-wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">VIP EUROPEAN ROULETTE</div>
+          <div class="modal-sub" style="margin-bottom:0;">Single Zero · Straight 36X · Dozens 3X · Outside 2X · High-Limit Chips</div>
+        </div>
+        <button class="close-btn" id="closeRL">✕</button>
+      </div>
+      <div class="table-top-stats">
+        <div class="table-stat">BANKROLL <strong id="rlBankVal">$5,000</strong></div>
+        <div class="table-stat">TOTAL WAGER <strong class="gold" id="rlBetVal">$0</strong></div>
+        <div class="table-stat">SELECTED CHIP <strong class="green" id="rlChipLabel">$5,000</strong></div>
+      </div>
+      <div class="rl-layout">
+        <div class="rl-wheel-wrap">
+          <canvas id="rlCanvas" width="280" height="280"></canvas>
+          <div class="rl-result-badge" id="rlResultBadge">—</div>
+        </div>
+        <div class="rl-board" id="rlBoard">
+          <div class="rl-top-row">
+            <div class="rl-spot green" data-bet="num-0">0</div>
+            <div class="rl-nums-grid" id="rlNumsGrid"></div>
+          </div>
+          <div class="rl-outside-row">
+            <div class="rl-spot out" data-bet="doz-1">1ST 12 (3X)</div>
+            <div class="rl-spot out" data-bet="doz-2">2ND 12 (3X)</div>
+            <div class="rl-spot out" data-bet="doz-3">3RD 12 (3X)</div>
+          </div>
+          <div class="rl-even-row">
+            <div class="rl-spot out" data-bet="low">1–18</div>
+            <div class="rl-spot out" data-bet="even">EVEN</div>
+            <div class="rl-spot out red-btn" data-bet="red">RED</div>
+            <div class="rl-spot out black-btn" data-bet="black">BLACK</div>
+            <div class="rl-spot out" data-bet="odd">ODD</div>
+            <div class="rl-spot out" data-bet="high">19–36</div>
+          </div>
+        </div>
+      </div>
+      <div class="bj-status" id="rlStatus">SELECT A CHIP, CLICK THE FELT TO BET, THEN SPIN</div>
+      <div class="chip-rack" id="rlChipRack">
+        <button class="vip-chip-btn chip-5k selected" data-chip="5000">$5K</button>
+        <button class="vip-chip-btn chip-10k" data-chip="10000">$10K</button>
+        <button class="vip-chip-btn chip-25k" data-chip="25000">$25K</button>
+        <button class="vip-chip-btn chip-50k" data-chip="50000">$50K</button>
+        <button class="vip-chip-btn chip-100k" data-chip="100000">$100K</button>
+        <button class="table-util-btn" id="rlClear">CLEAR BETS</button>
+        <button class="bj-btn" style="padding:10px 24px;" id="rlSpin">SPIN WHEEL</button>
       </div>
     </div>
   </div>
@@ -913,11 +676,11 @@
       </div>
       <div class="pt-section-title">Symbol Payouts (3 / 4 / 5 Adjacent Reels on Reels 1–5)</div>
       <div class="pt-grid" id="ptSymbolGrid"></div>
-      <div class="pt-section-title">VIP Special Symbols & 6th Booster Reel</div>
+      <div class="pt-section-title">VIP Special Symbols, 6th Booster Reel & High-Limit Tables</div>
       <div class="pt-features">
+        <div class="pt-feat"><strong>VIP TABLE (4+ SCATTERS)</strong>Land 4+ <strong>VIP TABLE</strong> crests anywhere on Reels 1–5 to enter the Private High-Limit Salon! Choose <strong>Blackjack</strong> or <strong>European Roulette</strong> and wager $5K to $100K+.</div>
         <div class="pt-feat"><strong>6TH VIP BOOSTER REEL (CENTER WINDOW)</strong>Lands on <strong>2X / 3X / 5X / 10X</strong> to multiply all cascade wins on Reels 1–5, <strong>CHIP COLLECT</strong> to instantly pay all Gold Chips on screen, or <strong>SAFE +15%</strong> to charge the Bank Safe!</div>
-        <div class="pt-feat"><strong>BLACK VIP CARD (EXPANDING WILD)</strong>Substitutes for all paying symbols. Landing on Reel 3 expands to fill the entire 5-tile column for that cascade.</div>
-        <div class="pt-feat"><strong>LOCKED BRIEFCASE (MYSTERY)</strong>All Briefcases on screen unlock simultaneously into the same paying symbol before wins are evaluated.</div>
+        <div class="pt-feat"><strong>BLACK VIP CARD & LOCKED BRIEFCASE</strong>VIP Wild substitutes for all paying symbols and expands on Reel 3. Briefcases unlock simultaneously into the same paying symbol.</div>
         <div class="pt-feat"><strong>SAFE DIAL & GOLD CASINO CHIP</strong>Land 4+ Safe Dials for the 3-Tier Bonus Wheel, or 5+ Gold Chips for 5×5 Chip Link Hold & Spin — or enter instantly via <strong>BUY BONUS</strong>!</div>
       </div>
       <div class="pt-section-title">3,125-Ways, Cascades & Scaled Jackpots</div>
@@ -972,150 +735,33 @@
   </div>
 
   <script>
-    // ==================== OPTION 1: METALLIC FOIL & FACETED GEM SVG SYMBOLS ====================
     const SVG_ICONS = {
-      BULLION: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <polygon points="8,62 17,41 42,41 49,62" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.2" stroke-linejoin="round"/>
-        <polygon points="31,62 38,41 63,41 72,62" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.2" stroke-linejoin="round"/>
-        <polygon points="19,43 27,20 53,20 61,43" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.5" stroke-linejoin="round"/>
-        <polygon points="27,20 53,20 50,27 30,27" fill="url(#g-goldTop)"/>
-        <text x="40" y="37" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="8.5" fill="#4a3102">999.9</text>
-      </svg>`,
-
-      WATCH: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <rect x="29" y="7" width="22" height="15" rx="3" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1"/>
-        <rect x="29" y="58" width="22" height="15" rx="3" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1"/>
-        <rect x="61" y="36" width="5" height="8" rx="1.5" fill="url(#g-gold)"/>
-        <circle cx="40" cy="40" r="22" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.2"/>
-        <circle cx="40" cy="40" r="17.5" fill="#05261a" stroke="#10b981" stroke-width="1.4"/>
-        <circle cx="40" cy="40" r="14.5" fill="none" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="1.8 3"/>
-        <line x1="40" y1="40" x2="40" y2="28" stroke="#fff8d6" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="40" y1="40" x2="49" y2="44" stroke="#f6e08c" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="40" cy="40" r="2.5" fill="#fff4c2"/>
-      </svg>`,
-
-      RING: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <circle cx="40" cy="49" r="19" fill="none" stroke="url(#g-gold)" stroke-width="6"/>
-        <polygon points="26,18 54,18 62,29 40,44 18,29" fill="url(#g-gem)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
-        <polygon points="26,18 54,18 47,29 33,29" fill="#ffffff" opacity="0.65"/>
-        <polygon points="33,29 47,29 40,44" fill="#e0f2fe" opacity="0.5"/>
-        <polygon points="18,29 33,29 40,44" fill="#0369a1" opacity="0.35"/>
-      </svg>`,
-
-      CASH: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <rect x="10" y="34" width="60" height="28" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
-        <rect x="10" y="25" width="60" height="28" rx="4" fill="url(#g-emerald)" stroke="#a7f3d0" stroke-width="1.6"/>
-        <rect x="15" y="29" width="50" height="20" rx="2" fill="none" stroke="#d1fae5" stroke-width="1" opacity="0.7"/>
-        <rect x="31" y="24" width="18" height="39" rx="1.5" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.2"/>
-        <text x="40" y="45" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="16" fill="#4a3102">$</text>
-      </svg>`,
-
-      CROWN: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <path d="M13 55 L9 25 L27 38 L40 16 L53 38 L71 25 L67 55 Z" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.6" stroke-linejoin="round"/>
-        <rect x="13" y="55" width="54" height="10" rx="3" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.4"/>
-        <circle cx="40" cy="43" r="4.2" fill="url(#g-emerald)" stroke="#fff8d6" stroke-width="1.2"/>
-        <circle cx="23" cy="46" r="3.2" fill="url(#g-ruby)" stroke="#fff8d6" stroke-width="1"/>
-        <circle cx="57" cy="46" r="3.2" fill="url(#g-ruby)" stroke="#fff8d6" stroke-width="1"/>
-        <circle cx="40" cy="13" r="2.8" fill="#fff8d6"/>
-      </svg>`,
-
-      ACE: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <text x="40" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="54" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.2">A</text>
-      </svg>`,
-
-      KING: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <text x="40" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="54" fill="url(#g-ruby)" stroke="#fecdd3" stroke-width="1.2">K</text>
-      </svg>`,
-
-      QUEEN: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <text x="40" y="57" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="52" fill="url(#g-emerald)" stroke="#a7f3d0" stroke-width="1.2">Q</text>
-      </svg>`,
-
-      JACK: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <text x="40" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="54" fill="url(#g-plat)" stroke="#f8fafc" stroke-width="1.2">J</text>
-      </svg>`,
-
-      WILD: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <rect x="6" y="17" width="68" height="46" rx="7" fill="url(#g-obsidian)" stroke="url(#g-gold)" stroke-width="2.8"/>
-        <rect x="13" y="29" width="13" height="10" rx="2" fill="url(#g-gold)"/>
-        <text x="50" y="39" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="url(#g-goldTop)">VIP</text>
-        <text x="40" y="55" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" letter-spacing="2.2" fill="#34d399">WILD</text>
-      </svg>`,
-
-      MYST: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <path d="M30 23 V17 C30 14 32 13 35 13 H45 C48 13 50 14 50 17 V23" fill="none" stroke="url(#g-gold)" stroke-width="3" stroke-linecap="round"/>
-        <rect x="10" y="23" width="60" height="42" rx="6" fill="url(#g-obsidian)" stroke="#34d399" stroke-width="2.4"/>
-        <line x1="10" y1="36" x2="70" y2="36" stroke="url(#g-gold)" stroke-width="2.2"/>
-        <rect x="20" y="32" width="8" height="8" rx="1.5" fill="url(#g-gold)"/>
-        <rect x="52" y="32" width="8" height="8" rx="1.5" fill="url(#g-gold)"/>
-        <circle cx="40" cy="49" r="7" fill="url(#g-emerald)" stroke="#d1fae5" stroke-width="1.4"/>
-        <text x="40" y="53" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="10.5" fill="#050706">?</text>
-      </svg>`,
-
-      WHEEL: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <circle cx="40" cy="42" r="25" fill="url(#g-obsidian)" stroke="url(#g-plat)" stroke-width="3.4"/>
-        <circle cx="40" cy="42" r="19" fill="none" stroke="url(#g-gold)" stroke-width="2.2" stroke-dasharray="3 4"/>
-        <circle cx="40" cy="42" r="10" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.4"/>
-        <line x1="40" y1="22" x2="40" y2="32" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="40" y1="52" x2="40" y2="62" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="20" y1="42" x2="30" y2="42" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="50" y1="42" x2="60" y2="42" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/>
-        <polygon points="40,18 35,8 45,8" fill="url(#g-ruby)" stroke="#fff4c2" stroke-width="1"/>
-      </svg>`,
-
-      ORB: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <circle cx="40" cy="40" r="27" fill="#063322" stroke="url(#g-gold)" stroke-width="4"/>
-        <circle cx="40" cy="40" r="21.5" fill="none" stroke="#fff4c2" stroke-width="3" stroke-dasharray="7 6"/>
-        <circle cx="40" cy="40" r="15" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.4"/>
-        <text x="40" y="45.5" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="15" fill="#4a3102">$</text>
-      </svg>`,
-
-      // ==================== 6TH VIP BOOSTER REEL ICONS ====================
-      VIP_1X: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <circle cx="40" cy="40" r="23" fill="#0b110e" stroke="rgba(212,175,55,0.32)" stroke-width="2"/>
-        <text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="25" fill="#8a9992">1X</text>
-      </svg>`,
-
-      VIP_2X: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <polygon points="40,10 68,26 68,54 40,70 12,54 12,26" fill="#062e20" stroke="url(#g-emerald)" stroke-width="3"/>
-        <text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="26" fill="#a7f3d0">2X</text>
-      </svg>`,
-
-      VIP_3X: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <polygon points="40,10 68,26 68,54 40,70 12,54 12,26" fill="#082438" stroke="url(#g-gem)" stroke-width="3"/>
-        <text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="26" fill="#e0f2fe">3X</text>
-      </svg>`,
-
-      VIP_5X: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <polygon points="40,8 70,25 70,55 40,72 10,55 10,25" fill="#2b1e03" stroke="url(#g-gold)" stroke-width="3.4"/>
-        <text x="40" y="50" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="28" fill="url(#g-goldTop)">5X</text>
-      </svg>`,
-
-      VIP_10X: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <polygon points="40,7 71,24 71,56 40,73 9,56 9,24" fill="#3a0817" stroke="url(#g-gold)" stroke-width="3.6"/>
-        <polygon points="40,13 65,27 65,53 40,67 15,53 15,27" fill="none" stroke="url(#g-ruby)" stroke-width="1.6"/>
-        <text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="24" fill="#fff4c2">10X</text>
-      </svg>`,
-
-      VIP_COLLECT: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <circle cx="40" cy="40" r="27" fill="#072c1e" stroke="url(#g-gold)" stroke-width="3.6"/>
-        <circle cx="40" cy="40" r="20" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <text x="40" y="37" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" fill="#fff8d6">CHIP</text>
-        <text x="40" y="50" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="9.5" fill="#34d399">PAY</text>
-      </svg>`,
-
-      VIP_SAFE: `<svg class="sym-svg" viewBox="0 0 80 80">
-        <rect x="13" y="15" width="54" height="50" rx="8" fill="url(#g-obsidian)" stroke="url(#g-emerald)" stroke-width="3"/>
-        <circle cx="40" cy="40" r="14" fill="rgba(16,185,129,0.22)" stroke="url(#g-gold)" stroke-width="2.2"/>
-        <text x="40" y="44.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="12" fill="#fff8d6">+15%</text>
-      </svg>`
+      BULLION: `<svg class="sym-svg" viewBox="0 0 80 80"><polygon points="8,62 17,41 42,41 49,62" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.2" stroke-linejoin="round"/><polygon points="31,62 38,41 63,41 72,62" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.2" stroke-linejoin="round"/><polygon points="19,43 27,20 53,20 61,43" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.5" stroke-linejoin="round"/><polygon points="27,20 53,20 50,27 30,27" fill="url(#g-goldTop)"/><text x="40" y="37" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="8.5" fill="#4a3102">999.9</text></svg>`,
+      WATCH: `<svg class="sym-svg" viewBox="0 0 80 80"><rect x="29" y="7" width="22" height="15" rx="3" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1"/><rect x="29" y="58" width="22" height="15" rx="3" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1"/><rect x="61" y="36" width="5" height="8" rx="1.5" fill="url(#g-gold)"/><circle cx="40" cy="40" r="22" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.2"/><circle cx="40" cy="40" r="17.5" fill="#05261a" stroke="#10b981" stroke-width="1.4"/><circle cx="40" cy="40" r="14.5" fill="none" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="1.8 3"/><line x1="40" y1="40" x2="40" y2="28" stroke="#fff8d6" stroke-width="2.2" stroke-linecap="round"/><line x1="40" y1="40" x2="49" y2="44" stroke="#f6e08c" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="40" r="2.5" fill="#fff4c2"/></svg>`,
+      RING: `<svg class="sym-svg" viewBox="0 0 80 80"><circle cx="40" cy="49" r="19" fill="none" stroke="url(#g-gold)" stroke-width="6"/><polygon points="26,18 54,18 62,29 40,44 18,29" fill="url(#g-gem)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="26,18 54,18 47,29 33,29" fill="#ffffff" opacity="0.65"/><polygon points="33,29 47,29 40,44" fill="#e0f2fe" opacity="0.5"/><polygon points="18,29 33,29 40,44" fill="#0369a1" opacity="0.35"/></svg>`,
+      CASH: `<svg class="sym-svg" viewBox="0 0 80 80"><rect x="10" y="34" width="60" height="28" rx="4" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/><rect x="10" y="25" width="60" height="28" rx="4" fill="url(#g-emerald)" stroke="#a7f3d0" stroke-width="1.6"/><rect x="15" y="29" width="50" height="20" rx="2" fill="none" stroke="#d1fae5" stroke-width="1" opacity="0.7"/><rect x="31" y="24" width="18" height="39" rx="1.5" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.2"/><text x="40" y="45" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="16" fill="#4a3102">$</text></svg>`,
+      CROWN: `<svg class="sym-svg" viewBox="0 0 80 80"><path d="M13 55 L9 25 L27 38 L40 16 L53 38 L71 25 L67 55 Z" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.6" stroke-linejoin="round"/><rect x="13" y="55" width="54" height="10" rx="3" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.4"/><circle cx="40" cy="43" r="4.2" fill="url(#g-emerald)" stroke="#fff8d6" stroke-width="1.2"/><circle cx="23" cy="46" r="3.2" fill="url(#g-ruby)" stroke="#fff8d6" stroke-width="1"/><circle cx="57" cy="46" r="3.2" fill="url(#g-ruby)" stroke="#fff8d6" stroke-width="1"/><circle cx="40" cy="13" r="2.8" fill="#fff8d6"/></svg>`,
+      ACE: `<svg class="sym-svg" viewBox="0 0 80 80"><text x="40" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="54" fill="url(#g-gold)" stroke="#fff4c2" stroke-width="1.2">A</text></svg>`,
+      KING: `<svg class="sym-svg" viewBox="0 0 80 80"><text x="40" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="54" fill="url(#g-ruby)" stroke="#fecdd3" stroke-width="1.2">K</text></svg>`,
+      QUEEN: `<svg class="sym-svg" viewBox="0 0 80 80"><text x="40" y="57" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="52" fill="url(#g-emerald)" stroke="#a7f3d0" stroke-width="1.2">Q</text></svg>`,
+      JACK: `<svg class="sym-svg" viewBox="0 0 80 80"><text x="40" y="59" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="54" fill="url(#g-plat)" stroke="#f8fafc" stroke-width="1.2">J</text></svg>`,
+      WILD: `<svg class="sym-svg" viewBox="0 0 80 80"><rect x="6" y="17" width="68" height="46" rx="7" fill="url(#g-obsidian)" stroke="url(#g-gold)" stroke-width="2.8"/><rect x="13" y="29" width="13" height="10" rx="2" fill="url(#g-gold)"/><text x="50" y="39" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="url(#g-goldTop)">VIP</text><text x="40" y="55" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" letter-spacing="2.2" fill="#34d399">WILD</text></svg>`,
+      MYST: `<svg class="sym-svg" viewBox="0 0 80 80"><path d="M30 23 V17 C30 14 32 13 35 13 H45 C48 13 50 14 50 17 V23" fill="none" stroke="url(#g-gold)" stroke-width="3" stroke-linecap="round"/><rect x="10" y="23" width="60" height="42" rx="6" fill="url(#g-obsidian)" stroke="#34d399" stroke-width="2.4"/><line x1="10" y1="36" x2="70" y2="36" stroke="url(#g-gold)" stroke-width="2.2"/><rect x="20" y="32" width="8" height="8" rx="1.5" fill="url(#g-gold)"/><rect x="52" y="32" width="8" height="8" rx="1.5" fill="url(#g-gold)"/><circle cx="40" cy="49" r="7" fill="url(#g-emerald)" stroke="#d1fae5" stroke-width="1.4"/><text x="40" y="53" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="10.5" fill="#050706">?</text></svg>`,
+      WHEEL: `<svg class="sym-svg" viewBox="0 0 80 80"><circle cx="40" cy="42" r="25" fill="url(#g-obsidian)" stroke="url(#g-plat)" stroke-width="3.4"/><circle cx="40" cy="42" r="19" fill="none" stroke="url(#g-gold)" stroke-width="2.2" stroke-dasharray="3 4"/><circle cx="40" cy="42" r="10" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.4"/><line x1="40" y1="22" x2="40" y2="32" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/><line x1="40" y1="52" x2="40" y2="62" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/><line x1="20" y1="42" x2="30" y2="42" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/><line x1="50" y1="42" x2="60" y2="42" stroke="#f6e08c" stroke-width="2.4" stroke-linecap="round"/><polygon points="40,18 35,8 45,8" fill="url(#g-ruby)" stroke="#fff4c2" stroke-width="1"/></svg>`,
+      ORB: `<svg class="sym-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="27" fill="#063322" stroke="url(#g-gold)" stroke-width="4"/><circle cx="40" cy="40" r="21.5" fill="none" stroke="#fff4c2" stroke-width="3" stroke-dasharray="7 6"/><circle cx="40" cy="40" r="15" fill="url(#g-gold)" stroke="#fff8d6" stroke-width="1.4"/><text x="40" y="45.5" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="15" fill="#4a3102">$</text></svg>`,
+      TABLE: `<svg class="sym-svg" viewBox="0 0 80 80"><rect x="14" y="14" width="32" height="46" rx="4" transform="rotate(-12 30 37)" fill="#f8fafc" stroke="url(#g-gold)" stroke-width="2"/><text x="27" y="42" text-anchor="middle" transform="rotate(-12 27 42)" font-family="Cinzel, serif" font-weight="900" font-size="17" fill="#0f172a">♠</text><rect x="34" y="16" width="32" height="46" rx="4" transform="rotate(10 50 39)" fill="#f8fafc" stroke="url(#g-gold)" stroke-width="2"/><text x="51" y="44" text-anchor="middle" transform="rotate(10 51 44)" font-family="Cinzel, serif" font-weight="900" font-size="17" fill="#e11d48">♥</text><circle cx="40" cy="58" r="14" fill="url(#g-ruby)" stroke="url(#g-gold)" stroke-width="2.4"/><text x="40" y="61.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="9" fill="#fff8d6">VIP</text></svg>`,
+      VIP_1X: `<svg class="sym-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="23" fill="#0b110e" stroke="rgba(212,175,55,0.32)" stroke-width="2"/><text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="25" fill="#8a9992">1X</text></svg>`,
+      VIP_2X: `<svg class="sym-svg" viewBox="0 0 80 80"><polygon points="40,10 68,26 68,54 40,70 12,54 12,26" fill="#062e20" stroke="url(#g-emerald)" stroke-width="3"/><text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="26" fill="#a7f3d0">2X</text></svg>`,
+      VIP_3X: `<svg class="sym-svg" viewBox="0 0 80 80"><polygon points="40,10 68,26 68,54 40,70 12,54 12,26" fill="#082438" stroke="url(#g-gem)" stroke-width="3"/><text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="26" fill="#e0f2fe">3X</text></svg>`,
+      VIP_5X: `<svg class="sym-svg" viewBox="0 0 80 80"><polygon points="40,8 70,25 70,55 40,72 10,55 10,25" fill="#2b1e03" stroke="url(#g-gold)" stroke-width="3.4"/><text x="40" y="50" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="28" fill="url(#g-goldTop)">5X</text></svg>`,
+      VIP_10X: `<svg class="sym-svg" viewBox="0 0 80 80"><polygon points="40,7 71,24 71,56 40,73 9,56 9,24" fill="#3a0817" stroke="url(#g-gold)" stroke-width="3.6"/><polygon points="40,13 65,27 65,53 40,67 15,53 15,27" fill="none" stroke="url(#g-ruby)" stroke-width="1.6"/><text x="40" y="49" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="24" fill="#fff4c2">10X</text></svg>`,
+      VIP_COLLECT: `<svg class="sym-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="27" fill="#072c1e" stroke="url(#g-gold)" stroke-width="3.6"/><circle cx="40" cy="40" r="20" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 4"/><text x="40" y="37" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" fill="#fff8d6">CHIP</text><text x="40" y="50" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="9.5" fill="#34d399">PAY</text></svg>`,
+      VIP_SAFE: `<svg class="sym-svg" viewBox="0 0 80 80"><rect x="13" y="15" width="54" height="50" rx="8" fill="url(#g-obsidian)" stroke="url(#g-emerald)" stroke-width="3"/><circle cx="40" cy="40" r="14" fill="rgba(16,185,129,0.22)" stroke="url(#g-gold)" stroke-width="2.2"/><text x="40" y="44.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="12" fill="#fff8d6">+15%</text></svg>`
     };
 
-    // ==================== VEGAS MECHANICAL & FM-SYNTH AUDIO ENGINE (DEFAULT) ====================
     const AudioEngine = (() => {
       let ctx = null, masterGain = null, enabled = true, noiseBuffer = null;
       let spinWhirSource = null, spinWhirGain = null, ratchetTimer = null, activeWinNodes = [];
-
       function ensureContext() {
         if (!ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1128,66 +774,48 @@
         if (ctx.state === 'suspended') ctx.resume();
         return ctx;
       }
-
       function buildNoiseBuffer(audioCtx) {
-        const len = audioCtx.sampleRate * 1.5;
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
+        const len = audioCtx.sampleRate * 1.5, buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), data = buf.getChannelData(0);
         for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
         return buf;
       }
-
       function playEnvTone({ freq, endFreq = null, type = 'sine', dur = 0.15, vol = 0.12, attack = 0.004, delay = 0, trackAsWin = false }) {
         if (!enabled) return;
-        const c = ensureContext(), t0 = c.currentTime + delay;
-        const osc = c.createOscillator(), gain = c.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t0);
+        const c = ensureContext(), t0 = c.currentTime + delay, osc = c.createOscillator(), gain = c.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t0);
         if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur);
-        gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.linearRampToValueAtTime(vol, t0 + attack);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0); gain.gain.linearRampToValueAtTime(vol, t0 + attack); gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         osc.connect(gain); gain.connect(masterGain);
         osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch (_) {} if (trackAsWin) activeWinNodes = activeWinNodes.filter(n => n !== osc); };
         osc.start(t0); osc.stop(t0 + dur + 0.02);
         if (trackAsWin) activeWinNodes.push(osc);
       }
-
       function playFMBell({ freq, dur = 0.45, vol = 0.14, ratio = 2.76, modIndex = 280, delay = 0, trackAsWin = true }) {
         if (!enabled) return;
-        const c = ensureContext(), t0 = c.currentTime + delay;
-        const carrier = c.createOscillator(), mod = c.createOscillator(), modGain = c.createGain(), outGain = c.createGain();
+        const c = ensureContext(), t0 = c.currentTime + delay, carrier = c.createOscillator(), mod = c.createOscillator(), modGain = c.createGain(), outGain = c.createGain();
         carrier.type = 'sine'; carrier.frequency.setValueAtTime(freq, t0);
         mod.type = 'sine'; mod.frequency.setValueAtTime(freq * ratio, t0);
-        modGain.gain.setValueAtTime(modIndex, t0);
-        modGain.gain.exponentialRampToValueAtTime(1.0, t0 + Math.min(0.14, dur * 0.45));
-        outGain.gain.setValueAtTime(0.0001, t0);
-        outGain.gain.linearRampToValueAtTime(vol, t0 + 0.003);
-        outGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        modGain.gain.setValueAtTime(modIndex, t0); modGain.gain.exponentialRampToValueAtTime(1.0, t0 + Math.min(0.14, dur * 0.45));
+        outGain.gain.setValueAtTime(0.0001, t0); outGain.gain.linearRampToValueAtTime(vol, t0 + 0.003); outGain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         mod.connect(modGain); modGain.connect(carrier.frequency); carrier.connect(outGain); outGain.connect(masterGain);
         carrier.onended = () => { try { carrier.disconnect(); mod.disconnect(); modGain.disconnect(); outGain.disconnect(); } catch (_) {} if (trackAsWin) activeWinNodes = activeWinNodes.filter(n => n !== carrier && n !== mod); };
         carrier.start(t0); mod.start(t0); carrier.stop(t0 + dur + 0.03); mod.stop(t0 + dur + 0.03);
         if (trackAsWin) activeWinNodes.push(carrier, mod);
       }
-
       function playNoiseTransient({ filterType = 'highpass', freq = 3500, Q = 1.8, dur = 0.012, vol = 0.07, delay = 0 }) {
         if (!enabled) return;
-        const c = ensureContext(), t0 = c.currentTime + delay;
-        const src = c.createBufferSource(); src.buffer = noiseBuffer;
+        const c = ensureContext(), t0 = c.currentTime + delay, src = c.createBufferSource(); src.buffer = noiseBuffer;
         const filter = c.createBiquadFilter(); filter.type = filterType; filter.frequency.setValueAtTime(freq, t0); filter.Q.setValueAtTime(Q, t0);
         const gain = c.createGain(); gain.gain.setValueAtTime(0.0001, t0); gain.gain.linearRampToValueAtTime(vol, t0 + 0.0015); gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         src.connect(filter); filter.connect(gain); gain.connect(masterGain);
         src.onended = () => { try { src.disconnect(); filter.disconnect(); gain.disconnect(); } catch (_) {} };
         src.start(t0, Math.random() * 0.6, dur + 0.01);
       }
-
       function stopActiveWinAudio() { activeWinNodes.forEach(node => { try { node.stop(); node.disconnect(); } catch (_) {} }); activeWinNodes = []; }
-
       function startSpinLoop() {
         if (!enabled) return;
         stopSpinLoop();
-        const c = ensureContext(), now = c.currentTime;
-        const src = c.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
+        const c = ensureContext(), now = c.currentTime, src = c.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
         const filter = c.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.setValueAtTime(240, now); filter.Q.setValueAtTime(2.4, now);
         const gain = c.createGain(); gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.065, now + 0.07);
         src.connect(filter); filter.connect(gain); gain.connect(masterGain); src.start(now);
@@ -1198,49 +826,37 @@
           playEnvTone({ freq: 1220, endFreq: 760, type: 'triangle', dur: 0.015, vol: 0.028, attack: 0.001 });
         }, 74);
       }
-
       function stopSpinLoop() {
         if (ratchetTimer) { clearInterval(ratchetTimer); ratchetTimer = null; }
         if (spinWhirSource && spinWhirGain && ctx) {
           const now = ctx.currentTime;
-          try {
-            spinWhirGain.gain.cancelScheduledValues(now);
-            spinWhirGain.gain.setTargetAtTime(0.0001, now, 0.02);
-            const s = spinWhirSource, g = spinWhirGain;
-            setTimeout(() => { try { s.stop(); s.disconnect(); g.disconnect(); } catch (_) {} }, 90);
-          } catch (_) {}
+          try { spinWhirGain.gain.cancelScheduledValues(now); spinWhirGain.gain.setTargetAtTime(0.0001, now, 0.02); const s = spinWhirSource, g = spinWhirGain; setTimeout(() => { try { s.stop(); s.disconnect(); g.disconnect(); } catch (_) {} }, 90); } catch (_) {}
         }
         spinWhirSource = null; spinWhirGain = null;
       }
-
       function playReelStop(reelIndex = 0) {
         if (!enabled) return;
         playEnvTone({ freq: 96 - reelIndex * 3, endFreq: 42, type: 'sine', dur: 0.115, vol: 0.26, attack: 0.002 });
         playEnvTone({ freq: 820 - reelIndex * 25, endFreq: 260, type: 'triangle', dur: 0.032, vol: 0.09, attack: 0.0015 });
         playNoiseTransient({ filterType: 'bandpass', freq: 2800 + reelIndex * 110, Q: 2.8, dur: 0.028, vol: 0.12, delay: 0.012 });
       }
-
       function playSpecialSymbolHit(hitCount = 1) {
         if (!enabled) return;
         const scale = [523.25, 659.25, 783.99, 1046.5, 1318.5];
         playFMBell({ freq: scale[Math.min(scale.length - 1, Math.max(0, hitCount - 1))], dur: 0.45, vol: 0.15, ratio: 2.0, modIndex: 220, trackAsWin: false });
       }
-
       function playBonusTease(durationMs = 1100) {
         if (!enabled) return;
         const durSec = Math.max(0.4, durationMs / 1000);
         playEnvTone({ freq: 220, endFreq: 740, type: 'sawtooth', dur: durSec, vol: 0.06, attack: 0.05 });
         playEnvTone({ freq: 330, endFreq: 1110, type: 'sine', dur: durSec, vol: 0.055, attack: 0.05 });
       }
-
       function playWinFanfare(tier = 'small', cascadeStep = 1) {
         if (!enabled) return;
         const pitchMult = Math.pow(2, ((Math.min(5, cascadeStep) - 1) * 2) / 12);
-        if (tier === 'small') {
-          [659.25, 783.99, 1046.5].forEach((f, i) => playFMBell({ freq: f * pitchMult, dur: 0.34, vol: 0.12, ratio: 2.76, modIndex: 240, delay: i * 0.068 }));
-        } else if (tier === 'medium') {
-          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playFMBell({ freq: f * pitchMult, dur: 0.46, vol: 0.13, ratio: 2.76, modIndex: 290, delay: i * 0.072 }));
-        } else {
+        if (tier === 'small') [659.25, 783.99, 1046.5].forEach((f, i) => playFMBell({ freq: f * pitchMult, dur: 0.34, vol: 0.12, ratio: 2.76, modIndex: 240, delay: i * 0.068 }));
+        else if (tier === 'medium') [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playFMBell({ freq: f * pitchMult, dur: 0.46, vol: 0.13, ratio: 2.76, modIndex: 290, delay: i * 0.072 }));
+        else {
           [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093.0].forEach((f, i) => {
             playFMBell({ freq: f * pitchMult, dur: 0.58, vol: 0.135, ratio: 2.76, modIndex: 340, delay: i * 0.07 });
             playEnvTone({ freq: f * 0.5 * pitchMult, type: 'sawtooth', dur: 0.36, vol: 0.05, delay: i * 0.07, trackAsWin: true });
@@ -1248,33 +864,28 @@
           [261.63, 329.63, 392.0, 523.25].forEach(f => playEnvTone({ freq: f * pitchMult, type: 'sawtooth', dur: 0.72, vol: 0.042, attack: 0.04, delay: 0.42, trackAsWin: true }));
         }
       }
-
       function playRollupTick(stepIndex = 0) { if (enabled) playFMBell({ freq: 1480 + (stepIndex % 5) * 95, dur: 0.055, vol: 0.065, ratio: 2.0, modIndex: 140, trackAsWin: true }); }
       function playRollupDing() { if (!enabled) return; playFMBell({ freq: 1567.98, dur: 0.55, vol: 0.14, ratio: 2.76, modIndex: 260, trackAsWin: true }); playFMBell({ freq: 2093.0, dur: 0.45, vol: 0.08, ratio: 2.0, modIndex: 180, delay: 0.04, trackAsWin: true }); }
       function playWheelTick() { if (!enabled) return; playNoiseTransient({ filterType: 'highpass', freq: 3200, Q: 1.5, dur: 0.01, vol: 0.05 }); playEnvTone({ freq: 960, endFreq: 520, type: 'triangle', dur: 0.024, vol: 0.055, attack: 0.0015 }); }
-
       function playButtonClick(variant = 'ui') {
         if (!enabled) return;
         if (variant === 'spin') { playEnvTone({ freq: 190, endFreq: 90, type: 'triangle', dur: 0.055, vol: 0.16, attack: 0.002 }); playNoiseTransient({ filterType: 'bandpass', freq: 2400, Q: 2.0, dur: 0.016, vol: 0.07 }); }
         else if (variant === 'stop') { playEnvTone({ freq: 280, endFreq: 110, type: 'triangle', dur: 0.05, vol: 0.18, attack: 0.002 }); playNoiseTransient({ filterType: 'highpass', freq: 3000, Q: 1.6, dur: 0.018, vol: 0.09 }); }
-        else if (variant === 'betUp') { playEnvTone({ freq: 760, endFreq: 940, type: 'triangle', dur: 0.03, vol: 0.075, attack: 0.002 }); }
-        else if (variant === 'betDown') { playEnvTone({ freq: 560, endFreq: 420, type: 'triangle', dur: 0.03, vol: 0.075, attack: 0.002 }); }
-        else { playEnvTone({ freq: 650, endFreq: 520, type: 'triangle', dur: 0.026, vol: 0.06, attack: 0.002 }); }
+        else if (variant === 'betUp') playEnvTone({ freq: 760, endFreq: 940, type: 'triangle', dur: 0.03, vol: 0.075, attack: 0.002 });
+        else if (variant === 'betDown') playEnvTone({ freq: 560, endFreq: 420, type: 'triangle', dur: 0.03, vol: 0.075, attack: 0.002 });
+        else playEnvTone({ freq: 650, endFreq: 520, type: 'triangle', dur: 0.026, vol: 0.06, attack: 0.002 });
       }
-
       function toggle() {
         enabled = !enabled;
         if (masterGain && ctx) masterGain.gain.setTargetAtTime(enabled ? 0.85 : 0, ctx.currentTime, 0.015);
         if (!enabled) { stopSpinLoop(); stopActiveWinAudio(); }
         return enabled;
       }
-
       return { toggle, startSpinLoop, stopSpinLoop, stopActiveWinAudio, playReelStop, playSpecialSymbolHit, playBonusTease, playWinFanfare, playRollupTick, playRollupDing, playWheelTick, playButtonClick };
     })();
 
-    // ==================== 5x5 (3,125-WAYS) + 6TH VIP BOOSTER REEL MATH ====================
     const COLS = 5, TOTAL_COLS = 6, VIP_COL = 5, ROWS = 5;
-    const BASE_SCALAR = 0.025, WHEEL_TRIGGER_COUNT = 4, ORB_TRIGGER_COUNT = 5;
+    const BASE_SCALAR = 0.025, WHEEL_TRIGGER_COUNT = 4, ORB_TRIGGER_COUNT = 5, TABLE_TRIGGER_COUNT = 4;
 
     const SYMBOLS = [
       { id: 'BULLION', label: 'BULLION',   pay: 16,  weight: 5 },
@@ -1289,7 +900,8 @@
       { id: 'WILD',    label: 'VIP WILD',  pay: 0,   weight: 5 },
       { id: 'MYST',    label: 'BRIEFCASE', pay: 0,   weight: 6 },
       { id: 'WHEEL',   label: 'SAFE DIAL', pay: 0,   weight: 5 },
-      { id: 'ORB',     label: 'GOLD CHIP', pay: 0,   weight: 10 }
+      { id: 'ORB',     label: 'GOLD CHIP', pay: 0,   weight: 10 },
+      { id: 'TABLE',   label: 'VIP TABLE', pay: 0,   weight: 5 }
     ];
 
     const VIP_SYMBOLS = [
@@ -1302,44 +914,33 @@
       { id: 'VIP_SAFE',    label: 'SAFE +15%',    mult: 1,  weight: 5 }
     ];
 
-    const SPECIAL_IDS = new Set(['WILD', 'WHEEL', 'ORB', 'MYST']);
+    const SPECIAL_IDS = new Set(['WILD', 'WHEEL', 'ORB', 'MYST', 'TABLE']);
     const COMBO_COLORS = ['#f6e08c', '#10b981', '#fb7185', '#cbd5e1', '#d4af37'];
-
-    // Isolated localStorage keys for High-Roller VIP
-    const STORAGE_BANK = 'vip_hr_bankroll';
-    const STORAGE_VAULT = 'vip_hr_vault';
+    const STORAGE_BANK = 'vip_hr_bankroll', STORAGE_VAULT = 'vip_hr_vault';
 
     const state = {
       bankroll: Number(localStorage.getItem(STORAGE_BANK)) || 5000,
-      lastWin: 0,
-      baseBet: 10,
-      tier: 1,
+      lastWin: 0, baseBet: 10, tier: 1,
       vault: Number(localStorage.getItem(STORAGE_VAULT)) || 20,
-      spinning: false,
-      canSlamStop: false,
-      slamRequested: false,
-      auto: false,
+      spinning: false, canSlamStop: false, slamRequested: false, auto: false,
       grid: Array.from({ length: COLS }, () => Array(ROWS).fill(null)),
-      vipCol: Array(ROWS).fill(null),
-      progGrand: 0,
-      progMajor: 0
+      vipCol: Array(ROWS).fill(null), progGrand: 0, progMajor: 0
     };
 
     const $ = id => document.getElementById(id);
     const totalBet = () => state.baseBet * state.tier;
     const fmt = n => '$' + Math.floor(n).toLocaleString();
+    const fmtShort = n => n >= 1000 ? '$' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K' : '$' + n;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
 
     function getJackpots() {
       const bet = totalBet();
       return { mini: bet * 5, minor: bet * 10, major: bet * 15 + state.progMajor, grand: bet * 25 + state.progGrand };
     }
-
     function saveState() {
       localStorage.setItem(STORAGE_BANK, Math.floor(state.bankroll));
       localStorage.setItem(STORAGE_VAULT, Math.floor(state.vault));
     }
-
     function updateUI() {
       const jp = getJackpots();
       $('bankrollVal').textContent = fmt(state.bankroll);
@@ -1351,22 +952,18 @@
       $('jpMini').textContent = fmt(jp.mini);
       $('vaultFill').style.width = Math.min(100, state.vault) + '%';
       $('vaultPct').textContent = Math.min(100, Math.floor(state.vault)) + '%';
+      if ($('bjBankVal')) $('bjBankVal').textContent = fmt(state.bankroll);
+      if ($('rlBankVal')) $('rlBankVal').textContent = fmt(state.bankroll);
       saveState();
     }
 
-    // ==================== FLOATING PAYOUT CALLOUTS ====================
     function spawnFloatingCallout(coords, amount, isGold = false) {
       if (!coords || coords.length === 0 || amount <= 0) return;
       const frameRect = $('reelFrame').getBoundingClientRect();
       let sumX = 0, sumY = 0, count = 0;
       coords.forEach(([c, r]) => {
         const el = $(`cell-${c}-${r}`);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          sumX += rect.left - frameRect.left + rect.width / 2;
-          sumY += rect.top - frameRect.top + rect.height / 2;
-          count++;
-        }
+        if (el) { const rect = el.getBoundingClientRect(); sumX += rect.left - frameRect.left + rect.width / 2; sumY += rect.top - frameRect.top + rect.height / 2; count++; }
       });
       if (count === 0) return;
       const tag = document.createElement('div');
@@ -1378,80 +975,41 @@
       setTimeout(() => tag.remove(), 980);
     }
 
-    // ==================== BIG WIN / VIP JACKPOT CANVAS OVERLAY ====================
     let bigWinActiveCancel = null;
     function showBigWinOverlay(amount, titleText = 'HIGH-ROLLER WIN!') {
       return new Promise(resolve => {
-        const overlay = $('bigWinOverlay');
-        const canvas = $('coinCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        $('bigWinTitle').textContent = titleText;
-        $('bigWinAmt').textContent = '$0';
+        const overlay = $('bigWinOverlay'), canvas = $('coinCanvas'), ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        $('bigWinTitle').textContent = titleText; $('bigWinAmt').textContent = '$0';
         overlay.classList.add('open');
-
-        // Create gold coins & emerald sparkles
         const particles = Array.from({ length: 68 }, () => ({
-          x: canvas.width / 2 + (Math.random() - 0.5) * 160,
-          y: canvas.height / 2 + (Math.random() - 0.5) * 60,
-          vx: (Math.random() - 0.5) * 14,
-          vy: -Math.random() * 14 - 4,
-          size: Math.random() * 8 + 5,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.25,
-          isSparkle: Math.random() < 0.35,
-          color: Math.random() < 0.72 ? '#f6e08c' : '#34d399'
+          x: canvas.width / 2 + (Math.random() - 0.5) * 160, y: canvas.height / 2 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4, size: Math.random() * 8 + 5,
+          rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.25,
+          isSparkle: Math.random() < 0.35, color: Math.random() < 0.72 ? '#f6e08c' : '#34d399'
         }));
-
-        const startTime = performance.now();
-        const dur = 1600;
+        const startTime = performance.now(), dur = 1600;
         let rafId = null, closed = false;
-
         const close = () => {
-          if (closed) return;
-          closed = true;
+          if (closed) return; closed = true;
           if (rafId) cancelAnimationFrame(rafId);
-          overlay.classList.remove('open');
-          overlay.removeEventListener('click', close);
-          bigWinActiveCancel = null;
-          resolve();
+          overlay.classList.remove('open'); overlay.removeEventListener('click', close);
+          bigWinActiveCancel = null; resolve();
         };
-        bigWinActiveCancel = close;
-        overlay.addEventListener('click', close);
-
+        bigWinActiveCancel = close; overlay.addEventListener('click', close);
         function frame(now) {
           if (closed) return;
           const t = Math.min(1, (now - startTime) / dur);
-          const eased = 1 - Math.pow(1 - t, 2.4);
-          $('bigWinAmt').textContent = fmt(Math.floor(amount * eased));
-
+          $('bigWinAmt').textContent = fmt(Math.floor(amount * (1 - Math.pow(1 - t, 2.4))));
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           for (const p of particles) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.36;
-            p.rot += p.vRot;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            if (p.isSparkle) {
-              ctx.fillRect(-p.size / 2, -1.5, p.size, 3);
-              ctx.fillRect(-1.5, -p.size / 2, 3, p.size);
-            } else {
-              ctx.beginPath();
-              ctx.ellipse(0, 0, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.strokeStyle = '#fffbe6';
-              ctx.lineWidth = 1.2;
-              ctx.stroke();
-            }
+            p.x += p.vx; p.y += p.vy; p.vy += 0.36; p.rot += p.vRot;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+            if (p.isSparkle) { ctx.fillRect(-p.size / 2, -1.5, p.size, 3); ctx.fillRect(-1.5, -p.size / 2, 3, p.size); }
+            else { ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.65, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fffbe6'; ctx.lineWidth = 1.2; ctx.stroke(); }
             ctx.restore();
           }
-          if (now - startTime < 2600) rafId = requestAnimationFrame(frame);
-          else close();
+          if (now - startTime < 2600) rafId = requestAnimationFrame(frame); else close();
         }
         rafId = requestAnimationFrame(frame);
       });
@@ -1459,33 +1017,25 @@
 
     let rollupCancelFn = null;
     function cancelActiveRollup() { if (rollupCancelFn) { rollupCancelFn(); rollupCancelFn = null; } }
-
     function animateWinRollup(winAmount, prefixText, suffixText = '') {
       cancelActiveRollup();
-      state.lastWin = winAmount;
-      $('lastWinVal').textContent = fmt(state.lastWin);
+      state.lastWin = winAmount; $('lastWinVal').textContent = fmt(state.lastWin);
       const startBankroll = state.bankroll, targetBankroll = startBankroll + winAmount;
       const duration = Math.min(1700, Math.max(480, Math.log10(winAmount + 10) * 420));
       const startTime = performance.now();
       let lastTickTime = 0, tickCount = 0, rafId = null, finished = false;
-
       const finalize = (playDing) => {
-        if (finished) return;
-        finished = true;
+        if (finished) return; finished = true;
         if (rafId) cancelAnimationFrame(rafId);
         state.bankroll = targetBankroll;
         $('winBanner').innerHTML = `${prefixText} <span class="win-amount">${fmt(winAmount)}</span>${suffixText}`;
-        updateUI();
-        if (playDing) AudioEngine.playRollupDing();
-        rollupCancelFn = null;
+        updateUI(); if (playDing) AudioEngine.playRollupDing(); rollupCancelFn = null;
       };
       rollupCancelFn = () => finalize(false);
-
       function step(now) {
         if (finished) return;
         const progress = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - progress, 2.2);
-        const currentWin = Math.floor(winAmount * eased);
+        const currentWin = Math.floor(winAmount * (1 - Math.pow(1 - progress, 2.2)));
         $('winBanner').innerHTML = `${prefixText} <span class="win-amount">${fmt(currentWin)}</span>${suffixText}`;
         $('bankrollVal').textContent = fmt(startBankroll + currentWin);
         if (now - lastTickTime > 78 && progress < 0.98) { AudioEngine.playRollupTick(tickCount++); lastTickTime = now; }
@@ -1494,63 +1044,214 @@
       rafId = requestAnimationFrame(step);
     }
 
-    // ==================== BUY BONUS MODAL ====================
+    // Buy Bonus & Salon Chooser
     function openBuyBonus() {
       if (state.spinning) return;
       AudioEngine.playButtonClick('ui');
-      const bet = totalBet();
-      const wheelCost = bet * 50;
-      const holdCost = bet * 60;
+      const bet = totalBet(), wheelCost = bet * 50, holdCost = bet * 60, tableCost = bet * 10;
       $('buyBetNote').textContent = `Instant entry scaled to your current Total Bet: ${fmt(bet)}`;
-      $('buyWheelIcon').innerHTML = SVG_ICONS.WHEEL;
-      $('buyHoldIcon').innerHTML = SVG_ICONS.ORB;
-      $('buyWheelCost').textContent = fmt(wheelCost);
-      $('buyHoldCost').textContent = fmt(holdCost);
-      $('btnConfirmWheel').textContent = `BUY FOR ${fmt(wheelCost)}`;
-      $('btnConfirmHold').textContent = `BUY FOR ${fmt(holdCost)}`;
-      $('btnConfirmWheel').disabled = state.bankroll < wheelCost;
-      $('btnConfirmHold').disabled = state.bankroll < holdCost;
+      $('buyWheelIcon').innerHTML = SVG_ICONS.WHEEL; $('buyHoldIcon').innerHTML = SVG_ICONS.ORB; $('buyTableIcon').innerHTML = SVG_ICONS.TABLE;
+      $('buyWheelCost').textContent = fmt(wheelCost); $('buyHoldCost').textContent = fmt(holdCost); $('buyTableCost').textContent = fmt(tableCost);
+      $('btnConfirmWheel').textContent = `BUY FOR ${fmt(wheelCost)}`; $('btnConfirmHold').textContent = `BUY FOR ${fmt(holdCost)}`; $('btnConfirmTable').textContent = `BUY FOR ${fmt(tableCost)}`;
+      $('btnConfirmWheel').disabled = state.bankroll < wheelCost; $('btnConfirmHold').disabled = state.bankroll < holdCost; $('btnConfirmTable').disabled = state.bankroll < tableCost;
       $('buyBonusModal').classList.add('open');
     }
-
     $('btnBuyBonus').addEventListener('click', openBuyBonus);
     $('closeBuyBonus').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); $('buyBonusModal').classList.remove('open'); });
     $('buyBonusModal').addEventListener('click', e => { if (e.target === $('buyBonusModal')) $('buyBonusModal').classList.remove('open'); });
+    $('btnConfirmWheel').addEventListener('click', () => { const c = totalBet() * 50; if (state.spinning || state.bankroll < c) return; state.bankroll -= c; updateUI(); $('buyBonusModal').classList.remove('open'); AudioEngine.playButtonClick('spin'); openWheelModal(); });
+    $('btnConfirmHold').addEventListener('click', () => { const c = totalBet() * 60; if (state.spinning || state.bankroll < c) return; state.bankroll -= c; updateUI(); $('buyBonusModal').classList.remove('open'); AudioEngine.playButtonClick('spin'); openHoldModal(false); });
+    $('btnConfirmTable').addEventListener('click', () => { const c = totalBet() * 10; if (state.spinning || state.bankroll < c) return; state.bankroll -= c; updateUI(); $('buyBonusModal').classList.remove('open'); AudioEngine.playButtonClick('spin'); openSalonChooser(); });
 
-    $('btnConfirmWheel').addEventListener('click', () => {
-      const cost = totalBet() * 50;
-      if (state.spinning || state.bankroll < cost) return;
-      state.bankroll -= cost; updateUI();
-      $('buyBonusModal').classList.remove('open');
-      AudioEngine.playButtonClick('spin');
-      openWheelModal();
+    function openSalonChooser() { cancelActiveRollup(); $('chooseBjIcon').innerHTML = SVG_ICONS.TABLE; $('chooseRlIcon').innerHTML = SVG_ICONS.WHEEL; $('salonChooserModal').classList.add('open'); }
+    $('closeSalonChooser').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); $('salonChooserModal').classList.remove('open'); });
+    $('btnEnterBJ').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openBJModal(); });
+    $('btnEnterRL').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openRLModal(); });
+
+    // High-Limit Blackjack
+    const bj = { deck: [], player: [], dealer: [], bet: 0, inPlay: false, revealDealer: false };
+    function buildBJDeck() {
+      const suits = ['♠','♥','♦','♣'], ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'], d = [];
+      for (let s = 0; s < 6; s++) for (const suit of suits) for (const rank of ranks) d.push({ rank, suit, red: suit === '♥' || suit === '♦' });
+      for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+      return d;
+    }
+    function bjDraw() { if (bj.deck.length < 30) bj.deck = buildBJDeck(); return bj.deck.pop(); }
+    function bjScore(hand) {
+      let total = 0, aces = 0;
+      for (const c of hand) { if (c.rank === 'A') { total += 11; aces++; } else if (['K','Q','J'].includes(c.rank)) total += 10; else total += Number(c.rank); }
+      while (total > 21 && aces > 0) { total -= 10; aces--; }
+      return total;
+    }
+    function bjCardHTML(c, hidden = false) {
+      if (hidden) return `<div class="bj-card back">VIP</div>`;
+      return `<div class="bj-card ${c.red ? 'red' : 'black'}"><div class="bj-corner">${c.rank}${c.suit}</div><div class="bj-suit-center">${c.suit}</div><div class="bj-corner btm">${c.rank}${c.suit}</div></div>`;
+    }
+    function renderBJ() {
+      $('bjBankVal').textContent = fmt(state.bankroll); $('bjBetVal').textContent = fmt(bj.bet);
+      $('bjDealerCards').innerHTML = bj.dealer.map((c, i) => bjCardHTML(c, !bj.revealDealer && i === 1)).join('');
+      $('bjPlayerCards').innerHTML = bj.player.map(c => bjCardHTML(c)).join('');
+      $('bjPlayerScore').textContent = bj.player.length ? bjScore(bj.player) : '—';
+      $('bjDealerScore').textContent = bj.dealer.length ? (bj.revealDealer ? bjScore(bj.dealer) : bjScore([bj.dealer[0]]) + ' + ?') : '—';
+      $('bjDeal').disabled = bj.inPlay || bj.bet <= 0; $('bjHit').disabled = !bj.inPlay; $('bjStand').disabled = !bj.inPlay;
+      $('bjDouble').disabled = !bj.inPlay || bj.player.length !== 2 || state.bankroll < bj.bet;
+      $('bjClear').disabled = bj.inPlay || bj.bet <= 0; $('bjAllIn').disabled = bj.inPlay || state.bankroll <= 0;
+      document.querySelectorAll('#bjChipRack .vip-chip-btn').forEach(btn => { btn.disabled = bj.inPlay || state.bankroll < Number(btn.dataset.chip); });
+    }
+    function openBJModal() { bj.player = []; bj.dealer = []; bj.bet = 0; bj.inPlay = false; bj.revealDealer = false; $('bjStatus').textContent = 'SELECT HIGH-LIMIT CHIPS TO PLACE YOUR WAGER'; renderBJ(); $('bjModal').classList.add('open'); }
+    $('closeBJ').addEventListener('click', () => { if (bj.inPlay) return; if (bj.bet > 0) { state.bankroll += bj.bet; bj.bet = 0; updateUI(); } AudioEngine.playButtonClick('ui'); $('bjModal').classList.remove('open'); });
+    document.querySelectorAll('#bjChipRack .vip-chip-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (bj.inPlay) return; const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
+      AudioEngine.playButtonClick('betUp'); state.bankroll -= val; bj.bet += val;
+      $('bjStatus').textContent = `WAGER SET TO ${fmt(bj.bet)} — CLICK DEAL`; updateUI(); renderBJ();
+    }));
+    $('bjAllIn').addEventListener('click', () => { if (bj.inPlay || state.bankroll <= 0) return; AudioEngine.playButtonClick('betUp'); bj.bet += Math.floor(state.bankroll); state.bankroll = 0; $('bjStatus').textContent = `ALL-IN WAGER: ${fmt(bj.bet)} — CLICK DEAL`; updateUI(); renderBJ(); });
+    $('bjClear').addEventListener('click', () => { if (bj.inPlay || bj.bet <= 0) return; AudioEngine.playButtonClick('betDown'); state.bankroll += bj.bet; bj.bet = 0; $('bjStatus').textContent = 'WAGER CLEARED — SELECT CHIPS TO BET'; updateUI(); renderBJ(); });
+
+    async function finishBJHand() {
+      bj.inPlay = false; bj.revealDealer = true; renderBJ();
+      const pScore = bjScore(bj.player); let dScore = bjScore(bj.dealer);
+      if (pScore <= 21) while (dScore < 17) { await sleep(380); bj.dealer.push(bjDraw()); AudioEngine.playReelStop(2); dScore = bjScore(bj.dealer); renderBJ(); }
+      const pBJ = pScore === 21 && bj.player.length === 2, dBJ = dScore === 21 && bj.dealer.length === 2;
+      let payout = 0;
+      if (pScore > 21) $('bjStatus').textContent = `BUST (${pScore}) — DEALER WINS`;
+      else if (pBJ && !dBJ) { payout = Math.floor(bj.bet * 2.5); $('bjStatus').textContent = `BLACKJACK!! PAID 3:2 → ${fmt(payout)}!`; AudioEngine.playWinFanfare('big', 3); }
+      else if (dScore > 21 || pScore > dScore) { payout = bj.bet * 2; $('bjStatus').textContent = `YOU WIN (${pScore} vs ${dScore}) → ${fmt(payout)}!`; AudioEngine.playWinFanfare(payout >= 50000 ? 'big' : 'medium', 2); }
+      else if (pScore === dScore) { payout = bj.bet; $('bjStatus').textContent = `PUSH (${pScore}) — WAGER RETURNED`; AudioEngine.playButtonClick('ui'); }
+      else $('bjStatus').textContent = `DEALER WINS (${dScore} vs ${pScore})`;
+      if (payout > 0) {
+        state.bankroll += payout; if (payout > bj.bet) state.lastWin = payout - bj.bet; updateUI();
+        if (payout >= 50000) showBigWinOverlay(payout, pBJ ? 'VIP BLACKJACK!!' : 'HIGH-LIMIT WIN!');
+      }
+      bj.bet = 0; renderBJ();
+    }
+    $('bjDeal').addEventListener('click', async () => { if (bj.inPlay || bj.bet <= 0) return; AudioEngine.playButtonClick('spin'); bj.inPlay = true; bj.revealDealer = false; bj.player = [bjDraw(), bjDraw()]; bj.dealer = [bjDraw(), bjDraw()]; $('bjStatus').textContent = 'HIT, STAND, OR DOUBLE DOWN'; renderBJ(); if (bjScore(bj.player) === 21) { await sleep(420); finishBJHand(); } });
+    $('bjHit').addEventListener('click', async () => { if (!bj.inPlay) return; AudioEngine.playReelStop(1); bj.player.push(bjDraw()); renderBJ(); if (bjScore(bj.player) >= 21) { await sleep(350); finishBJHand(); } });
+    $('bjStand').addEventListener('click', () => { if (!bj.inPlay) return; AudioEngine.playButtonClick('ui'); finishBJHand(); });
+    $('bjDouble').addEventListener('click', async () => { if (!bj.inPlay || bj.player.length !== 2 || state.bankroll < bj.bet) return; AudioEngine.playButtonClick('betUp'); state.bankroll -= bj.bet; bj.bet *= 2; updateUI(); bj.player.push(bjDraw()); renderBJ(); await sleep(420); finishBJHand(); });
+
+    // High-Limit European Roulette
+    const RL_WHEEL_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+    const RL_REDS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+    const rl = { chip: 5000, bets: {}, spinning: false, wheelAngle: 0, ballAngle: 0, ballRadius: 112 };
+
+    function buildRLBoard() {
+      const grid = $('rlNumsGrid'); grid.innerHTML = '';
+      for (let row = 3; row >= 1; row--) for (let col = 0; col < 12; col++) {
+        const num = col * 3 + row, d = document.createElement('div');
+        d.className = 'rl-spot ' + (RL_REDS.has(num) ? 'red' : 'black'); d.dataset.bet = `num-${num}`; d.textContent = num; grid.appendChild(d);
+      }
+      document.querySelectorAll('#rlBoard .rl-spot').forEach(spot => spot.addEventListener('click', () => {
+        if (rl.spinning) return;
+        if (state.bankroll < rl.chip) { $('rlStatus').textContent = 'INSUFFICIENT BANKROLL FOR SELECTED CHIP'; return; }
+        AudioEngine.playButtonClick('betUp');
+        const key = spot.dataset.bet; state.bankroll -= rl.chip; rl.bets[key] = (rl.bets[key] || 0) + rl.chip;
+        updateUI(); renderRLBoard();
+      }));
+    }
+    function rlTotalBet() { return Object.values(rl.bets).reduce((a, b) => a + b, 0); }
+    function renderRLBoard() {
+      $('rlBankVal').textContent = fmt(state.bankroll); $('rlBetVal').textContent = fmt(rlTotalBet()); $('rlChipLabel').textContent = fmt(rl.chip);
+      document.querySelectorAll('#rlBoard .rl-spot').forEach(spot => {
+        const amt = rl.bets[spot.dataset.bet] || 0;
+        spot.classList.toggle('has-bet', amt > 0);
+        const existing = spot.querySelector('.rl-bet-tag'); if (existing) existing.remove();
+        if (amt > 0) { const tag = document.createElement('span'); tag.className = 'rl-bet-tag'; tag.textContent = fmtShort(amt); spot.appendChild(tag); }
+      });
+      $('rlSpin').disabled = rl.spinning || rlTotalBet() <= 0; $('rlClear').disabled = rl.spinning || rlTotalBet() <= 0;
+    }
+    function drawRLWheel() {
+      const ctx = $('rlCanvas').getContext('2d'), cx = 140, cy = 140, outerR = 132, innerR = 86;
+      ctx.clearRect(0, 0, 280, 280);
+      ctx.beginPath(); ctx.arc(cx, cy, 138, 0, Math.PI * 2); ctx.fillStyle = '#1b130a'; ctx.fill(); ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 3; ctx.stroke();
+      const count = RL_WHEEL_ORDER.length, arc = (Math.PI * 2) / count;
+      for (let i = 0; i < count; i++) {
+        const num = RL_WHEEL_ORDER[i], start = rl.wheelAngle + i * arc - Math.PI / 2, end = start + arc;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, outerR, start, end); ctx.closePath();
+        ctx.fillStyle = num === 0 ? '#059669' : (RL_REDS.has(num) ? '#9f1239' : '#0f172a'); ctx.fill();
+        ctx.strokeStyle = 'rgba(246,224,140,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '800 8.5px Montserrat'; ctx.fillStyle = '#fff9e6'; ctx.fillText(String(num), (outerR + innerR) / 2 + 4, 0); ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(cx, cy, innerR, 0, Math.PI * 2); ctx.fillStyle = '#09110d'; ctx.fill(); ctx.strokeStyle = '#f6e08c'; ctx.lineWidth = 2; ctx.stroke();
+      const bx = cx + Math.cos(rl.ballAngle - Math.PI / 2) * rl.ballRadius, by = cy + Math.sin(rl.ballAngle - Math.PI / 2) * rl.ballRadius;
+      ctx.beginPath(); ctx.arc(bx, by, 5.2, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    function openRLModal() {
+      rl.bets = {}; rl.spinning = false; rl.ballRadius = 112;
+      $('rlResultBadge').textContent = '—'; $('rlResultBadge').style.color = '#f6e08c';
+      $('rlStatus').textContent = 'SELECT A CHIP, CLICK THE FELT TO BET, THEN SPIN';
+      document.querySelectorAll('#rlBoard .winning-spot').forEach(el => el.classList.remove('winning-spot'));
+      renderRLBoard(); drawRLWheel(); $('rlModal').classList.add('open');
+    }
+    $('closeRL').addEventListener('click', () => { if (rl.spinning) return; const refund = rlTotalBet(); if (refund > 0) { state.bankroll += refund; rl.bets = {}; updateUI(); } AudioEngine.playButtonClick('ui'); $('rlModal').classList.remove('open'); });
+    document.querySelectorAll('#rlChipRack .vip-chip-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (rl.spinning) return; AudioEngine.playButtonClick('ui');
+      document.querySelectorAll('#rlChipRack .vip-chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected'); rl.chip = Number(btn.dataset.chip); renderRLBoard();
+    }));
+    $('rlClear').addEventListener('click', () => { if (rl.spinning) return; const refund = rlTotalBet(); if (refund > 0) { state.bankroll += refund; rl.bets = {}; AudioEngine.playButtonClick('betDown'); updateUI(); renderRLBoard(); } });
+    $('rlSpin').addEventListener('click', () => {
+      if (rl.spinning || rlTotalBet() <= 0) return;
+      AudioEngine.playButtonClick('spin'); rl.spinning = true;
+      document.querySelectorAll('#rlBoard .winning-spot').forEach(el => el.classList.remove('winning-spot'));
+      $('rlStatus').textContent = 'NO MORE BETS — BALL IN MOTION...'; renderRLBoard();
+      const winIdx = Math.floor(Math.random() * RL_WHEEL_ORDER.length), winNum = RL_WHEEL_ORDER[winIdx], arc = (Math.PI * 2) / RL_WHEEL_ORDER.length;
+      const startWheel = rl.wheelAngle, targetWheel = startWheel + Math.PI * 2 * 3 + Math.random() * 2;
+      const startBall = rl.ballAngle, targetBall = (targetWheel + winIdx * arc + arc / 2) - Math.PI * 2 * 6;
+      const startTime = performance.now(), dur = 3000; let lastTick = -1;
+      function anim(now) {
+        const t = Math.min(1, (now - startTime) / dur), ease = 1 - Math.pow(1 - t, 3);
+        rl.wheelAngle = startWheel + (targetWheel - startWheel) * ease;
+        rl.ballAngle = startBall + (targetBall - startBall) * ease;
+        rl.ballRadius = t < 0.7 ? 120 : 120 - ((t - 0.7) / 0.3) * 26;
+        drawRLWheel();
+        const tick = Math.floor(Math.abs(rl.ballAngle) / (arc * 1.4));
+        if (tick !== lastTick && t < 0.96) { lastTick = tick; AudioEngine.playWheelTick(); }
+        if (t < 1) requestAnimationFrame(anim);
+        else {
+          rl.spinning = false;
+          const isRed = RL_REDS.has(winNum), isGreen = winNum === 0;
+          $('rlResultBadge').textContent = winNum; $('rlResultBadge').style.color = isGreen ? '#34d399' : isRed ? '#fb7185' : '#f8fafc';
+          const winSpot = document.querySelector(`#rlBoard .rl-spot[data-bet="num-${winNum}"]`); if (winSpot) winSpot.classList.add('winning-spot');
+          let totalPayout = 0;
+          for (const [key, amt] of Object.entries(rl.bets)) {
+            if (key === `num-${winNum}`) totalPayout += amt * 36;
+            else if (key === 'red' && isRed) totalPayout += amt * 2;
+            else if (key === 'black' && !isRed && !isGreen) totalPayout += amt * 2;
+            else if (key === 'even' && winNum > 0 && winNum % 2 === 0) totalPayout += amt * 2;
+            else if (key === 'odd' && winNum % 2 === 1) totalPayout += amt * 2;
+            else if (key === 'low' && winNum >= 1 && winNum <= 18) totalPayout += amt * 2;
+            else if (key === 'high' && winNum >= 19 && winNum <= 36) totalPayout += amt * 2;
+            else if (key === 'doz-1' && winNum >= 1 && winNum <= 12) totalPayout += amt * 3;
+            else if (key === 'doz-2' && winNum >= 13 && winNum <= 24) totalPayout += amt * 3;
+            else if (key === 'doz-3' && winNum >= 25 && winNum <= 36) totalPayout += amt * 3;
+          }
+          if (totalPayout > 0) {
+            state.bankroll += totalPayout; state.lastWin = totalPayout;
+            $('rlStatus').textContent = `LANDED ON ${winNum} (${isGreen ? 'GREEN' : isRed ? 'RED' : 'BLACK'}) — WON ${fmt(totalPayout)}!`;
+            AudioEngine.playWinFanfare(totalPayout >= 50000 ? 'big' : 'medium', 2);
+            if (totalPayout >= 50000) showBigWinOverlay(totalPayout, `ROULETTE ${winNum}!!`);
+          } else $('rlStatus').textContent = `LANDED ON ${winNum} (${isGreen ? 'GREEN' : isRed ? 'RED' : 'BLACK'}) — PLACE YOUR NEXT BET`;
+          rl.bets = {}; updateUI(); renderRLBoard();
+        }
+      }
+      requestAnimationFrame(anim);
     });
 
-    $('btnConfirmHold').addEventListener('click', () => {
-      const cost = totalBet() * 60;
-      if (state.spinning || state.bankroll < cost) return;
-      state.bankroll -= cost; updateUI();
-      $('buyBonusModal').classList.remove('open');
-      AudioEngine.playButtonClick('spin');
-      openHoldModal(false);
-    });
-
+    // Paytable & Bet Steppers
     function openPaytable() {
       AudioEngine.playButtonClick('ui');
-      const bet = totalBet();
-      $('ptBetNote').textContent = `Payouts shown per winning way at current Total Bet: ${fmt(bet)}`;
+      const bet = totalBet(); $('ptBetNote').textContent = `Payouts shown per winning way at current Total Bet: ${fmt(bet)}`;
       const grid = $('ptSymbolGrid'); grid.innerHTML = '';
       SYMBOLS.filter(s => s.pay > 0).forEach(sym => {
-        const p3 = Math.max(1, Math.round(bet * BASE_SCALAR * sym.pay * 1));
-        const p4 = Math.max(1, Math.round(bet * BASE_SCALAR * sym.pay * 2));
-        const p5 = Math.max(1, Math.round(bet * BASE_SCALAR * sym.pay * 4));
+        const p3 = Math.max(1, Math.round(bet * BASE_SCALAR * sym.pay * 1)), p4 = Math.max(1, Math.round(bet * BASE_SCALAR * sym.pay * 2)), p5 = Math.max(1, Math.round(bet * BASE_SCALAR * sym.pay * 4));
         const card = document.createElement('div'); card.className = 'pt-card';
         card.innerHTML = `<div class="pt-icon">${SVG_ICONS[sym.id]}</div><div class="pt-info"><div class="pt-name">${sym.label}</div><div class="pt-pays">3x: <span>${fmt(p3)}</span> · 4x: <span>${fmt(p4)}</span><br>5x: <span>${fmt(p5)}</span></div></div>`;
         grid.appendChild(card);
       });
       $('paytableModal').classList.add('open');
     }
-
     $('btnPaytable').addEventListener('click', openPaytable);
     $('closePaytable').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); $('paytableModal').classList.remove('open'); });
     $('paytableModal').addEventListener('click', e => { if (e.target === $('paytableModal')) $('paytableModal').classList.remove('open'); });
@@ -1589,22 +1290,13 @@
     }
 
     function pickSymbol() {
-      const totalW = SYMBOLS.reduce((a, s) => a + s.weight, 0);
-      let r = Math.random() * totalW;
-      for (const s of SYMBOLS) {
-        r -= s.weight;
-        if (r <= 0) { const clone = { ...s }; if (clone.id === 'ORB') clone.orbVal = totalBet() * [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)]; return clone; }
-      }
+      const totalW = SYMBOLS.reduce((a, s) => a + s.weight, 0); let r = Math.random() * totalW;
+      for (const s of SYMBOLS) { r -= s.weight; if (r <= 0) { const clone = { ...s }; if (clone.id === 'ORB') clone.orbVal = totalBet() * [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)]; return clone; } }
       return { ...SYMBOLS[0] };
     }
-
     function pickVipSymbol() {
-      const totalW = VIP_SYMBOLS.reduce((a, s) => a + s.weight, 0);
-      let r = Math.random() * totalW;
-      for (const s of VIP_SYMBOLS) {
-        r -= s.weight;
-        if (r <= 0) return { ...s };
-      }
+      const totalW = VIP_SYMBOLS.reduce((a, s) => a + s.weight, 0); let r = Math.random() * totalW;
+      for (const s of VIP_SYMBOLS) { r -= s.weight; if (r <= 0) return { ...s }; }
       return { ...VIP_SYMBOLS[0] };
     }
 
@@ -1615,48 +1307,32 @@
     function buildGridDOM() {
       const container = $('reelGrid'); container.innerHTML = '';
       for (let c = 0; c < TOTAL_COLS; c++) {
-        const isVip = c === VIP_COL;
-        const col = document.createElement('div');
-        col.className = 'reel-col' + (isVip ? ' vip-reel' : '');
-        col.id = `col-${c}`;
-        const strip = document.createElement('div');
-        strip.className = 'reel-strip';
-        strip.id = `strip-${c}`;
+        const isVip = c === VIP_COL, col = document.createElement('div');
+        col.className = 'reel-col' + (isVip ? ' vip-reel' : ''); col.id = `col-${c}`;
+        const strip = document.createElement('div'); strip.className = 'reel-strip'; strip.id = `strip-${c}`;
         for (let r = 0; r < ROWS; r++) {
-          if (isVip) {
-            const sym = pickVipSymbol();
-            state.vipCol[r] = sym;
-            strip.appendChild(createCellElement(sym, `cell-${c}-${r}`, r === 2 ? 'vip-center' : 'vip-dim'));
-          } else {
-            const sym = pickSymbol();
-            state.grid[c][r] = sym;
-            strip.appendChild(createCellElement(sym, `cell-${c}-${r}`));
-          }
+          if (isVip) { const sym = pickVipSymbol(); state.vipCol[r] = sym; strip.appendChild(createCellElement(sym, `cell-${c}-${r}`, r === 2 ? 'vip-center' : 'vip-dim')); }
+          else { const sym = pickSymbol(); state.grid[c][r] = sym; strip.appendChild(createCellElement(sym, `cell-${c}-${r}`)); }
         }
         col.appendChild(strip);
         if (isVip) {
-          const pill = document.createElement('div');
-          pill.className = 'vip-header-pill';
-          pill.textContent = 'VIP BOOST';
-          const winBox = document.createElement('div');
-          winBox.className = 'vip-window';
-          col.appendChild(pill);
-          col.appendChild(winBox);
+          const pill = document.createElement('div'); pill.className = 'vip-header-pill'; pill.textContent = 'VIP BOOST';
+          const winBox = document.createElement('div'); winBox.className = 'vip-window';
+          col.appendChild(pill); col.appendChild(winBox);
         }
         container.appendChild(col);
       }
     }
 
-    function highlightTeaseTiles(upToCol, wheelTease, orbTease) {
+    function highlightTeaseTiles(upToCol, wheelTease, orbTease, tableTease) {
       for (let c = 0; c < Math.min(COLS, upToCol); c++) for (let r = 0; r < ROWS; r++) {
         const symId = state.grid[c][r]?.id;
-        if ((wheelTease && symId === 'WHEEL') || (orbTease && symId === 'ORB')) { const el = $(`cell-${c}-${r}`); if (el) el.classList.add('tease-highlight'); }
+        if ((wheelTease && symId === 'WHEEL') || (orbTease && symId === 'ORB') || (tableTease && symId === 'TABLE')) { const el = $(`cell-${c}-${r}`); if (el) el.classList.add('tease-highlight'); }
       }
     }
     function clearTeaseHighlights() { document.querySelectorAll('.cell.tease-highlight').forEach(el => el.classList.remove('tease-highlight')); }
     function easeOutBack(t) { const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
 
-    // Quick check for 6th Reel Near-Miss Tease (strong base win or 3+ Gold Chips on Reels 1–5)
     function shouldTeaseVipReel(nextGrid, bet) {
       let orbs = 0;
       for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (nextGrid[c][r].id === 'ORB') orbs++;
@@ -1664,11 +1340,7 @@
       let estWin = 0;
       for (const sym of SYMBOLS.filter(s => s.pay > 0)) {
         let streak = 0, ways = 1;
-        for (let c = 0; c < COLS; c++) {
-          let cnt = 0;
-          for (let r = 0; r < ROWS; r++) if (nextGrid[c][r].id === sym.id || nextGrid[c][r].id === 'WILD') cnt++;
-          if (cnt > 0) { streak++; ways *= cnt; } else break;
-        }
+        for (let c = 0; c < COLS; c++) { let cnt = 0; for (let r = 0; r < ROWS; r++) if (nextGrid[c][r].id === sym.id || nextGrid[c][r].id === 'WILD') cnt++; if (cnt > 0) { streak++; ways *= cnt; } else break; }
         if (streak >= 3) estWin += (bet * BASE_SCALAR) * sym.pay * ways * (streak === 5 ? 4 : streak === 4 ? 2 : 1);
       }
       return estWin >= bet * 2.5;
@@ -1677,22 +1349,20 @@
     function runSequentialReels(nextGrid, nextVipCol, specialTracker, bet) {
       return new Promise(resolveAll => {
         const CRUISE_SPEED = 2050, BRAKE_DIST_CELLS = 4.2, BRAKE_DUR = 310, SLAM_BRAKE_DUR = 220;
-        const teaseInfo = []; let wheelSoFar = 0, orbSoFar = 0;
+        const teaseInfo = []; let wheelSoFar = 0, orbSoFar = 0, tableSoFar = 0;
         for (let c = 0; c < TOTAL_COLS; c++) {
           if (c < COLS) {
-            const wheelTease = wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 && c >= 2, orbTease = orbSoFar >= ORB_TRIGGER_COUNT - 1 && c >= 2;
-            teaseInfo[c] = { active: wheelTease || orbTease, wheelTease, orbTease, isVipTease: false };
-            wheelSoFar += nextGrid[c].filter(s => s.id === 'WHEEL').length;
-            orbSoFar += nextGrid[c].filter(s => s.id === 'ORB').length;
+            const wheelTease = wheelSoFar >= WHEEL_TRIGGER_COUNT - 1 && c >= 2, orbTease = orbSoFar >= ORB_TRIGGER_COUNT - 1 && c >= 2, tableTease = tableSoFar >= TABLE_TRIGGER_COUNT - 1 && c >= 2;
+            teaseInfo[c] = { active: wheelTease || orbTease || tableTease, wheelTease, orbTease, tableTease, isVipTease: false };
+            wheelSoFar += nextGrid[c].filter(s => s.id === 'WHEEL').length; orbSoFar += nextGrid[c].filter(s => s.id === 'ORB').length; tableSoFar += nextGrid[c].filter(s => s.id === 'TABLE').length;
           } else {
             const vipTease = shouldTeaseVipReel(nextGrid, bet);
-            teaseInfo[c] = { active: vipTease, wheelTease: false, orbTease: false, isVipTease: vipTease };
+            teaseInfo[c] = { active: vipTease, wheelTease: false, orbTease: false, tableTease: false, isVipTease: vipTease };
           }
         }
         const reels = [];
         for (let c = 0; c < TOTAL_COLS; c++) {
-          const isVip = c === VIP_COL;
-          const colEl = $(`col-${c}`), strip = $(`strip-${c}`), cellH = colEl.clientHeight / ROWS, loopH = cellH * ROWS;
+          const isVip = c === VIP_COL, colEl = $(`col-${c}`), strip = $(`strip-${c}`), cellH = colEl.clientHeight / ROWS, loopH = cellH * ROWS;
           const cruiseSyms = Array.from({ length: ROWS }, () => isVip ? pickVipSymbol() : pickSymbol());
           strip.innerHTML = ''; [...cruiseSyms, ...cruiseSyms].forEach(sym => strip.appendChild(createCellElement(sym)));
           strip.classList.add('blur-motion');
@@ -1704,8 +1374,7 @@
           if (reel.phase !== 'cruise') return;
           reel.phase = 'brake'; reel.brakeStart = now; reel.brakeDur = isSlam ? SLAM_BRAKE_DUR : BRAKE_DUR; reel.brakeStartOffset = reel.cellH * BRAKE_DIST_CELLS;
           const fillers = Array.from({ length: ROWS }, () => reel.isVip ? pickVipSymbol() : pickSymbol());
-          const targetCol = reel.isVip ? nextVipCol : nextGrid[reel.c];
-          reel.strip.innerHTML = ''; [...targetCol, ...fillers].forEach(sym => reel.strip.appendChild(createCellElement(sym)));
+          reel.strip.innerHTML = ''; [...(reel.isVip ? nextVipCol : nextGrid[reel.c]), ...fillers].forEach(sym => reel.strip.appendChild(createCellElement(sym)));
           reel.strip.style.transform = `translateY(-${reel.brakeStartOffset}px)`;
         }
 
@@ -1715,11 +1384,8 @@
           if (reel.isVip) {
             for (let r = 0; r < ROWS; r++) {
               const sym = nextVipCol[r]; state.vipCol[r] = sym;
-              const isCenter = r === 2;
-              const isBoost = isCenter && sym.id !== 'VIP_1X';
-              if (isBoost) hasSpecial = true;
-              const cls = isCenter ? (isBoost ? 'vip-center special-hit' : 'vip-center') : 'vip-dim';
-              reel.strip.appendChild(createCellElement(sym, `cell-${reel.c}-${r}`, cls));
+              const isCenter = r === 2, isBoost = isCenter && sym.id !== 'VIP_1X'; if (isBoost) hasSpecial = true;
+              reel.strip.appendChild(createCellElement(sym, `cell-${reel.c}-${r}`, isCenter ? (isBoost ? 'vip-center special-hit' : 'vip-center') : 'vip-dim'));
             }
           } else {
             for (let r = 0; r < ROWS; r++) {
@@ -1745,14 +1411,8 @@
             const targetReel = reels[nextToBrake], tInfo = teaseInfo[nextToBrake];
             if (tInfo.active && !targetReel.teaseActive) {
               targetReel.teaseActive = true; targetReel.colEl.classList.add('anticipate');
-              if (tInfo.isVipTease) {
-                AudioEngine.playBonusTease(480);
-                brakeReadyAt = now + 450;
-              } else {
-                highlightTeaseTiles(nextToBrake, tInfo.wheelTease, tInfo.orbTease);
-                AudioEngine.playBonusTease(950);
-                brakeReadyAt = now + 900;
-              }
+              if (tInfo.isVipTease) { AudioEngine.playBonusTease(480); brakeReadyAt = now + 450; }
+              else { highlightTeaseTiles(nextToBrake, tInfo.wheelTease, tInfo.orbTease, tInfo.tableTease); AudioEngine.playBonusTease(950); brakeReadyAt = now + 900; }
             }
             if (now >= brakeReadyAt) { startBrake(targetReel, now, false); nextToBrake++; brakeReadyAt = now; }
           }
@@ -1776,10 +1436,8 @@
       AudioEngine.playButtonClick('spin'); clearPaylines();
       state.spinning = true; state.canSlamStop = true; state.slamRequested = false;
       $('spinBtn').textContent = 'STOP'; $('spinBtn').classList.add('stop-mode'); $('spinBtn').disabled = false;
-      $('winBanner').textContent = 'HIGH STAKES IN MOTION...';
-      $('cascadeBadge').textContent = 'CASCADE 1X';
-      $('vipBadge').textContent = 'VIP REEL: ...';
-      $('vipBadge').classList.remove('active');
+      $('winBanner').textContent = 'HIGH STAKES IN MOTION...'; $('cascadeBadge').textContent = 'CASCADE 1X';
+      $('vipBadge').textContent = 'VIP REEL: ...'; $('vipBadge').classList.remove('active');
       state.bankroll -= bet; state.progGrand += bet * 0.05; state.progMajor += bet * 0.025; updateUI();
 
       const nextGrid = Array.from({ length: COLS }, () => Array.from({ length: ROWS }, () => pickSymbol()));
@@ -1790,14 +1448,10 @@
 
       state.canSlamStop = false; $('spinBtn').disabled = true; $('spinBtn').classList.remove('stop-mode'); $('spinBtn').textContent = 'SPIN';
 
-      // Inspect 6th VIP Booster Reel center window (Row 3 / index 2)
-      const vipHit = state.vipCol[2];
-      const vipMult = vipHit.mult || 1;
-      const vipCenterEl = $(`cell-${VIP_COL}-2`);
+      const vipHit = state.vipCol[2], vipMult = vipHit.mult || 1, vipCenterEl = $(`cell-${VIP_COL}-2`);
       $('vipBadge').textContent = vipHit.id === 'VIP_1X' ? 'VIP REEL: 1X' : `VIP: ${vipHit.label}`;
       if (vipHit.id !== 'VIP_1X') $('vipBadge').classList.add('active');
 
-      // Mystery Briefcase simultaneous reveal
       const mystCells = [];
       for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (state.grid[c][r].id === 'MYST') mystCells.push([c, r]);
       if (mystCells.length > 0) {
@@ -1808,7 +1462,6 @@
         AudioEngine.playSpecialSymbolHit(2);
       }
 
-      // Reel 3 Expanding Black VIP Wild
       const expandedOriginals = {}, wildSym = SYMBOLS.find(s => s.id === 'WILD');
       if (state.grid[2].some(s => s.id === 'WILD')) {
         expandedOriginals[2] = state.grid[2].map(s => ({ ...s }));
@@ -1823,14 +1476,12 @@
         $('cascadeBadge').textContent = `CASCADE ${cascadeMult}X`;
         winCoords.forEach(([c, r]) => $(`cell-${c}-${r}`).classList.add('win'));
         if (vipMult > 1 && vipCenterEl) vipCenterEl.classList.add('win');
-        drawPaylines(winPaths);
-        spawnFloatingCallout(winCoords, winAmt, vipMult > 1);
+        drawPaylines(winPaths); spawnFloatingCallout(winCoords, winAmt, vipMult > 1);
         const ratio = winAmt / bet;
         AudioEngine.playWinFanfare(ratio >= 10 ? 'big' : ratio >= 3 ? 'medium' : 'small', cascadeMult);
         if (ratio >= 10) { $('cabinet').classList.add('shake'); setTimeout(() => $('cabinet').classList.remove('shake'), 280); }
         await sleep(780); clearPaylines();
         const winCoordSet = new Set(winCoords.map(([c, r]) => `${c},${r}`));
-        // Gravity drop-in for newly generated cascade tiles
         winCoords.forEach(([c, r]) => { const fresh = pickSymbol(); state.grid[c][r] = fresh; renderCell($(`cell-${c}-${r}`), fresh, 'drop-in'); });
         for (const colKey of Object.keys(expandedOriginals)) {
           const c = Number(colKey);
@@ -1840,60 +1491,44 @@
         cascadeMult = Math.min(5, cascadeMult + 1);
       }
 
-      // 6th Reel Special Perk: CHIP COLLECT (instantly pays all Gold Chips on Reels 1–5)
       let chipCollectAmt = 0;
       if (vipHit.id === 'VIP_COLLECT') {
         const orbCoords = [];
-        for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
-          if (state.grid[c][r].id === 'ORB') {
-            orbCoords.push([c, r]);
-            chipCollectAmt += state.grid[c][r].orbVal || totalBet() * 2;
-          }
-        }
+        for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (state.grid[c][r].id === 'ORB') { orbCoords.push([c, r]); chipCollectAmt += state.grid[c][r].orbVal || totalBet() * 2; }
         if (chipCollectAmt > 0) {
           orbCoords.forEach(([c, r]) => $(`cell-${c}-${r}`).classList.add('win'));
           if (vipCenterEl) vipCenterEl.classList.add('win');
           spawnFloatingCallout(orbCoords, chipCollectAmt, true);
-          totalSpinWin += chipCollectAmt;
-          AudioEngine.playWinFanfare(chipCollectAmt / bet >= 10 ? 'big' : 'medium', 2);
-          $('winBanner').textContent = `VIP CHIP COLLECT → ${fmt(chipCollectAmt)}!`;
-          await sleep(600);
+          totalSpinWin += chipCollectAmt; AudioEngine.playWinFanfare(chipCollectAmt / bet >= 10 ? 'big' : 'medium', 2);
+          $('winBanner').textContent = `VIP CHIP COLLECT → ${fmt(chipCollectAmt)}!`; await sleep(600);
         }
       }
 
-      // 6th Reel Special Perk: SAFE +15%
       let safePerkBoost = 0;
-      if (vipHit.id === 'VIP_SAFE') {
-        safePerkBoost = 15;
-        if (vipCenterEl) vipCenterEl.classList.add('win');
-        AudioEngine.playSpecialSymbolHit(4);
-      }
+      if (vipHit.id === 'VIP_SAFE') { safePerkBoost = 15; if (vipCenterEl) vipCenterEl.classList.add('win'); AudioEngine.playSpecialSymbolHit(4); }
 
       if (totalSpinWin > 0) {
         const ratio = totalSpinWin / bet;
         const vipTag = vipMult > 1 ? ` · ${vipMult}X VIP` : chipCollectAmt > 0 ? ' · CHIP COLLECT' : '';
         const comboTag = totalCombos > 0 ? (totalCombos === 1 ? ' (1 COMBO' + vipTag + ')' : ` (${totalCombos} COMBOS${vipTag})`) : (vipTag ? ` (${vipTag.slice(3)})` : '');
         animateWinRollup(totalSpinWin, ratio >= 25 ? 'VIP JACKPOT WIN!!' : ratio >= 10 ? 'HIGH-ROLLER WIN!' : ratio >= 5 ? 'BIG WIN!' : 'WIN', comboTag);
-        if (ratio >= 10) {
-          await showBigWinOverlay(totalSpinWin, ratio >= 25 ? 'VIP JACKPOT!!' : 'HIGH-ROLLER WIN!');
-        }
-      } else if (safePerkBoost > 0) {
-        $('winBanner').textContent = 'VIP BOOST // BANK SAFE CHARGED +15%!';
-      } else {
-        $('winBanner').textContent = 'SPIN AGAIN // CHARGE THE BANK SAFE';
-      }
+        if (ratio >= 10) await showBigWinOverlay(totalSpinWin, ratio >= 25 ? 'VIP JACKPOT!!' : 'HIGH-ROLLER WIN!');
+      } else if (safePerkBoost > 0) $('winBanner').textContent = 'VIP BOOST // BANK SAFE CHARGED +15%!';
+      else $('winBanner').textContent = 'SPIN AGAIN // CHARGE THE BANK SAFE';
 
-      let wheelCount = 0, orbCount = 0;
-      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) { if (state.grid[c][r].id === 'WHEEL') wheelCount++; if (state.grid[c][r].id === 'ORB') orbCount++; }
+      let wheelCount = 0, orbCount = 0, tableCount = 0;
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) { const id = state.grid[c][r].id; if (id === 'WHEEL') wheelCount++; if (id === 'ORB') orbCount++; if (id === 'TABLE') tableCount++; }
       state.vault = Math.min(100, state.vault + (orbCount * 0.8) + (wheelCount * 1.4) + 0.5 + safePerkBoost);
       $('vaultFill').style.width = Math.min(100, state.vault) + '%'; $('vaultPct').textContent = Math.min(100, Math.floor(state.vault)) + '%'; saveState();
 
-      if (wheelCount >= WHEEL_TRIGGER_COUNT) { await sleep(450); openWheelModal(); }
+      if (tableCount >= TABLE_TRIGGER_COUNT) { await sleep(450); openSalonChooser(); }
+      else if (wheelCount >= WHEEL_TRIGGER_COUNT) { await sleep(450); openWheelModal(); }
       else if (orbCount >= ORB_TRIGGER_COUNT) { await sleep(450); openHoldModal(true); }
       else if (state.vault >= 100) { state.vault = 0; updateUI(); await sleep(450); openPickModal(); }
 
       state.spinning = false; $('spinBtn').disabled = false;
-      if (state.auto && !$('wheelModal').classList.contains('open') && !$('holdModal').classList.contains('open') && !$('pickModal').classList.contains('open')) setTimeout(spin, totalSpinWin > 0 ? 1500 : 850);
+      const anyModalOpen = ['wheelModal','holdModal','pickModal','salonChooserModal','bjModal','rlModal'].some(id => $(id).classList.contains('open'));
+      if (state.auto && !anyModalOpen) setTimeout(spin, totalSpinWin > 0 ? 1500 : 850);
     }
 
     function evaluateWays(bet, mult) {
@@ -1917,26 +1552,24 @@
       return { winAmt: winAmt > 0 ? Math.max(1, Math.round(winAmt)) : 0, winCoords: Array.from(winSet).map(s => s.split(',').map(Number)), winPaths };
     }
 
-    // ==================== 3-TIER SAFE DIAL BONUS WHEEL ====================
+    // 3-Tier Safe Dial Bonus Wheel
     const WHEEL_RINGS = [
       { name: 'OUTER RING',  radius: 232, inner: 162, fontSize: 15, segs: ['2X', 'LEVEL UP', '5X', 'MINI', '3X', 'LEVEL UP', '8X', '4X'] },
       { name: 'MIDDLE RING', radius: 162, inner: 98,  fontSize: 14, segs: ['10X', 'LEVEL UP', 'MINOR', '15X', 'LEVEL UP', '20X'] },
       { name: 'INNER CORE',  radius: 98,  inner: 26,  fontSize: 13, segs: ['MAJOR', '50X', 'GRAND', '30X'] }
     ];
     let wheelTierIdx = 0, wheelAngles = [0, 0, 0], wheelSpinning = false;
-
     function drawWheel() {
-      const ctx = $('wheelCanvas').getContext('2d'), cx = 240, cy = 240;
-      ctx.clearRect(0, 0, 480, 480);
+      const ctx = $('wheelCanvas').getContext('2d'), cx = 240, cy = 240; ctx.clearRect(0, 0, 480, 480);
       WHEEL_RINGS.forEach((ring, rIdx) => {
         const count = ring.segs.length, arc = (Math.PI * 2) / count, active = rIdx === wheelTierIdx, midRadius = (ring.radius + ring.inner) / 2;
         for (let i = 0; i < count; i++) {
           const start = wheelAngles[rIdx] + i * arc - Math.PI / 2, end = start + arc;
           ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, ring.radius, start, end); ctx.closePath();
-          const txt = ring.segs[i], isUp = txt === 'LEVEL UP', isJP = ['MINI', 'MINOR', 'MAJOR', 'GRAND'].includes(txt);
+          const txt = ring.segs[i], isUp = txt === 'LEVEL UP', isJP = ['MINI','MINOR','MAJOR','GRAND'].includes(txt);
           ctx.fillStyle = isUp ? '#be123c' : isJP ? '#d4af37' : (i % 2 === 0 ? '#0d1813' : '#083a27');
           ctx.globalAlpha = active ? 1 : 0.42; ctx.fill(); ctx.globalAlpha = 1;
-          ctx.strokeStyle = active ? '#f6e08c' : 'rgba(212, 175, 55, 0.25)'; ctx.lineWidth = active ? 2.5 : 1.2; ctx.stroke();
+          ctx.strokeStyle = active ? '#f6e08c' : 'rgba(212,175,55,0.25)'; ctx.lineWidth = active ? 2.5 : 1.2; ctx.stroke();
           ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.font = `900 ${ring.fontSize}px Montserrat`; ctx.fillStyle = isJP ? '#070a08' : '#fff9e6';
           if (!isJP) { ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 4; }
@@ -1945,14 +1578,12 @@
       });
       ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fillStyle = '#070a08'; ctx.fill(); ctx.strokeStyle = '#f6e08c'; ctx.lineWidth = 2.8; ctx.stroke();
     }
-
     function openWheelModal() {
       cancelActiveRollup(); wheelTierIdx = 0; wheelAngles = [0, 0, 0];
       $('wheelStatus').textContent = 'Spin the Outer Ring — land on LEVEL UP to crack the inner vault!';
       $('wheelSpinBtn').textContent = 'SPIN OUTER RING'; $('wheelSpinBtn').disabled = false;
       $('wheelModal').classList.add('open'); drawWheel();
     }
-
     $('wheelSpinBtn').addEventListener('click', () => {
       if (wheelSpinning) return;
       AudioEngine.playButtonClick('spin'); wheelSpinning = true; $('wheelSpinBtn').disabled = true;
@@ -1978,30 +1609,22 @@
             const prize = result === 'GRAND' ? (state.progGrand = 0, jp.grand) : result === 'MAJOR' ? (state.progMajor = 0, jp.major) : result === 'MINOR' ? jp.minor : result === 'MINI' ? jp.mini : totalBet() * parseInt(result, 10);
             $('wheelStatus').textContent = `WON ${result} → ${fmt(prize)}!`;
             animateWinRollup(prize, 'SAFE DIAL WON:');
-            setTimeout(() => {
-              $('wheelModal').classList.remove('open');
-              if (prize >= totalBet() * 10) showBigWinOverlay(prize, `SAFE DIAL ${result}!`);
-            }, 1500);
+            setTimeout(() => { $('wheelModal').classList.remove('open'); if (prize >= totalBet() * 10) showBigWinOverlay(prize, `SAFE DIAL ${result}!`); }, 1500);
           }
         }
       }
       requestAnimationFrame(animate);
     });
 
-    // ==================== 5x5 ANIMATED HOLD & SPIN (CHIP LINK) ====================
+    // 5x5 Animated Hold & Spin (Chip Link)
     const HS_SLOTS = COLS * ROWS; let hsBoard = [], hsRespins = 3;
-
     function openHoldModal(fromBoard = false) {
       cancelActiveRollup(); hsRespins = 3; hsBoard = Array(HS_SLOTS).fill(0);
-      if (fromBoard) {
-        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const sym = state.grid[c][r]; if (sym && sym.id === 'ORB') hsBoard[r * COLS + c] = sym.orbVal || totalBet() * 2; }
-      } else {
-        for (let i = 0; i < ORB_TRIGGER_COUNT; i++) { let idx; do { idx = Math.floor(Math.random() * HS_SLOTS); } while (hsBoard[idx] > 0); hsBoard[idx] = totalBet() * [1, 2, 3, 5][Math.floor(Math.random() * 4)]; }
-      }
+      if (fromBoard) { for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const sym = state.grid[c][r]; if (sym && sym.id === 'ORB') hsBoard[r * COLS + c] = sym.orbVal || totalBet() * 2; } }
+      else { for (let i = 0; i < ORB_TRIGGER_COUNT; i++) { let idx; do { idx = Math.floor(Math.random() * HS_SLOTS); } while (hsBoard[idx] > 0); hsBoard[idx] = totalBet() * [1, 2, 3, 5][Math.floor(Math.random() * 4)]; } }
       $('holdStatus').textContent = '3 Respins Left — Fill all 25 Gold Chips for the GRAND JACKPOT!';
       renderHoldGrid(); $('holdModal').classList.add('open');
     }
-
     function renderHoldGrid() {
       const grid = $('hsGrid'); grid.innerHTML = '';
       hsBoard.forEach((val, idx) => {
@@ -2011,7 +1634,6 @@
       });
       $('holdSpinBtn').textContent = `RESPIN (${hsRespins} LEFT)`; $('holdSpinBtn').disabled = false;
     }
-
     $('holdSpinBtn').addEventListener('click', async () => {
       AudioEngine.playButtonClick('spin'); $('holdSpinBtn').disabled = true; $('holdStatus').textContent = 'SPINNING OPEN SLOTS...';
       const emptyIndices = [];
@@ -2021,7 +1643,6 @@
       }
       const newOrbs = {}; emptyIndices.forEach(i => { if (Math.random() < 0.16) newOrbs[i] = totalBet() * [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)]; });
       AudioEngine.startSpinLoop(); await sleep(340);
-
       let landedCount = 0;
       for (let c = 0; c < COLS; c++) {
         let colHadEmpty = false, colLanded = false;
@@ -2036,7 +1657,6 @@
         if (colHadEmpty) { AudioEngine.playReelStop(c); if (colLanded) AudioEngine.playSpecialSymbolHit(Math.min(5, landedCount)); await sleep(170); }
       }
       AudioEngine.stopSpinLoop();
-
       if (landedCount > 0) hsRespins = 3; else hsRespins--;
       const filledCount = hsBoard.filter(v => v > 0).length;
       if (filledCount === HS_SLOTS || hsRespins <= 0) {
@@ -2045,24 +1665,20 @@
         AudioEngine.playWinFanfare('big', 3);
         $('holdStatus').textContent = filledCount === HS_SLOTS ? `FULL BOARD GRAND JACKPOT! TOTAL: ${fmt(sum)}` : `CHIP LINK COMPLETE! TOTAL WON: ${fmt(sum)}`;
         animateWinRollup(sum, 'CHIP LINK WON:'); $('holdSpinBtn').disabled = true;
-        setTimeout(() => {
-          $('holdModal').classList.remove('open');
-          if (sum >= totalBet() * 10) showBigWinOverlay(sum, filledCount === HS_SLOTS ? 'GRAND CHIP LINK!!' : 'CHIP LINK WIN!');
-        }, 1600);
+        setTimeout(() => { $('holdModal').classList.remove('open'); if (sum >= totalBet() * 10) showBigWinOverlay(sum, filledCount === HS_SLOTS ? 'GRAND CHIP LINK!!' : 'CHIP LINK WIN!'); }, 1600);
       } else {
         $('holdStatus').textContent = landedCount > 0 ? 'NEW GOLD CHIP LOCKED! RESPINS RESET TO 3!' : `${hsRespins} Respins Remaining`;
         $('holdSpinBtn').textContent = `RESPIN (${hsRespins} LEFT)`; $('holdSpinBtn').disabled = false;
       }
     });
 
-    // ==================== PICK-ME BANK SAFE BONUS ====================
+    // Pick-Me Bank Safe Bonus
     const TIER_STYLES = {
-      MINI:  { color: '#cbd5e1', glow: 'rgba(203, 213, 225, 0.35)' },
-      MINOR: { color: '#10b981', glow: 'rgba(16, 185, 129, 0.38)' },
-      MAJOR: { color: '#fb7185', glow: 'rgba(225, 29, 72, 0.42)' },
-      GRAND: { color: '#f6e08c', glow: 'rgba(212, 175, 55, 0.48)' }
+      MINI:  { color: '#cbd5e1', glow: 'rgba(203,213,225,0.35)' },
+      MINOR: { color: '#10b981', glow: 'rgba(16,185,129,0.38)' },
+      MAJOR: { color: '#fb7185', glow: 'rgba(225,29,72,0.42)' },
+      GRAND: { color: '#f6e08c', glow: 'rgba(212,175,55,0.48)' }
     };
-
     function openPickModal() {
       cancelActiveRollup();
       const pool = ['MINI','MINI','MINI','MINOR','MINOR','MINOR','MAJOR','MAJOR','MAJOR','GRAND','GRAND','GRAND'].sort(() => Math.random() - 0.5);
@@ -2082,10 +1698,7 @@
             if (key === 'grand') state.progGrand = 0; if (key === 'major') state.progMajor = 0;
             AudioEngine.playWinFanfare('big', 3); $('pickStatus').textContent = `MATCHED 3 ${tier}! WON ${fmt(prize)}!`;
             animateWinRollup(prize, 'BANK SAFE WON:');
-            setTimeout(() => {
-              $('pickModal').classList.remove('open');
-              if (prize >= totalBet() * 10) showBigWinOverlay(prize, `${tier} JACKPOT!!`);
-            }, 1500);
+            setTimeout(() => { $('pickModal').classList.remove('open'); if (prize >= totalBet() * 10) showBigWinOverlay(prize, `${tier} JACKPOT!!`); }, 1500);
           }
         });
         grid.appendChild(tile);
@@ -2093,7 +1706,7 @@
       $('pickModal').classList.add('open');
     }
 
-    // ==================== EVENT LISTENERS ====================
+    // Event Listeners
     $('spinBtn').addEventListener('click', spin);
     $('reelFrame').addEventListener('click', spin);
     document.querySelectorAll('.tier-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -2105,7 +1718,7 @@
     $('btnRefill').addEventListener('click', () => { AudioEngine.playButtonClick('betUp'); state.bankroll += 25000; updateUI(); });
     $('btnReset').addEventListener('click', () => { cancelActiveRollup(); AudioEngine.stopActiveWinAudio(); AudioEngine.playButtonClick('betDown'); state.bankroll = 10000; state.lastWin = 0; $('winBanner').textContent = 'BANKROLL RESET TO $10,000'; updateUI(); });
 
-    buildGridDOM(); updateUI();
+    buildGridDOM(); buildRLBoard(); updateUI();
   </script>
 </body>
 </html>
