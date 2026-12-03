@@ -263,7 +263,7 @@
     /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(3,5,4,0.9); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: linear-gradient(180deg, #101814 0%, #090d0b 100%); border: 1px solid rgba(212,175,55,0.5); border-radius: 16px; padding: 20px; width: 100%; max-width: 560px; text-align: center; box-shadow: 0 0 44px rgba(212,175,55,0.18), 0 20px 60px rgba(0,0,0,0.85); max-height: 94vh; overflow-y: auto; }
+    .modal-card { background: linear-gradient(180deg, #101814 0%, #090d0b 100%); border: 1px solid rgba(212,175,55,0.5); border-radius: 16px; padding: 20px; width: 100%; max-width: 580px; text-align: center; box-shadow: 0 0 44px rgba(212,175,55,0.18), 0 20px 60px rgba(0,0,0,0.85); max-height: 94vh; overflow-y: auto; }
     .modal-card.wheel-card { max-width: 580px; }
     .modal-card.wide { max-width: 720px; text-align: left; }
     .modal-card.table-wide { max-width: 820px; text-align: center; }
@@ -274,11 +274,11 @@
     .modal-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
 
     .buy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-    .buy-grid.two-col { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .buy-grid.two-col { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .buy-card { background: linear-gradient(160deg, #14201a 0%, #080c0a 100%); border: 1px solid rgba(212,175,55,0.45); border-radius: 12px; padding: 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
-    .buy-icon { width: 52px; height: 52px; }
-    .buy-name { font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.1px; }
-    .buy-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.4; min-height: 44px; }
+    .buy-icon { width: 48px; height: 48px; }
+    .buy-name { font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.1px; }
+    .buy-desc { font-size: 0.69rem; color: var(--muted); line-height: 1.4; min-height: 42px; }
     .buy-cost { font-size: 1.05rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; margin: 2px 0; }
     .buy-action-btn { width: 100%; padding: 10px 10px; border-radius: 10px; border: 1px solid var(--gold-bright); background: linear-gradient(135deg, #065f46, #064e3b 55%, #856404); color: #fff9e6; font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.76rem; letter-spacing: 1.4px; cursor: pointer; transition: all 0.18s; }
     .buy-action-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 18px rgba(212,175,55,0.45); }
@@ -306,7 +306,7 @@
     .table-util-btn:hover:not(:disabled) { background: rgba(212,175,55,0.18); }
     .table-util-btn:disabled { opacity: 0.38; cursor: not-allowed; }
 
-    /* High-Limit Blackjack */
+    /* Shared Card Felt & Playing Cards (BJ, Video Poker, Three Card Poker) */
     .bj-felt { background: radial-gradient(circle at 50% 35%, #0c402c 0%, #062519 65%, #04160f 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 18px 14px; box-shadow: inset 0 0 36px rgba(0,0,0,0.78); margin-bottom: 12px; }
     .bj-hand-zone { margin-bottom: 16px; }
     .bj-hand-zone:last-child { margin-bottom: 0; }
@@ -322,13 +322,35 @@
     .bj-corner.btm { transform: rotate(180deg); }
     .bj-suit-center { font-size: 1.75rem; line-height: 1; text-align: center; }
 
-    .bj-status { font-family: 'Cinzel', serif; font-size: 0.96rem; font-weight: 900; letter-spacing: 1.6px; color: var(--gold-bright); min-height: 24px; margin: 6px 0 10px; }
+    .bj-status { font-family: 'Cinzel', serif; font-size: 0.94rem; font-weight: 900; letter-spacing: 1.5px; color: var(--gold-bright); min-height: 24px; margin: 6px 0 10px; }
     .bj-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .bj-actions.two-col { grid-template-columns: repeat(2, 1fr); }
+    .bj-actions.three-col { grid-template-columns: repeat(3, 1fr); }
     .bj-btn { padding: 12px 8px; border-radius: 10px; border: 1px solid var(--gold-bright); background: linear-gradient(135deg, #065f46, #064e3b 55%, #856404); color: #fff9e6; font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.85rem; letter-spacing: 1.6px; cursor: pointer; transition: all 0.18s; }
     .bj-btn.secondary { background: linear-gradient(135deg, #1b2822, #0d1512); border-color: rgba(212,175,55,0.55); color: var(--gold-bright); }
     .bj-btn.danger { background: linear-gradient(135deg, #9f1239, #be123c); border-color: #fb7185; }
     .bj-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 16px rgba(212,175,55,0.45); }
     .bj-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* High-Limit Video Poker */
+    .vp-paytable { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 12px; }
+    .vp-pt-row { display: flex; justify-content: space-between; align-items: center; background: rgba(5,10,8,0.85); border: 1px solid rgba(212,175,55,0.22); border-radius: 7px; padding: 5px 10px; font-size: 0.68rem; font-weight: 700; color: var(--muted); transition: all 0.2s; }
+    .vp-pt-row span:last-child { color: var(--gold-bright); font-weight: 900; }
+    .vp-pt-row.hit { background: rgba(16,185,129,0.25); border-color: var(--gold-bright); color: #fff; box-shadow: 0 0 12px rgba(16,185,129,0.45); }
+    .vp-card-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .vp-card-slot .bj-card { width: 84px; height: 118px; transition: transform 0.16s, box-shadow 0.16s; }
+    .vp-card-slot:hover .bj-card { transform: translateY(-4px); }
+    .vp-card-slot.held .bj-card { transform: translateY(-8px); border-color: #34d399; box-shadow: 0 0 20px rgba(16,185,129,0.65), 0 12px 22px rgba(0,0,0,0.75); }
+    .vp-hold-tag { font-size: 0.65rem; font-weight: 900; letter-spacing: 1.6px; padding: 2px 10px; border-radius: 99px; background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid transparent; transition: all 0.15s; }
+    .vp-card-slot.held .vp-hold-tag { background: linear-gradient(135deg, #f6e08c, #d4af37); color: #070a08; border-color: #fffbe6; box-shadow: 0 0 10px rgba(246,224,140,0.6); }
+
+    /* Three Card Poker Bet Spot Selector */
+    .tcp-spot-toggle { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tcp-spot-btn { flex: 1; max-width: 240px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid rgba(212,175,55,0.35); background: rgba(7,12,10,0.85); color: var(--muted); font-family: inherit; font-size: 0.74rem; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: all 0.18s; }
+    .tcp-spot-btn strong { display: block; font-size: 1rem; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .tcp-spot-btn.active { border-color: var(--gold-bright); background: rgba(212,175,55,0.16); color: var(--gold-bright); box-shadow: 0 0 14px rgba(212,175,55,0.32); }
+    .tcp-payout-strip { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 0.66rem; color: var(--muted); margin-bottom: 10px; }
+    .tcp-payout-strip span strong { color: var(--gold-bright); }
 
     /* High-Limit European Roulette */
     .rl-layout { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: center; margin-bottom: 10px; }
@@ -407,12 +429,13 @@
       .sym-svg-wrap { width: 34px; height: 34px; }
       .sym-tag { font-size: 0.43rem; letter-spacing: 0.4px; }
       .vip-header-pill { font-size: 0.4rem; padding: 1px 4px; }
-      .pt-grid { grid-template-columns: repeat(2, 1fr); }
+      .pt-grid, .vp-paytable { grid-template-columns: repeat(2, 1fr); }
       .pt-features, .buy-grid, .buy-grid.two-col { grid-template-columns: 1fr; }
       .rl-layout { grid-template-columns: 1fr; }
       .rl-nums-grid { grid-template-columns: repeat(6, 1fr); }
       .rl-even-row { grid-template-columns: repeat(3, 1fr); }
       .bj-actions { grid-template-columns: repeat(2, 1fr); }
+      .vp-card-slot .bj-card { width: 62px; height: 90px; }
     }
   </style>
 </head>
@@ -475,16 +498,8 @@
     <div class="win-banner" id="winBanner">VIP SALON OPEN // 3,125 WAYS + 6TH VIP BOOSTER REEL</div>
 
     <div class="controls">
-      <div class="stat-box">
-        <div class="stat-label">BANKROLL</div>
-        <div class="stat-val" id="bankrollVal">$5,000</div>
-      </div>
-
-      <div class="stat-box">
-        <div class="stat-label">LAST WIN</div>
-        <div class="stat-val last-win-val" id="lastWinVal">$0</div>
-      </div>
-
+      <div class="stat-box"><div class="stat-label">BANKROLL</div><div class="stat-val" id="bankrollVal">$5,000</div></div>
+      <div class="stat-box"><div class="stat-label">LAST WIN</div><div class="stat-val last-win-val" id="lastWinVal">$0</div></div>
       <div class="stat-box">
         <div class="stat-label">TOTAL BET (MAX $10K)</div>
         <div class="bet-controls">
@@ -493,13 +508,11 @@
           <button class="step-btn" id="betUp">+</button>
         </div>
       </div>
-
       <div class="tier-group">
         <button class="tier-btn active" data-tier="1">1X</button>
         <button class="tier-btn" data-tier="5">5X</button>
         <button class="tier-btn" data-tier="10">10X</button>
       </div>
-
       <button class="spin-btn" id="spinBtn">SPIN</button>
     </div>
   </div>
@@ -532,7 +545,7 @@
         <div class="buy-card">
           <div class="buy-icon" id="buyTableIcon"></div>
           <div class="buy-name">VIP TABLE PASS</div>
-          <div class="buy-desc">Enter the High-Limit Salon for Blackjack or Roulette — wager up to $100K+ (10X Bet cover).</div>
+          <div class="buy-desc">Enter the High-Limit Salon (Blackjack, Roulette, Video Poker, or 3-Card Poker) — 10X cover.</div>
           <div class="buy-cost" id="buyTableCost">$100</div>
           <button class="buy-action-btn" id="btnConfirmTable">BUY FOR $100</button>
         </div>
@@ -540,9 +553,9 @@
     </div>
   </div>
 
-  <!-- VIP HIGH-LIMIT SALON CHOOSER MODAL -->
+  <!-- VIP HIGH-LIMIT SALON CHOOSER MODAL (2x2 GRID) -->
   <div class="modal-backdrop" id="salonChooserModal">
-    <div class="modal-card">
+    <div class="modal-card wide" style="text-align:center;">
       <div class="modal-header">
         <div>
           <div class="modal-title">VIP HIGH-LIMIT SALON</div>
@@ -560,8 +573,20 @@
         <div class="buy-card">
           <div class="buy-icon" id="chooseRlIcon"></div>
           <div class="buy-name">EUROPEAN ROULETTE</div>
-          <div class="buy-desc">Single-zero luxury wheel. Stack high-limit chips on Straight-Up (36X), Dozens (3X), or Even Money (2X).</div>
+          <div class="buy-desc">Single-zero luxury wheel. Stack high-limit chips on Straight-Up (36X), Dozens (3X), or Outside (2X).</div>
           <button class="buy-action-btn" id="btnEnterRL">PLAY ROULETTE</button>
+        </div>
+        <div class="buy-card">
+          <div class="buy-icon" id="chooseVpIcon"></div>
+          <div class="buy-name">HIGH-LIMIT VIDEO POKER</div>
+          <div class="buy-desc">9/6 Jacks or Better. Hold your keepers and draw for up to an 800X Royal Flush!</div>
+          <button class="buy-action-btn" id="btnEnterVP">PLAY VIDEO POKER</button>
+        </div>
+        <div class="buy-card">
+          <div class="buy-icon" id="chooseTcpIcon"></div>
+          <div class="buy-name">THREE CARD POKER</div>
+          <div class="buy-desc">Ante + Pair Plus side bet. Chase 40:1 Straight Flushes and 30:1 Three-of-a-Kind!</div>
+          <button class="buy-action-btn" id="btnEnterTCP">PLAY 3-CARD POKER</button>
         </div>
       </div>
     </div>
@@ -664,6 +689,102 @@
     </div>
   </div>
 
+  <!-- HIGH-LIMIT VIDEO POKER (JACKS OR BETTER) MODAL -->
+  <div class="modal-backdrop" id="vpModal">
+    <div class="modal-card table-wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">VIP VIDEO POKER // JACKS OR BETTER</div>
+          <div class="modal-sub" style="margin-bottom:0;">9/6 Full-Pay Lounge Machine · Tap Cards to HOLD · Royal Flush Pays 800X</div>
+        </div>
+        <button class="close-btn" id="closeVP">✕</button>
+      </div>
+      <div class="table-top-stats">
+        <div class="table-stat">BANKROLL <strong id="vpBankVal">$5,000</strong></div>
+        <div class="table-stat">CURRENT WAGER <strong class="gold" id="vpBetVal">$0</strong></div>
+        <div class="table-stat">TOP PRIZE <strong class="green" id="vpTopPrize">$0</strong></div>
+      </div>
+      <div class="vp-paytable" id="vpPaytable">
+        <div class="vp-pt-row" data-hand="RF"><span>ROYAL FLUSH</span><span>800X</span></div>
+        <div class="vp-pt-row" data-hand="SF"><span>STRAIGHT FLUSH</span><span>50X</span></div>
+        <div class="vp-pt-row" data-hand="4K"><span>4 OF A KIND</span><span>25X</span></div>
+        <div class="vp-pt-row" data-hand="FH"><span>FULL HOUSE</span><span>9X</span></div>
+        <div class="vp-pt-row" data-hand="FL"><span>FLUSH</span><span>6X</span></div>
+        <div class="vp-pt-row" data-hand="ST"><span>STRAIGHT</span><span>4X</span></div>
+        <div class="vp-pt-row" data-hand="3K"><span>3 OF A KIND</span><span>3X</span></div>
+        <div class="vp-pt-row" data-hand="2P"><span>TWO PAIR</span><span>2X</span></div>
+        <div class="vp-pt-row" data-hand="JB"><span>JACKS OR BETTER</span><span>1X</span></div>
+      </div>
+      <div class="bj-felt">
+        <div class="bj-cards" id="vpCards" style="min-height:146px; gap:12px;"></div>
+      </div>
+      <div class="bj-status" id="vpStatus">SELECT HIGH-LIMIT CHIPS & CLICK DEAL</div>
+      <div class="chip-rack" id="vpChipRack">
+        <button class="vip-chip-btn chip-5k" data-chip="5000">$5K</button>
+        <button class="vip-chip-btn chip-10k" data-chip="10000">$10K</button>
+        <button class="vip-chip-btn chip-25k" data-chip="25000">$25K</button>
+        <button class="vip-chip-btn chip-50k" data-chip="50000">$50K</button>
+        <button class="vip-chip-btn chip-100k" data-chip="100000">$100K</button>
+        <button class="table-util-btn" id="vpAllIn">MAX</button>
+        <button class="table-util-btn" id="vpClear">CLEAR</button>
+      </div>
+      <div class="bj-actions two-col">
+        <button class="bj-btn" id="vpDeal">DEAL 5 CARDS</button>
+        <button class="bj-btn secondary" id="vpDraw" disabled>DRAW REPLACEMENTS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH-LIMIT THREE CARD POKER MODAL -->
+  <div class="modal-backdrop" id="tcpModal">
+    <div class="modal-card table-wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">VIP THREE CARD POKER</div>
+          <div class="modal-sub" style="margin-bottom:0;">Dealer Qualifies on Queen-High+ · Ante Bonus + Optional Pair Plus Side Bet</div>
+        </div>
+        <button class="close-btn" id="closeTCP">✕</button>
+      </div>
+      <div class="table-top-stats">
+        <div class="table-stat">BANKROLL <strong id="tcpBankVal">$5,000</strong></div>
+        <div class="table-stat">ANTE <strong class="gold" id="tcpAnteVal">$0</strong></div>
+        <div class="table-stat">PAIR PLUS <strong class="green" id="tcpPpVal">$0</strong></div>
+      </div>
+      <div class="tcp-payout-strip">
+        <span>PAIR PLUS: <strong>SF 40:1</strong> · <strong>3K 30:1</strong> · <strong>ST 6:1</strong> · <strong>FL 3:1</strong> · <strong>PAIR 1:1</strong></span>
+        <span>| ANTE BONUS: <strong>SF 5:1</strong> · <strong>3K 4:1</strong> · <strong>ST 1:1</strong></span>
+      </div>
+      <div class="bj-felt">
+        <div class="bj-hand-zone">
+          <div class="bj-zone-head">DEALER <span class="bj-score-pill" id="tcpDealerRank">—</span></div>
+          <div class="bj-cards" id="tcpDealerCards"></div>
+        </div>
+        <div class="bj-hand-zone">
+          <div class="bj-zone-head">PLAYER <span class="bj-score-pill" id="tcpPlayerRank">—</span></div>
+          <div class="bj-cards" id="tcpPlayerCards"></div>
+        </div>
+      </div>
+      <div class="bj-status" id="tcpStatus">PLACE AN ANTE (AND OPTIONAL PAIR PLUS), THEN DEAL</div>
+      <div class="tcp-spot-toggle">
+        <button class="tcp-spot-btn active" id="tcpSpotAnte">BETTING ON: ANTE <strong id="tcpSpotAnteAmt">$0</strong></button>
+        <button class="tcp-spot-btn" id="tcpSpotPP">BETTING ON: PAIR PLUS <strong id="tcpSpotPpAmt">$0</strong></button>
+      </div>
+      <div class="chip-rack" id="tcpChipRack">
+        <button class="vip-chip-btn chip-5k" data-chip="5000">$5K</button>
+        <button class="vip-chip-btn chip-10k" data-chip="10000">$10K</button>
+        <button class="vip-chip-btn chip-25k" data-chip="25000">$25K</button>
+        <button class="vip-chip-btn chip-50k" data-chip="50000">$50K</button>
+        <button class="vip-chip-btn chip-100k" data-chip="100000">$100K</button>
+        <button class="table-util-btn" id="tcpClear">CLEAR</button>
+      </div>
+      <div class="bj-actions three-col">
+        <button class="bj-btn" id="tcpDeal">DEAL</button>
+        <button class="bj-btn secondary" id="tcpPlay" disabled>PLAY (MATCH ANTE)</button>
+        <button class="bj-btn danger" id="tcpFold" disabled>FOLD</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PAYTABLE & RULES MODAL -->
   <div class="modal-backdrop" id="paytableModal">
     <div class="modal-card wide">
@@ -676,9 +797,9 @@
       </div>
       <div class="pt-section-title">Symbol Payouts (3 / 4 / 5 Adjacent Reels on Reels 1–5)</div>
       <div class="pt-grid" id="ptSymbolGrid"></div>
-      <div class="pt-section-title">VIP Special Symbols, 6th Booster Reel & High-Limit Tables</div>
+      <div class="pt-section-title">VIP Special Symbols, 6th Booster Reel & High-Limit Salon</div>
       <div class="pt-features">
-        <div class="pt-feat"><strong>VIP TABLE (4+ SCATTERS)</strong>Land 4+ <strong>VIP TABLE</strong> crests anywhere on Reels 1–5 to enter the Private High-Limit Salon! Choose <strong>Blackjack</strong> or <strong>European Roulette</strong> and wager $5K to $100K+.</div>
+        <div class="pt-feat"><strong>VIP TABLE (4+ SCATTERS)</strong>Land 4+ <strong>VIP TABLE</strong> crests anywhere on Reels 1–5 to enter the Private High-Limit Salon! Choose <strong>Blackjack</strong>, <strong>European Roulette</strong>, <strong>Video Poker</strong>, or <strong>Three Card Poker</strong> and wager $5K to $100K+.</div>
         <div class="pt-feat"><strong>6TH VIP BOOSTER REEL (CENTER WINDOW)</strong>Lands on <strong>2X / 3X / 5X / 10X</strong> to multiply all cascade wins on Reels 1–5, <strong>CHIP COLLECT</strong> to instantly pay all Gold Chips on screen, or <strong>SAFE +15%</strong> to charge the Bank Safe!</div>
         <div class="pt-feat"><strong>BLACK VIP CARD & LOCKED BRIEFCASE</strong>VIP Wild substitutes for all paying symbols and expands on Reel 3. Briefcases unlock simultaneously into the same paying symbol.</div>
         <div class="pt-feat"><strong>SAFE DIAL & GOLD CASINO CHIP</strong>Land 4+ Safe Dials for the 3-Tier Bonus Wheel, or 5+ Gold Chips for 5×5 Chip Link Hold & Spin — or enter instantly via <strong>BUY BONUS</strong>!</div>
@@ -952,9 +1073,21 @@
       $('jpMini').textContent = fmt(jp.mini);
       $('vaultFill').style.width = Math.min(100, state.vault) + '%';
       $('vaultPct').textContent = Math.min(100, Math.floor(state.vault)) + '%';
-      if ($('bjBankVal')) $('bjBankVal').textContent = fmt(state.bankroll);
-      if ($('rlBankVal')) $('rlBankVal').textContent = fmt(state.bankroll);
+      ['bjBankVal','rlBankVal','vpBankVal','tcpBankVal'].forEach(id => { if ($(id)) $(id).textContent = fmt(state.bankroll); });
       saveState();
+    }
+
+    // Shared 52-card Deck Builder (used by Blackjack, Video Poker, Three Card Poker)
+    const RANK_VAL = { '2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
+    function buildDeck(decks = 1) {
+      const suits = ['♠','♥','♦','♣'], ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'], d = [];
+      for (let s = 0; s < decks; s++) for (const suit of suits) for (const rank of ranks) d.push({ rank, suit, val: RANK_VAL[rank], red: suit === '♥' || suit === '♦' });
+      for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+      return d;
+    }
+    function cardHTML(c, hidden = false) {
+      if (hidden) return `<div class="bj-card back">VIP</div>`;
+      return `<div class="bj-card ${c.red ? 'red' : 'black'}"><div class="bj-corner">${c.rank}${c.suit}</div><div class="bj-suit-center">${c.suit}</div><div class="bj-corner btm">${c.rank}${c.suit}</div></div>`;
     }
 
     function spawnFloatingCallout(coords, amount, isGold = false) {
@@ -1044,7 +1177,7 @@
       rafId = requestAnimationFrame(step);
     }
 
-    // Buy Bonus & Salon Chooser
+    // ==================== BUY BONUS & VIP SALON CHOOSER ====================
     function openBuyBonus() {
       if (state.spinning) return;
       AudioEngine.playButtonClick('ui');
@@ -1063,34 +1196,33 @@
     $('btnConfirmHold').addEventListener('click', () => { const c = totalBet() * 60; if (state.spinning || state.bankroll < c) return; state.bankroll -= c; updateUI(); $('buyBonusModal').classList.remove('open'); AudioEngine.playButtonClick('spin'); openHoldModal(false); });
     $('btnConfirmTable').addEventListener('click', () => { const c = totalBet() * 10; if (state.spinning || state.bankroll < c) return; state.bankroll -= c; updateUI(); $('buyBonusModal').classList.remove('open'); AudioEngine.playButtonClick('spin'); openSalonChooser(); });
 
-    function openSalonChooser() { cancelActiveRollup(); $('chooseBjIcon').innerHTML = SVG_ICONS.TABLE; $('chooseRlIcon').innerHTML = SVG_ICONS.WHEEL; $('salonChooserModal').classList.add('open'); }
+    function openSalonChooser() {
+      cancelActiveRollup();
+      $('chooseBjIcon').innerHTML = SVG_ICONS.TABLE;
+      $('chooseRlIcon').innerHTML = SVG_ICONS.WHEEL;
+      $('chooseVpIcon').innerHTML = SVG_ICONS.ACE;
+      $('chooseTcpIcon').innerHTML = SVG_ICONS.CROWN;
+      $('salonChooserModal').classList.add('open');
+    }
     $('closeSalonChooser').addEventListener('click', () => { AudioEngine.playButtonClick('ui'); $('salonChooserModal').classList.remove('open'); });
     $('btnEnterBJ').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openBJModal(); });
     $('btnEnterRL').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openRLModal(); });
+    $('btnEnterVP').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openVPModal(); });
+    $('btnEnterTCP').addEventListener('click', () => { AudioEngine.playButtonClick('spin'); $('salonChooserModal').classList.remove('open'); openTCPModal(); });
 
-    // High-Limit Blackjack
+    // ==================== 1. HIGH-LIMIT BLACKJACK ====================
     const bj = { deck: [], player: [], dealer: [], bet: 0, inPlay: false, revealDealer: false };
-    function buildBJDeck() {
-      const suits = ['♠','♥','♦','♣'], ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'], d = [];
-      for (let s = 0; s < 6; s++) for (const suit of suits) for (const rank of ranks) d.push({ rank, suit, red: suit === '♥' || suit === '♦' });
-      for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
-      return d;
-    }
-    function bjDraw() { if (bj.deck.length < 30) bj.deck = buildBJDeck(); return bj.deck.pop(); }
+    function bjDraw() { if (bj.deck.length < 30) bj.deck = buildDeck(6); return bj.deck.pop(); }
     function bjScore(hand) {
       let total = 0, aces = 0;
       for (const c of hand) { if (c.rank === 'A') { total += 11; aces++; } else if (['K','Q','J'].includes(c.rank)) total += 10; else total += Number(c.rank); }
       while (total > 21 && aces > 0) { total -= 10; aces--; }
       return total;
     }
-    function bjCardHTML(c, hidden = false) {
-      if (hidden) return `<div class="bj-card back">VIP</div>`;
-      return `<div class="bj-card ${c.red ? 'red' : 'black'}"><div class="bj-corner">${c.rank}${c.suit}</div><div class="bj-suit-center">${c.suit}</div><div class="bj-corner btm">${c.rank}${c.suit}</div></div>`;
-    }
     function renderBJ() {
       $('bjBankVal').textContent = fmt(state.bankroll); $('bjBetVal').textContent = fmt(bj.bet);
-      $('bjDealerCards').innerHTML = bj.dealer.map((c, i) => bjCardHTML(c, !bj.revealDealer && i === 1)).join('');
-      $('bjPlayerCards').innerHTML = bj.player.map(c => bjCardHTML(c)).join('');
+      $('bjDealerCards').innerHTML = bj.dealer.map((c, i) => cardHTML(c, !bj.revealDealer && i === 1)).join('');
+      $('bjPlayerCards').innerHTML = bj.player.map(c => cardHTML(c)).join('');
       $('bjPlayerScore').textContent = bj.player.length ? bjScore(bj.player) : '—';
       $('bjDealerScore').textContent = bj.dealer.length ? (bj.revealDealer ? bjScore(bj.dealer) : bjScore([bj.dealer[0]]) + ' + ?') : '—';
       $('bjDeal').disabled = bj.inPlay || bj.bet <= 0; $('bjHit').disabled = !bj.inPlay; $('bjStand').disabled = !bj.inPlay;
@@ -1130,7 +1262,7 @@
     $('bjStand').addEventListener('click', () => { if (!bj.inPlay) return; AudioEngine.playButtonClick('ui'); finishBJHand(); });
     $('bjDouble').addEventListener('click', async () => { if (!bj.inPlay || bj.player.length !== 2 || state.bankroll < bj.bet) return; AudioEngine.playButtonClick('betUp'); state.bankroll -= bj.bet; bj.bet *= 2; updateUI(); bj.player.push(bjDraw()); renderBJ(); await sleep(420); finishBJHand(); });
 
-    // High-Limit European Roulette
+    // ==================== 2. HIGH-LIMIT EUROPEAN ROULETTE ====================
     const RL_WHEEL_ORDER = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
     const RL_REDS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
     const rl = { chip: 5000, bets: {}, spinning: false, wheelAngle: 0, ballAngle: 0, ballRadius: 112 };
@@ -1239,7 +1371,248 @@
       requestAnimationFrame(anim);
     });
 
-    // Paytable & Bet Steppers
+    // ==================== 3. HIGH-LIMIT VIDEO POKER (JACKS OR BETTER) ====================
+    const vp = { deck: [], hand: [], held: [false,false,false,false,false], bet: 0, phase: 'bet' };
+
+    function evalVideoPoker(cards) {
+      const vals = cards.map(c => c.val).sort((a, b) => a - b);
+      const isFlush = cards.every(c => c.suit === cards[0].suit);
+      const isWheel = vals.join(',') === '2,3,4,5,14';
+      const isStraight = isWheel || (vals.every((v, i) => i === 0 || v === vals[i - 1] + 1));
+      const counts = {};
+      vals.forEach(v => counts[v] = (counts[v] || 0) + 1);
+      const freq = Object.values(counts).sort((a, b) => b - a);
+      const highPair = Object.entries(counts).some(([v, cnt]) => cnt === 2 && Number(v) >= 11);
+
+      if (isFlush && vals.join(',') === '10,11,12,13,14') return { code: 'RF', name: 'ROYAL FLUSH', mult: 800 };
+      if (isFlush && isStraight) return { code: 'SF', name: 'STRAIGHT FLUSH', mult: 50 };
+      if (freq[0] === 4) return { code: '4K', name: 'FOUR OF A KIND', mult: 25 };
+      if (freq[0] === 3 && freq[1] === 2) return { code: 'FH', name: 'FULL HOUSE', mult: 9 };
+      if (isFlush) return { code: 'FL', name: 'FLUSH', mult: 6 };
+      if (isStraight) return { code: 'ST', name: 'STRAIGHT', mult: 4 };
+      if (freq[0] === 3) return { code: '3K', name: 'THREE OF A KIND', mult: 3 };
+      if (freq[0] === 2 && freq[1] === 2) return { code: '2P', name: 'TWO PAIR', mult: 2 };
+      if (highPair) return { code: 'JB', name: 'JACKS OR BETTER', mult: 1 };
+      return { code: null, name: 'NO WINNING HAND', mult: 0 };
+    }
+
+    function renderVP(winCode = null) {
+      $('vpBankVal').textContent = fmt(state.bankroll);
+      $('vpBetVal').textContent = fmt(vp.bet);
+      $('vpTopPrize').textContent = fmt(vp.bet * 800);
+      document.querySelectorAll('#vpPaytable .vp-pt-row').forEach(r => r.classList.toggle('hit', winCode && r.dataset.hand === winCode));
+      const wrap = $('vpCards'); wrap.innerHTML = '';
+      if (vp.hand.length === 0) {
+        for (let i = 0; i < 5; i++) wrap.innerHTML += `<div class="vp-card-slot">${cardHTML(null, true)}<div class="vp-hold-tag">HOLD</div></div>`;
+      } else {
+        vp.hand.forEach((c, i) => {
+          const slot = document.createElement('div');
+          slot.className = 'vp-card-slot' + (vp.held[i] ? ' held' : '');
+          slot.innerHTML = `${cardHTML(c)}<div class="vp-hold-tag">${vp.held[i] ? 'HELD' : 'HOLD'}</div>`;
+          if (vp.phase === 'hold') {
+            slot.addEventListener('click', () => {
+              AudioEngine.playButtonClick('ui');
+              vp.held[i] = !vp.held[i];
+              renderVP();
+            });
+          }
+          wrap.appendChild(slot);
+        });
+      }
+      const betting = vp.phase === 'bet';
+      $('vpDeal').disabled = !betting || vp.bet <= 0;
+      $('vpDraw').disabled = vp.phase !== 'hold';
+      $('vpClear').disabled = !betting || vp.bet <= 0;
+      $('vpAllIn').disabled = !betting || state.bankroll <= 0;
+      document.querySelectorAll('#vpChipRack .vip-chip-btn').forEach(btn => { btn.disabled = !betting || state.bankroll < Number(btn.dataset.chip); });
+    }
+
+    function openVPModal() {
+      vp.hand = []; vp.held = [false,false,false,false,false]; vp.bet = 0; vp.phase = 'bet';
+      $('vpStatus').textContent = 'SELECT HIGH-LIMIT CHIPS & CLICK DEAL';
+      renderVP(); $('vpModal').classList.add('open');
+    }
+    $('closeVP').addEventListener('click', () => {
+      if (vp.phase === 'hold') return;
+      if (vp.bet > 0) { state.bankroll += vp.bet; vp.bet = 0; updateUI(); }
+      AudioEngine.playButtonClick('ui'); $('vpModal').classList.remove('open');
+    });
+    document.querySelectorAll('#vpChipRack .vip-chip-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (vp.phase !== 'bet') return;
+      const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
+      AudioEngine.playButtonClick('betUp'); state.bankroll -= val; vp.bet += val;
+      $('vpStatus').textContent = `WAGER: ${fmt(vp.bet)} — CLICK DEAL 5 CARDS`; updateUI(); renderVP();
+    }));
+    $('vpAllIn').addEventListener('click', () => { if (vp.phase !== 'bet' || state.bankroll <= 0) return; AudioEngine.playButtonClick('betUp'); vp.bet += Math.floor(state.bankroll); state.bankroll = 0; $('vpStatus').textContent = `ALL-IN: ${fmt(vp.bet)} — CLICK DEAL 5 CARDS`; updateUI(); renderVP(); });
+    $('vpClear').addEventListener('click', () => { if (vp.phase !== 'bet' || vp.bet <= 0) return; AudioEngine.playButtonClick('betDown'); state.bankroll += vp.bet; vp.bet = 0; $('vpStatus').textContent = 'WAGER CLEARED — SELECT CHIPS'; updateUI(); renderVP(); });
+
+    $('vpDeal').addEventListener('click', () => {
+      if (vp.phase !== 'bet' || vp.bet <= 0) return;
+      AudioEngine.playButtonClick('spin');
+      vp.deck = buildDeck(1);
+      vp.hand = [vp.deck.pop(), vp.deck.pop(), vp.deck.pop(), vp.deck.pop(), vp.deck.pop()];
+      vp.held = [false,false,false,false,false];
+      vp.phase = 'hold';
+      const preview = evalVideoPoker(vp.hand);
+      $('vpStatus').textContent = preview.mult > 0 ? `DEALT ${preview.name}! TAP CARDS TO HOLD, THEN DRAW` : 'TAP CARDS TO HOLD, THEN CLICK DRAW';
+      renderVP(preview.code);
+    });
+
+    $('vpDraw').addEventListener('click', () => {
+      if (vp.phase !== 'hold') return;
+      AudioEngine.playReelStop(2);
+      for (let i = 0; i < 5; i++) if (!vp.held[i]) vp.hand[i] = vp.deck.pop();
+      const res = evalVideoPoker(vp.hand);
+      const payout = vp.bet * res.mult;
+      vp.phase = 'bet';
+      if (payout > 0) {
+        state.bankroll += payout; state.lastWin = payout;
+        $('vpStatus').textContent = `${res.name} (${res.mult}X) → WON ${fmt(payout)}!`;
+        AudioEngine.playWinFanfare(res.mult >= 9 ? 'big' : res.mult >= 3 ? 'medium' : 'small', 2);
+        if (payout >= 50000) showBigWinOverlay(payout, `${res.name}!!`);
+      } else {
+        $('vpStatus').textContent = 'NO WINNING HAND — PLACE YOUR NEXT WAGER';
+      }
+      vp.bet = 0; updateUI(); renderVP(res.code);
+    });
+
+    // ==================== 4. HIGH-LIMIT THREE CARD POKER ====================
+    const tcp = { deck: [], player: [], dealer: [], ante: 0, pp: 0, spot: 'ante', inPlay: false, revealDealer: false };
+
+    function evalThreeCard(cards) {
+      const vals = cards.map(c => c.val).sort((a, b) => b - a);
+      const isFlush = cards[0].suit === cards[1].suit && cards[1].suit === cards[2].suit;
+      const isWheel = vals[0] === 14 && vals[1] === 3 && vals[2] === 2;
+      const isStraight = isWheel || (vals[0] === vals[1] + 1 && vals[1] === vals[2] + 1);
+      const strHigh = isWheel ? 3 : vals[0];
+
+      if (isFlush && isStraight) return { tier: 5, name: 'STRAIGHT FLUSH', tie: [strHigh], ppMult: 40, anteBonus: 5 };
+      if (vals[0] === vals[1] && vals[1] === vals[2]) return { tier: 4, name: 'THREE OF A KIND', tie: [vals[0]], ppMult: 30, anteBonus: 4 };
+      if (isStraight) return { tier: 3, name: 'STRAIGHT', tie: [strHigh], ppMult: 6, anteBonus: 1 };
+      if (isFlush) return { tier: 2, name: 'FLUSH', tie: vals, ppMult: 3, anteBonus: 0 };
+      if (vals[0] === vals[1] || vals[1] === vals[2]) {
+        const pairV = vals[1], kick = vals[0] === vals[1] ? vals[2] : vals[0];
+        return { tier: 1, name: 'PAIR', tie: [pairV, kick], ppMult: 1, anteBonus: 0 };
+      }
+      return { tier: 0, name: `${cards.find(c => c.val === vals[0]).rank}-HIGH`, tie: vals, ppMult: 0, anteBonus: 0 };
+    }
+
+    function compareThreeCard(a, b) {
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      for (let i = 0; i < Math.min(a.tie.length, b.tie.length); i++) if (a.tie[i] !== b.tie[i]) return a.tie[i] - b.tie[i];
+      return 0;
+    }
+
+    function renderTCP() {
+      $('tcpBankVal').textContent = fmt(state.bankroll);
+      $('tcpAnteVal').textContent = fmt(tcp.ante);
+      $('tcpPpVal').textContent = fmt(tcp.pp);
+      $('tcpSpotAnteAmt').textContent = fmt(tcp.ante);
+      $('tcpSpotPpAmt').textContent = fmt(tcp.pp);
+      $('tcpSpotAnte').classList.toggle('active', tcp.spot === 'ante');
+      $('tcpSpotPP').classList.toggle('active', tcp.spot === 'pp');
+
+      $('tcpDealerCards').innerHTML = tcp.dealer.length ? tcp.dealer.map(c => cardHTML(c, !tcp.revealDealer)).join('') : '';
+      $('tcpPlayerCards').innerHTML = tcp.player.length ? tcp.player.map(c => cardHTML(c)).join('') : '';
+      $('tcpPlayerRank').textContent = tcp.player.length ? evalThreeCard(tcp.player).name : '—';
+      $('tcpDealerRank').textContent = tcp.dealer.length ? (tcp.revealDealer ? evalThreeCard(tcp.dealer).name : 'HIDDEN') : '—';
+
+      $('tcpDeal').disabled = tcp.inPlay || tcp.ante <= 0;
+      $('tcpPlay').disabled = !tcp.inPlay || state.bankroll < tcp.ante;
+      $('tcpPlay').textContent = tcp.ante > 0 ? `PLAY (+${fmtShort(tcp.ante)})` : 'PLAY (MATCH ANTE)';
+      $('tcpFold').disabled = !tcp.inPlay;
+      $('tcpClear').disabled = tcp.inPlay || (tcp.ante + tcp.pp) <= 0;
+      document.querySelectorAll('#tcpChipRack .vip-chip-btn').forEach(btn => { btn.disabled = tcp.inPlay || state.bankroll < Number(btn.dataset.chip); });
+    }
+
+    function openTCPModal() {
+      tcp.player = []; tcp.dealer = []; tcp.ante = 0; tcp.pp = 0; tcp.spot = 'ante'; tcp.inPlay = false; tcp.revealDealer = false;
+      $('tcpStatus').textContent = 'PLACE AN ANTE (AND OPTIONAL PAIR PLUS), THEN DEAL';
+      renderTCP(); $('tcpModal').classList.add('open');
+    }
+    $('closeTCP').addEventListener('click', () => {
+      if (tcp.inPlay) return;
+      if (tcp.ante + tcp.pp > 0) { state.bankroll += tcp.ante + tcp.pp; tcp.ante = 0; tcp.pp = 0; updateUI(); }
+      AudioEngine.playButtonClick('ui'); $('tcpModal').classList.remove('open');
+    });
+    $('tcpSpotAnte').addEventListener('click', () => { if (!tcp.inPlay) { AudioEngine.playButtonClick('ui'); tcp.spot = 'ante'; renderTCP(); } });
+    $('tcpSpotPP').addEventListener('click', () => { if (!tcp.inPlay) { AudioEngine.playButtonClick('ui'); tcp.spot = 'pp'; renderTCP(); } });
+    document.querySelectorAll('#tcpChipRack .vip-chip-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (tcp.inPlay) return;
+      const val = Number(btn.dataset.chip); if (state.bankroll < val) return;
+      AudioEngine.playButtonClick('betUp'); state.bankroll -= val;
+      if (tcp.spot === 'ante') tcp.ante += val; else tcp.pp += val;
+      $('tcpStatus').textContent = `ANTE: ${fmt(tcp.ante)} · PAIR PLUS: ${fmt(tcp.pp)} — CLICK DEAL`;
+      updateUI(); renderTCP();
+    }));
+    $('tcpClear').addEventListener('click', () => {
+      if (tcp.inPlay || (tcp.ante + tcp.pp) <= 0) return;
+      AudioEngine.playButtonClick('betDown'); state.bankroll += tcp.ante + tcp.pp; tcp.ante = 0; tcp.pp = 0;
+      $('tcpStatus').textContent = 'BETS CLEARED — PLACE YOUR ANTE'; updateUI(); renderTCP();
+    });
+
+    $('tcpDeal').addEventListener('click', () => {
+      if (tcp.inPlay || tcp.ante <= 0) return;
+      AudioEngine.playButtonClick('spin');
+      tcp.deck = buildDeck(1);
+      tcp.player = [tcp.deck.pop(), tcp.deck.pop(), tcp.deck.pop()];
+      tcp.dealer = [tcp.deck.pop(), tcp.deck.pop(), tcp.deck.pop()];
+      tcp.inPlay = true; tcp.revealDealer = false;
+      $('tcpStatus').textContent = `YOU HAVE ${evalThreeCard(tcp.player).name} — PLAY OR FOLD?`;
+      renderTCP();
+    });
+
+    $('tcpFold').addEventListener('click', () => {
+      if (!tcp.inPlay) return;
+      AudioEngine.playButtonClick('betDown');
+      tcp.inPlay = false; tcp.revealDealer = true;
+      $('tcpStatus').textContent = 'HAND FOLDED — PLACE YOUR NEXT WAGER';
+      tcp.ante = 0; tcp.pp = 0; renderTCP();
+    });
+
+    $('tcpPlay').addEventListener('click', () => {
+      if (!tcp.inPlay || state.bankroll < tcp.ante) return;
+      AudioEngine.playReelStop(3);
+      const playBet = tcp.ante;
+      state.bankroll -= playBet;
+      tcp.inPlay = false; tcp.revealDealer = true;
+
+      const pEval = evalThreeCard(tcp.player), dEval = evalThreeCard(tcp.dealer);
+      const dealerQualifies = dEval.tier > 0 || dEval.tie[0] >= 12; // Queen-High+
+      let totalReturn = 0, notes = [];
+
+      // Pair Plus evaluates independently on Play
+      if (tcp.pp > 0 && pEval.ppMult > 0) {
+        const ppWin = tcp.pp * (pEval.ppMult + 1);
+        totalReturn += ppWin; notes.push(`PAIR PLUS ${pEval.ppMult}:1`);
+      }
+      // Ante Bonus pays regardless of Dealer hand
+      if (pEval.anteBonus > 0) {
+        totalReturn += tcp.ante * pEval.anteBonus; notes.push(`ANTE BONUS ${pEval.anteBonus}:1`);
+      }
+
+      if (!dealerQualifies) {
+        totalReturn += tcp.ante * 2 + playBet; // Ante pays 1:1, Play pushes
+        notes.unshift('DEALER NO QUALIFY (ANTE 1:1)');
+      } else {
+        const cmp = compareThreeCard(pEval, dEval);
+        if (cmp > 0) { totalReturn += (tcp.ante + playBet) * 2; notes.unshift(`YOU WIN (${pEval.name})`); }
+        else if (cmp === 0) { totalReturn += tcp.ante + playBet; notes.unshift('PUSH'); }
+        else notes.unshift(`DEALER WINS (${dEval.name})`);
+      }
+
+      if (totalReturn > 0) {
+        state.bankroll += totalReturn; state.lastWin = totalReturn;
+        $('tcpStatus').textContent = `${notes.join(' · ')} → ${fmt(totalReturn)}!`;
+        AudioEngine.playWinFanfare(totalReturn >= 50000 ? 'big' : 'medium', 2);
+        if (totalReturn >= 50000) showBigWinOverlay(totalReturn, `3-CARD ${pEval.name}!!`);
+      } else {
+        $('tcpStatus').textContent = `${notes.join(' · ')} — PLACE YOUR NEXT WAGER`;
+      }
+      tcp.ante = 0; tcp.pp = 0; updateUI(); renderTCP();
+    });
+
+    // ==================== PAYTABLE & BET STEPPERS ====================
     function openPaytable() {
       AudioEngine.playButtonClick('ui');
       const bet = totalBet(); $('ptBetNote').textContent = `Payouts shown per winning way at current Total Bet: ${fmt(bet)}`;
@@ -1527,7 +1900,7 @@
       else if (state.vault >= 100) { state.vault = 0; updateUI(); await sleep(450); openPickModal(); }
 
       state.spinning = false; $('spinBtn').disabled = false;
-      const anyModalOpen = ['wheelModal','holdModal','pickModal','salonChooserModal','bjModal','rlModal'].some(id => $(id).classList.contains('open'));
+      const anyModalOpen = ['wheelModal','holdModal','pickModal','salonChooserModal','bjModal','rlModal','vpModal','tcpModal'].some(id => $(id).classList.contains('open'));
       if (state.auto && !anyModalOpen) setTimeout(spin, totalSpinWin > 0 ? 1500 : 850);
     }
 
